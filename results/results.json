@@ -1,0 +1,1234 @@
+{
+ "n_trials": 18,
+ "trials": [
+  {
+   "trial": "SCALE Obesity and Prediabetes",
+   "year": 2015,
+   "agent": "Liraglutide",
+   "class": "GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 56,
+   "dose": "3.0 mg daily SC",
+   "population": "Overweight/obesity without diabetes",
+   "y": -5.4,
+   "se": 0.2162,
+   "ci": [
+    -5.82,
+    -4.98
+   ],
+   "derived": true,
+   "etd_source": "derived_kg",
+   "estimand": "LOCF (pre-estimand era)",
+   "drug_change": -8.0,
+   "placebo_change": -2.6,
+   "n_drug": "2487",
+   "n_placebo": "1244",
+   "note": "SE approximated from the reported kg difference (-5.6 kg; 95% CI -6.0 to -5.1) divided by mean baseline weight (106.2 kg)",
+   "url": "https://doi.org/10.1056/NEJMoa1411892",
+   "weight": 5.72
+  },
+  {
+   "trial": "SCALE Diabetes",
+   "year": 2015,
+   "agent": "Liraglutide",
+   "class": "GLP-1 RA",
+   "diabetes": "Yes",
+   "weeks": 56,
+   "dose": "3.0 mg daily SC",
+   "population": "Overweight/obesity with type 2 diabetes",
+   "y": -4.0,
+   "se": 0.5612,
+   "ci": [
+    -5.1,
+    -2.9
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Primary analysis as reported",
+   "drug_change": -6.0,
+   "placebo_change": -2.0,
+   "n_drug": "423",
+   "n_placebo": "212",
+   "note": "",
+   "url": "https://doi.org/10.1001/jama.2015.9676",
+   "weight": 5.65
+  },
+  {
+   "trial": "SCALE Insulin",
+   "year": 2020,
+   "agent": "Liraglutide",
+   "class": "GLP-1 RA",
+   "diabetes": "Yes",
+   "weeks": 56,
+   "dose": "3.0 mg daily SC",
+   "population": "Type 2 diabetes on basal insulin",
+   "y": -4.3,
+   "se": 0.5867,
+   "ci": [
+    -5.45,
+    -3.15
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -5.8,
+   "placebo_change": -1.5,
+   "n_drug": "198",
+   "n_placebo": "198",
+   "note": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7171937/",
+   "weight": 5.65
+  },
+  {
+   "trial": "STEP 1",
+   "year": 2021,
+   "agent": "Semaglutide SC",
+   "class": "GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 68,
+   "dose": "2.4 mg weekly SC",
+   "population": "Overweight/obesity without diabetes",
+   "y": -12.4,
+   "se": 0.4847,
+   "ci": [
+    -13.35,
+    -11.45
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -14.9,
+   "placebo_change": -2.4,
+   "n_drug": "1306",
+   "n_placebo": "655",
+   "note": "",
+   "url": "https://doi.org/10.1056/NEJMoa2032183",
+   "weight": 5.67
+  },
+  {
+   "trial": "STEP 2",
+   "year": 2021,
+   "agent": "Semaglutide SC",
+   "class": "GLP-1 RA",
+   "diabetes": "Yes",
+   "weeks": 68,
+   "dose": "2.4 mg weekly SC",
+   "population": "Overweight/obesity with type 2 diabetes",
+   "y": -6.2,
+   "se": 0.5357,
+   "ci": [
+    -7.25,
+    -5.15
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -9.6,
+   "placebo_change": -3.4,
+   "n_drug": "404",
+   "n_placebo": "403",
+   "note": "",
+   "url": "https://doi.org/10.1016/S0140-6736(21)00213-0",
+   "weight": 5.66
+  },
+  {
+   "trial": "STEP 3",
+   "year": 2021,
+   "agent": "Semaglutide SC",
+   "class": "GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 68,
+   "dose": "2.4 mg weekly SC",
+   "population": "Without diabetes; plus intensive behavioral therapy and initial low-calorie diet",
+   "y": -10.3,
+   "se": 0.8674,
+   "ci": [
+    -12.0,
+    -8.6
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -16.0,
+   "placebo_change": -5.7,
+   "n_drug": "407",
+   "n_placebo": "204",
+   "note": "Both arms received intensive behavioral therapy",
+   "url": "https://doi.org/10.1001/jama.2021.1831",
+   "weight": 5.54
+  },
+  {
+   "trial": "STEP 5",
+   "year": 2022,
+   "agent": "Semaglutide SC",
+   "class": "GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 104,
+   "dose": "2.4 mg weekly SC",
+   "population": "Overweight/obesity without diabetes",
+   "y": -12.6,
+   "se": 1.4031,
+   "ci": [
+    -15.35,
+    -9.85
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -15.2,
+   "placebo_change": -2.6,
+   "n_drug": "152",
+   "n_placebo": "152",
+   "note": "",
+   "url": "https://doi.org/10.1038/s41591-022-02026-4",
+   "weight": 5.25
+  },
+  {
+   "trial": "STEP 6",
+   "year": 2022,
+   "agent": "Semaglutide SC",
+   "class": "GLP-1 RA",
+   "diabetes": "Mixed",
+   "weeks": 68,
+   "dose": "2.4 mg weekly SC",
+   "population": "East Asian adults with or without type 2 diabetes",
+   "y": -11.1,
+   "se": 0.9439,
+   "ci": [
+    -12.95,
+    -9.25
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -13.2,
+   "placebo_change": -2.1,
+   "n_drug": "",
+   "n_placebo": "",
+   "note": "",
+   "url": "https://doi.org/10.1016/S2213-8587(22)00008-0",
+   "weight": 5.51
+  },
+  {
+   "trial": "OASIS 1",
+   "year": 2023,
+   "agent": "Semaglutide oral",
+   "class": "GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 68,
+   "dose": "50 mg daily oral",
+   "population": "Overweight/obesity without diabetes",
+   "y": -12.7,
+   "se": 0.7398,
+   "ci": [
+    -14.15,
+    -11.25
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -15.1,
+   "placebo_change": -2.4,
+   "n_drug": "334",
+   "n_placebo": "333",
+   "note": "",
+   "url": "https://doi.org/10.1016/S0140-6736(23)01185-6",
+   "weight": 5.59
+  },
+  {
+   "trial": "OASIS 4",
+   "year": 2025,
+   "agent": "Semaglutide oral",
+   "class": "GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 64,
+   "dose": "25 mg daily oral",
+   "population": "Overweight/obesity without diabetes",
+   "y": -11.4,
+   "se": 1.25,
+   "ci": [
+    -13.85,
+    -8.95
+   ],
+   "derived": true,
+   "etd_source": "reported_presentation",
+   "estimand": "Treatment policy",
+   "drug_change": -13.6,
+   "placebo_change": -2.2,
+   "n_drug": "",
+   "n_placebo": "",
+   "note": "Values as presented at ObesityWeek 2024; check against the NEJM 2025 paper",
+   "url": "https://www.healio.com/news/endocrinology/20241111/daily-oral-semaglutide-confers-weight-loss-vs-placebo-similar-vs-weekly-injectables",
+   "weight": 5.35
+  },
+  {
+   "trial": "SURMOUNT-1",
+   "year": 2022,
+   "agent": "Tirzepatide",
+   "class": "GIP/GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 72,
+   "dose": "15 mg weekly SC",
+   "population": "Overweight/obesity without diabetes",
+   "y": -17.8,
+   "se": 0.7809,
+   "ci": [
+    -19.33,
+    -16.27
+   ],
+   "derived": true,
+   "etd_source": "derived_arms",
+   "estimand": "Treatment regimen",
+   "drug_change": -20.9,
+   "placebo_change": -3.1,
+   "n_drug": "",
+   "n_placebo": "",
+   "note": "ETD and SE derived from per-arm 95% CIs (15 mg -21.8 to -19.9; placebo -4.3 to -1.9)",
+   "url": "https://doi.org/10.1056/NEJMoa2206038",
+   "weight": 5.58
+  },
+  {
+   "trial": "SURMOUNT-2",
+   "year": 2023,
+   "agent": "Tirzepatide",
+   "class": "GIP/GLP-1 RA",
+   "diabetes": "Yes",
+   "weeks": 72,
+   "dose": "15 mg weekly SC",
+   "population": "Overweight/obesity with type 2 diabetes",
+   "y": -11.6,
+   "se": 0.7398,
+   "ci": [
+    -13.05,
+    -10.15
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment regimen",
+   "drug_change": -14.7,
+   "placebo_change": -3.2,
+   "n_drug": "",
+   "n_placebo": "",
+   "note": "",
+   "url": "https://doi.org/10.1016/S0140-6736(23)01200-X",
+   "weight": 5.59
+  },
+  {
+   "trial": "SURMOUNT-3",
+   "year": 2023,
+   "agent": "Tirzepatide",
+   "class": "GIP/GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 72,
+   "dose": "10 or 15 mg (max tolerated) weekly SC",
+   "population": "Randomized after >=5% loss with 12-week intensive lifestyle lead-in",
+   "y": -20.8,
+   "se": 1.199,
+   "ci": [
+    -23.15,
+    -18.45
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment regimen",
+   "drug_change": -18.4,
+   "placebo_change": 2.5,
+   "n_drug": "287",
+   "n_placebo": "292",
+   "note": "Change measured from randomization after lifestyle lead-in; placebo arm regained weight",
+   "url": "https://doi.org/10.1038/s41591-023-02597-w",
+   "weight": 5.38
+  },
+  {
+   "trial": "SURMOUNT-CN",
+   "year": 2024,
+   "agent": "Tirzepatide",
+   "class": "GIP/GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 52,
+   "dose": "15 mg weekly SC",
+   "population": "Chinese adults without diabetes",
+   "y": -15.1,
+   "se": 1.5562,
+   "ci": [
+    -18.15,
+    -12.05
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment regimen",
+   "drug_change": -17.5,
+   "placebo_change": -2.3,
+   "n_drug": "71",
+   "n_placebo": "69",
+   "note": "",
+   "url": "https://doi.org/10.1001/jama.2024.9217",
+   "weight": 5.15
+  },
+  {
+   "trial": "ATTAIN-1",
+   "year": 2025,
+   "agent": "Orforglipron",
+   "class": "GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 72,
+   "dose": "36 mg daily oral",
+   "population": "Obesity without diabetes",
+   "y": -9.1,
+   "se": 0.5424,
+   "ci": [
+    -10.16,
+    -8.04
+   ],
+   "derived": true,
+   "etd_source": "derived_arms",
+   "estimand": "Treatment regimen",
+   "drug_change": -11.2,
+   "placebo_change": -2.1,
+   "n_drug": "730",
+   "n_placebo": "",
+   "note": "ETD and SE derived from per-arm 95% CIs (36 mg -12.0 to -10.4; placebo -2.8 to -1.4)",
+   "url": "https://doi.org/10.1056/NEJMoa2511774",
+   "weight": 5.66
+  },
+  {
+   "trial": "ATTAIN-2",
+   "year": 2025,
+   "agent": "Orforglipron",
+   "class": "GLP-1 RA",
+   "diabetes": "Yes",
+   "weeks": 72,
+   "dose": "36 mg daily oral",
+   "population": "Overweight/obesity with type 2 diabetes",
+   "y": -7.1,
+   "se": 0.5381,
+   "ci": [
+    -8.15,
+    -6.05
+   ],
+   "derived": true,
+   "etd_source": "derived_arms",
+   "estimand": "Treatment regimen",
+   "drug_change": -9.6,
+   "placebo_change": -2.5,
+   "n_drug": "",
+   "n_placebo": "",
+   "note": "ETD and SE derived from per-arm 95% CIs (36 mg -10.5 to -8.7; placebo -3.0 to -1.9)",
+   "url": "https://doi.org/10.1016/S0140-6736(25)02165-8",
+   "weight": 5.66
+  },
+  {
+   "trial": "REDEFINE 1",
+   "year": 2025,
+   "agent": "CagriSema",
+   "class": "Amylin + GLP-1 RA",
+   "diabetes": "No",
+   "weeks": 68,
+   "dose": "cagrilintide 2.4 mg + semaglutide 2.4 mg weekly SC",
+   "population": "Overweight/obesity without diabetes",
+   "y": -17.3,
+   "se": 0.3827,
+   "ci": [
+    -18.05,
+    -16.55
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -20.4,
+   "placebo_change": -3.0,
+   "n_drug": "2108",
+   "n_placebo": "705",
+   "note": "",
+   "url": "https://doi.org/10.1056/NEJMoa2502081",
+   "weight": 5.7
+  },
+  {
+   "trial": "REDEFINE 2",
+   "year": 2025,
+   "agent": "CagriSema",
+   "class": "Amylin + GLP-1 RA",
+   "diabetes": "Yes",
+   "weeks": 68,
+   "dose": "cagrilintide 2.4 mg + semaglutide 2.4 mg weekly SC",
+   "population": "Overweight/obesity with type 2 diabetes",
+   "y": -10.4,
+   "se": 0.4337,
+   "ci": [
+    -11.25,
+    -9.55
+   ],
+   "derived": false,
+   "etd_source": "reported",
+   "estimand": "Treatment policy",
+   "drug_change": -13.7,
+   "placebo_change": -3.4,
+   "n_drug": "",
+   "n_placebo": "",
+   "note": "",
+   "url": "https://doi.org/10.1056/NEJMoa2502082",
+   "weight": 5.69
+  }
+ ],
+ "overall": {
+  "k": 18,
+  "mu": -11.0279,
+  "tau2": 21.378,
+  "tau": 4.6236,
+  "Q": 1284.772,
+  "Q_p": 0.0,
+  "I2": 98.6768,
+  "ci_wald": [
+   -13.1984,
+   -8.8574
+  ],
+  "ci": [
+   -13.3628,
+   -8.6929
+  ],
+  "se": 1.1067,
+  "pi": [
+   -21.1068,
+   -0.949
+  ]
+ },
+ "overall_DL": {
+  "k": 18,
+  "mu": -11.0325,
+  "tau2": 23.2266,
+  "tau": 4.8194,
+  "Q": 1284.772,
+  "Q_p": 0.0,
+  "I2": 98.6768,
+  "ci_wald": [
+   -13.2921,
+   -8.7729
+  ],
+  "ci": [
+   -13.3673,
+   -8.6976
+  ],
+  "se": 1.1067,
+  "pi": [
+   -21.5374,
+   -0.5275
+  ]
+ },
+ "by_agent": {
+  "Liraglutide": {
+   "k": 3,
+   "mu": -4.6938,
+   "tau2": 0.4691,
+   "tau": 0.6849,
+   "Q": 7.6128,
+   "Q_p": 0.0222,
+   "I2": 73.7286,
+   "ci_wald": [
+    -5.6236,
+    -3.764
+   ],
+   "ci": [
+    -6.6148,
+    -2.7728
+   ],
+   "se": 0.4465,
+   "pi": [
+    -15.2805,
+    5.8929
+   ]
+  },
+  "Semaglutide SC": {
+   "k": 5,
+   "mu": -10.4273,
+   "tau2": 6.4921,
+   "tau": 2.548,
+   "Q": 79.7419,
+   "Q_p": 0.0,
+   "I2": 94.9838,
+   "ci_wald": [
+    -12.7905,
+    -8.0641
+   ],
+   "ci": [
+    -13.7057,
+    -7.149
+   ],
+   "se": 1.1808,
+   "pi": [
+    -19.3982,
+    -1.4565
+   ]
+  },
+  "Semaglutide oral": {
+   "k": 2,
+   "mu": -12.3628,
+   "tau2": 0.0,
+   "tau": 0.0,
+   "Q": 0.801,
+   "Q_p": 0.3708,
+   "I2": 0.0,
+   "ci_wald": [
+    -13.6106,
+    -11.1149
+   ],
+   "ci": [
+    -19.6028,
+    -5.1227
+   ],
+   "se": 0.5698,
+   "pi": null
+  },
+  "Tirzepatide": {
+   "k": 4,
+   "mu": -16.2938,
+   "tau2": 14.6149,
+   "tau": 3.8229,
+   "Q": 56.0645,
+   "Q_p": 0.0,
+   "I2": 94.649,
+   "ci_wald": [
+    -20.1933,
+    -12.3943
+   ],
+   "ci": [
+    -22.5733,
+    -10.0144
+   ],
+   "se": 1.9731,
+   "pi": [
+    -34.8368,
+    2.2492
+   ]
+  },
+  "Orforglipron": {
+   "k": 2,
+   "mu": -8.0989,
+   "tau2": 1.7081,
+   "tau": 1.307,
+   "Q": 6.8521,
+   "Q_p": 0.0089,
+   "I2": 85.4059,
+   "ci_wald": [
+    -10.0588,
+    -6.1389
+   ],
+   "ci": [
+    -20.8051,
+    4.6073
+   ],
+   "se": 1.0,
+   "pi": null
+  },
+  "CagriSema": {
+   "k": 2,
+   "mu": -13.853,
+   "tau2": 23.6377,
+   "tau": 4.8619,
+   "Q": 142.3283,
+   "Q_p": 0.0,
+   "I2": 99.2974,
+   "ci_wald": [
+    -20.6149,
+    -7.0911
+   ],
+   "ci": [
+    -57.6894,
+    29.9834
+   ],
+   "se": 3.45,
+   "pi": null
+  }
+ },
+ "by_agent_test": {
+  "Q_between": 138.0761024550366,
+  "df": 5,
+  "p": 0.0
+ },
+ "by_class": {
+  "GLP-1 RA": {
+   "k": 12,
+   "mu": -8.7926,
+   "tau2": 10.5107,
+   "tau": 3.242,
+   "Q": 366.8923,
+   "Q_p": 0.0,
+   "I2": 97.0018,
+   "ci_wald": [
+    -10.6787,
+    -6.9066
+   ],
+   "ci": [
+    -10.9061,
+    -6.6792
+   ],
+   "se": 0.9602,
+   "pi": [
+    -16.3278,
+    -1.2575
+   ]
+  },
+  "GIP/GLP-1 RA": {
+   "k": 4,
+   "mu": -16.2938,
+   "tau2": 14.6149,
+   "tau": 3.8229,
+   "Q": 56.0645,
+   "Q_p": 0.0,
+   "I2": 94.649,
+   "ci_wald": [
+    -20.1933,
+    -12.3943
+   ],
+   "ci": [
+    -22.5733,
+    -10.0144
+   ],
+   "se": 1.9731,
+   "pi": [
+    -34.8368,
+    2.2492
+   ]
+  },
+  "Amylin + GLP-1 RA": {
+   "k": 2,
+   "mu": -13.853,
+   "tau2": 23.6377,
+   "tau": 4.8619,
+   "Q": 142.3283,
+   "Q_p": 0.0,
+   "I2": 99.2974,
+   "ci_wald": [
+    -20.6149,
+    -7.0911
+   ],
+   "ci": [
+    -57.6894,
+    29.9834
+   ],
+   "se": 3.45,
+   "pi": null
+  }
+ },
+ "by_class_test": {
+  "Q_between": 12.723478214529697,
+  "df": 2,
+  "p": 0.0017263617713593193
+ },
+ "by_diabetes": {
+  "No": {
+   "k": 11,
+   "mu": -13.1214,
+   "tau2": 18.5773,
+   "tau": 4.3101,
+   "Q": 1050.6488,
+   "Q_p": 0.0,
+   "I2": 99.0482,
+   "ci_wald": [
+    -15.7282,
+    -10.5146
+   ],
+   "ci": [
+    -16.066,
+    -10.1768
+   ],
+   "se": 1.3216,
+   "pi": [
+    -23.3253,
+    -2.9175
+   ]
+  },
+  "Yes": {
+   "k": 6,
+   "mu": -7.2576,
+   "tau2": 9.4139,
+   "tau": 3.0682,
+   "Q": 149.9285,
+   "Q_p": 0.0,
+   "I2": 96.6651,
+   "ci_wald": [
+    -9.755,
+    -4.7603
+   ],
+   "ci": [
+    -10.5416,
+    -3.9736
+   ],
+   "se": 1.2775,
+   "pi": [
+    -16.4817,
+    1.9665
+   ]
+  },
+  "Mixed": {
+   "k": 1,
+   "mu": -11.1,
+   "tau2": 0.3749,
+   "tau": 0.6123,
+   "Q": 0.0,
+   "Q_p": null,
+   "I2": 0.0,
+   "ci_wald": [
+    -13.3051,
+    -8.8949
+   ],
+   "ci": [
+    -13.3051,
+    -8.8949
+   ],
+   "se": 1.1251,
+   "pi": null
+  }
+ },
+ "by_diabetes_test": {
+  "Q_between": 10.660254000484853,
+  "df": 2,
+  "p": 0.004843454853246554
+ },
+ "meta_regression": {
+  "k": 17,
+  "tau2_residual": 4.687296742674195,
+  "R2_percent": 79.38906573904532,
+  "terms": [
+   {
+    "term": "intercept (GLP-1 RA, no diabetes)",
+    "beta": -10.603809915145222,
+    "se": 0.8205281969089778,
+    "ci": [
+     -12.376453313491307,
+     -8.831166516799136
+    ],
+    "p": 8.548906471617101e-09
+   },
+   {
+    "term": "GIP/GLP-1 RA vs GLP-1 RA",
+    "beta": -7.16960413771795,
+    "se": 1.3973373148342043,
+    "ci": [
+     -10.188367875191645,
+     -4.150840400244255
+    ],
+    "p": 0.0001930086877106607
+   },
+   {
+    "term": "Amylin + GLP-1 RA vs GLP-1 RA",
+    "beta": -6.01365306313739,
+    "se": 1.7093110853749693,
+    "ci": [
+     -9.706395156125868,
+     -2.320910970148912
+    ],
+    "p": 0.003780024695680728
+   },
+   {
+    "term": "Type 2 diabetes (yes vs no)",
+    "beta": 5.529044728367451,
+    "se": 1.1654966629903651,
+    "ci": [
+     3.011142268431089,
+     8.046947188303813
+    ],
+    "p": 0.0003835940461611731
+   }
+  ],
+  "note": "STEP 6 (mixed diabetes status) excluded from the regression."
+ },
+ "leave_one_out": [
+  {
+   "omitted": "SCALE Obesity and Prediabetes",
+   "mu": -11.367677743387668,
+   "ci": [
+    -13.740549012922873,
+    -8.994806473852464
+   ],
+   "I2": 98.15722707186481
+  },
+  {
+   "omitted": "SCALE Diabetes",
+   "mu": -11.443673003157762,
+   "ci": [
+    -13.74978750280556,
+    -9.137558503509965
+   ],
+   "I2": 98.66797174535058
+  },
+  {
+   "omitted": "SCALE Insulin",
+   "mu": -11.425902352388299,
+   "ci": [
+    -13.74807955007882,
+    -9.103725154697777
+   ],
+   "I2": 98.68581259690835
+  },
+  {
+   "omitted": "STEP 1",
+   "mu": -10.948833695334978,
+   "ci": [
+    -13.431945341791499,
+    -8.465722048878456
+   ],
+   "I2": 98.70147410771038
+  },
+  {
+   "omitted": "STEP 2",
+   "mu": -11.31712055183333,
+   "ci": [
+    -13.72185030955892,
+    -8.91239079410774
+   ],
+   "I2": 98.72593849642057
+  },
+  {
+   "omitted": "STEP 3",
+   "mu": -11.074184309525966,
+   "ci": [
+    -13.56050811890929,
+    -8.587860500142643
+   ],
+   "I2": 98.75242555253813
+  },
+  {
+   "omitted": "STEP 5",
+   "mu": -10.9435550447333,
+   "ci": [
+    -13.41995755166118,
+    -8.467152537805418
+   ],
+   "I2": 98.74818807145537
+  },
+  {
+   "omitted": "STEP 6",
+   "mu": -11.02731948399164,
+   "ci": [
+    -13.51507422212833,
+    -8.53956474585495
+   ],
+   "I2": 98.74975419277969
+  },
+  {
+   "omitted": "OASIS 1",
+   "mu": -10.932036132523546,
+   "ci": [
+    -13.411003601757054,
+    -8.453068663290038
+   ],
+   "I2": 98.72921871374636
+  },
+  {
+   "omitted": "OASIS 4",
+   "mu": -11.010332980682653,
+   "ci": [
+    -13.495638302605794,
+    -8.525027658759512
+   ],
+   "I2": 98.75103218701705
+  },
+  {
+   "omitted": "SURMOUNT-1",
+   "mu": -10.622370421208188,
+   "ci": [
+    -12.943274553738675,
+    -8.301466288677702
+   ],
+   "I2": 98.61416473375186
+  },
+  {
+   "omitted": "SURMOUNT-2",
+   "mu": -10.99763145168615,
+   "ci": [
+    -13.48532867749848,
+    -8.50993422587382
+   ],
+   "I2": 98.74222557956013
+  },
+  {
+   "omitted": "SURMOUNT-3",
+   "mu": -10.461654403982193,
+   "ci": [
+    -12.601315736042695,
+    -8.32199307192169
+   ],
+   "I2": 98.65195629521082
+  },
+  {
+   "omitted": "SURMOUNT-CN",
+   "mu": -10.807274198139252,
+   "ci": [
+    -13.236096679520868,
+    -8.378451716757636
+   ],
+   "I2": 98.73948431610543
+  },
+  {
+   "omitted": "ATTAIN-1",
+   "mu": -11.146535006964745,
+   "ci": [
+    -13.622809853057337,
+    -8.670260160872154
+   ],
+   "I2": 98.75461007579109
+  },
+  {
+   "omitted": "ATTAIN-2",
+   "mu": -11.264481889303811,
+   "ci": [
+    -13.698246388707602,
+    -8.83071738990002
+   ],
+   "I2": 98.74170017820823
+  },
+  {
+   "omitted": "REDEFINE 1",
+   "mu": -10.64399247480481,
+   "ci": [
+    -12.987515267165485,
+    -8.300469682444135
+   ],
+   "I2": 97.891113509751
+  },
+  {
+   "omitted": "REDEFINE 2",
+   "mu": -11.069385474296741,
+   "ci": [
+    -13.557945676601925,
+    -8.580825271991557
+   ],
+   "I2": 98.74357885428066
+  }
+ ],
+ "sensitivity": [
+  {
+   "label": "Excluding SURMOUNT-3 (randomized after a lifestyle lead-in)",
+   "k": 17,
+   "mu": -10.4617,
+   "tau2": 16.8374,
+   "tau": 4.1033,
+   "Q": 1186.9051,
+   "Q_p": 0.0,
+   "I2": 98.652,
+   "weights": [
+    6.0925,
+    5.9972,
+    5.987,
+    6.0253,
+    6.007,
+    5.8481,
+    5.4698,
+    5.8024,
+    5.917,
+    5.5906,
+    5.8959,
+    5.917,
+    5.3412,
+    6.0045,
+    6.0061,
+    6.0567,
+    6.0419
+   ],
+   "ci_wald": [
+    -12.4495,
+    -8.4738
+   ],
+   "ci": [
+    -12.6013,
+    -8.322
+   ],
+   "se": 1.0093,
+   "pi": [
+    -19.4709,
+    -1.4524
+   ]
+  },
+  {
+   "label": "Excluding trials with intensive lifestyle co-intervention (SURMOUNT-3, STEP 3)",
+   "k": 16,
+   "mu": -10.4752,
+   "tau2": 17.9738,
+   "tau": 4.2396,
+   "Q": 1184.1436,
+   "Q_p": 0.0,
+   "I2": 98.7333,
+   "weights": [
+    6.4575,
+    6.3627,
+    6.3526,
+    6.3907,
+    6.3725,
+    5.8351,
+    6.1685,
+    6.2829,
+    5.9564,
+    6.2618,
+    6.2829,
+    5.7055,
+    6.37,
+    6.3716,
+    6.4219,
+    6.4072
+   ],
+   "ci_wald": [
+    -12.5895,
+    -8.3609
+   ],
+   "ci": [
+    -12.7643,
+    -8.186
+   ],
+   "se": 1.074,
+   "pi": [
+    -19.8578,
+    -1.0925
+   ]
+  },
+  {
+   "label": "Only trials reporting the ETD and its CI directly",
+   "k": 13,
+   "mu": -11.3854,
+   "tau2": 22.2263,
+   "tau": 4.7145,
+   "Q": 729.1917,
+   "Q_p": 0.0,
+   "I2": 98.3543,
+   "weights": [
+    7.8425,
+    7.8323,
+    7.8704,
+    7.8522,
+    7.6932,
+    7.3064,
+    7.6471,
+    7.7625,
+    7.7625,
+    7.4704,
+    7.1722,
+    7.9015,
+    7.8869
+   ],
+   "ci_wald": [
+    -13.9913,
+    -8.7795
+   ],
+   "ci": [
+    -14.2811,
+    -8.4897
+   ],
+   "se": 1.329,
+   "pi": [
+    -22.1667,
+    -0.6042
+   ]
+  },
+  {
+   "label": "Only treatment-policy / treatment-regimen estimands",
+   "k": 16,
+   "mu": -11.8317,
+   "tau2": 18.1146,
+   "tau": 4.2561,
+   "Q": 709.552,
+   "Q_p": 0.0,
+   "I2": 97.886,
+   "weights": [
+    6.3906,
+    6.4287,
+    6.4105,
+    6.2524,
+    5.8737,
+    6.2068,
+    6.3211,
+    5.995,
+    6.3,
+    6.3211,
+    6.0333,
+    5.7442,
+    6.408,
+    6.4096,
+    6.4599,
+    6.4452
+   ],
+   "ci_wald": [
+    -13.9604,
+    -9.7029
+   ],
+   "ci": [
+    -14.1433,
+    -9.52
+   ],
+   "se": 1.0845,
+   "pi": [
+    -21.2527,
+    -2.4106
+   ]
+  },
+  {
+   "label": "Excluding 2025 trials (newest agents and doses)",
+   "k": 13,
+   "mu": -11.0272,
+   "tau2": 25.5321,
+   "tau": 5.0529,
+   "Q": 708.9447,
+   "Q_p": 0.0,
+   "I2": 98.3073,
+   "weights": [
+    7.9137,
+    7.8315,
+    7.8227,
+    7.8559,
+    7.84,
+    7.7012,
+    7.3606,
+    7.6608,
+    7.7618,
+    7.7432,
+    7.7618,
+    7.5055,
+    7.2413
+   ],
+   "ci_wald": [
+    -13.8157,
+    -8.2386
+   ],
+   "ci": [
+    -14.1261,
+    -7.9282
+   ],
+   "se": 1.4223,
+   "pi": [
+    -22.5811,
+    0.5267
+   ]
+  }
+ ],
+ "egger": {
+  "intercept": -7.623119542204909,
+  "se": 3.9783937705490175,
+  "p": 0.07339101333111908,
+  "k": 18
+ },
+ "external_check": {
+  "indirect": {
+   "diff": -5.042301068257874,
+   "ci": [
+    -7.968031096902853,
+    -2.1165710396128956
+   ],
+   "tirzepatide_trials": [
+    "SURMOUNT-1",
+    "SURMOUNT-CN"
+   ],
+   "semaglutide_trials": [
+    "STEP 1",
+    "STEP 3",
+    "STEP 5"
+   ]
+  },
+  "head_to_head": {
+   "trial": "SURMOUNT-5 (NEJM 2025)",
+   "diff": -6.5,
+   "ci": [
+    -8.126345596729058,
+    -4.873654403270941
+   ],
+   "url": "https://doi.org/10.1056/NEJMoa2416394"
+  }
+ }
+}

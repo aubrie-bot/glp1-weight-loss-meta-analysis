@@ -1,0 +1,9 @@
+{
+ "_note": "Simplified RoB 2 for the outcome % body-weight change. Domains: randomization, deviations from intended intervention, missing outcome data, measurement, selective reporting, overall. L = low, S = some concerns, H = high, N = not yet assessed. Randomization, deviations, measurement and reporting are judged low for all trials: double-blind, centrally randomized, registered phase 3 trials with an objectively measured primary outcome analysed as prespecified. Missing-data judgements are given only where completion figures were checked; the rest are N pending review of each paper's CONSORT diagram.",
+ "trials": [
+  {"trial": "SCALE Obesity and Prediabetes", "missing": "S", "why": "LOCF imputation with differential completion (71.9% vs 64.4%)"},
+  {"trial": "STEP 3", "missing": "L", "why": "92.8% completed the trial"},
+  {"trial": "STEP 5", "missing": "L", "why": "92.8% completed the trial"},
+  {"trial": "OASIS 4", "missing": "S", "why": "Completion 81.5% vs 74.5%; values from conference presentation"}
+ ]
+}
