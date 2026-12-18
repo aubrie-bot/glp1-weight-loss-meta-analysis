@@ -18,3 +18,19 @@ os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
 open(os.path.join(ROOT, "docs", "index.html"), "w", encoding="utf-8").write(html)
 open(os.path.join(ROOT, "docs", ".nojekyll"), "w").close()
 print("wrote docs/index.html")
+
+# Cost-effectiveness page: same styles, engine shipped as a separate file so Node can test it too
+import csv, re, shutil
+style = re.search(r"<style>\n(.*?)</style>", open(os.path.join(ROOT, "site", "template.html"), encoding="utf-8").read(), re.S).group(1)
+spec = json.load(open(os.path.join(ROOT, "data", "cea_parameters.json"), encoding="utf-8"))
+lt = {r["age"]: [float(r["qx_male"]), float(r["qx_female"])]
+      for r in csv.DictReader(open(os.path.join(ROOT, "data", "us_life_table_2022.csv"), encoding="utf-8"))}
+cea = json.load(open(os.path.join(ROOT, "results", "cea_results.json"), encoding="utf-8"))
+cea_small = {"scenarios": {k: {"results": {d: {"icer": r["icer"]} for d, r in v["results"].items() if "icer" in r}}
+                           for k, v in cea["scenarios"].items()}}
+page = open(os.path.join(ROOT, "site", "cea_template.html"), encoding="utf-8").read()
+page = (page.replace("__STYLE__", style.rstrip()).replace("__SPEC__", json.dumps(spec)).replace("__LT__", json.dumps(lt))
+            .replace("__RESULTS__", json.dumps(cea_small)).replace("__DATE__", datetime.date.today().isoformat()))
+open(os.path.join(ROOT, "docs", "cost-effectiveness.html"), "w", encoding="utf-8").write(page)
+shutil.copy(os.path.join(ROOT, "site", "cea_engine.js"), os.path.join(ROOT, "docs", "cea_engine.js"))
+print("wrote docs/cost-effectiveness.html")

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are GLP-1-based Weight-loss Medicines Worth Their Price? · Cost-effectiveness Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="cea_engine.js"></script>
+<style>
+__STYLE__
+  .keys{grid-template-columns:repeat(3,1fr)}
+  input[type=number]{width:96px;padding:6px 8px;border:1px solid var(--line);font:inherit;font-size:.85rem;text-align:right}
+  input[type=number].changed{border-color:var(--coral);background:#fff6f3}
+  button{padding:8px 14px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-size:.82rem;cursor:pointer}
+  button.ghost{background:#fff;color:var(--navy)}
+  .tag.k-meta-analysis{border-color:#9fc3c3;color:var(--teal)}
+  .tag.k-published{border-color:#b9c7d6;color:var(--navy)}
+  .tag.k-derived{border-color:#c9bfa9;color:#7a6a45}
+  .tag.k-assumption{border-color:#e3b9ad;color:var(--coral)}
+  td.grp{background:var(--sand);font-weight:600;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .src{font-size:.76rem;color:var(--muted);max-width:420px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+  .flow .box{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--teal);padding:10px 12px;font-size:.84rem;min-width:150px}
+  .flow .arr{color:var(--muted);font-size:1.2rem}
+  .bad{color:var(--coral)} .good{color:#2f7d55}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Health economics &amp; outcomes research · Cost-effectiveness</div>
+  <h1>Are GLP-1-based weight-loss medicines worth their price?</h1>
+  <p>A deliberately simple cost-effectiveness model built on the <a href="index.html" style="color:#9fc3c3">meta-analysis</a> in this project. It turns the pooled weight loss into quality-adjusted life years (QALYs), type 2 diabetes avoided and medical costs, then asks what each drug costs per QALY gained at public prices. Every assumption is listed below with its source, and you can change any of them.</p>
+</div></header>
+<nav class="toc"><div class="wrap">
+  <a href="index.html">← Meta-analysis</a><a href="#summary">Summary</a><a href="#results">Results</a><a href="#tornado">One-way sensitivity</a><a href="#psa">Uncertainty</a><a href="#structure">Model</a><a href="#assumptions">All assumptions</a><a href="#validation">Validation</a><a href="#limits">Limitations</a>
+</div></nav>
+
+<div class="wrap">
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="ctrl">
+    <div><label for="scen">Price scenario</label><select id="scen"></select></div>
+    <div><label for="wtp">Willingness to pay per QALY</label><select id="wtp"><option value="50000">$50,000</option><option value="100000" selected>$100,000</option><option value="150000">$150,000</option></select></div>
+    <div id="priceInputs" style="display:flex;gap:14px"></div>
+    <div><button class="ghost" id="resetAll">Reset all inputs</button></div>
+  </div>
+  <div class="keys" id="keys"></div>
+  <div class="finding" id="headline"></div>
+  <div class="note" id="changedNote" style="display:none"></div>
+</section>
+
+<section id="results">
+  <h2>Results versus lifestyle alone</h2>
+  <p class="lead">Lifetime horizon, US health-care payer perspective, costs and QALYs discounted at 3% a year. All costs are per person. "Price for $X/QALY" is the annual drug price at which the drug would exactly meet the chosen willingness to pay.</p>
+  <div style="overflow-x:auto"><table id="resTable"></table></div>
+  <div class="note" id="frontierNote"></div>
+  <h3>How much the answer depends on price</h3>
+  <p class="lead">Cost per QALY for each drug under each public price, with the current inputs. Dashed lines: $100,000 and $150,000 per QALY.</p>
+  <div class="panel"><div id="scenChart" style="height:360px"></div></div>
+  <div class="src" id="priceSources" style="max-width:none;margin-top:8px"></div>
+</section>
+
+<section id="tornado">
+  <h2>One-way sensitivity analysis</h2>
+  <p class="lead">Each bar moves one input from its low to its high value (table below), holding the rest at the current values. Longest bars first. Uses the selected price scenario.</p>
+  <div class="ctrl"><div><label for="tDrug">Drug</label><select id="tDrug"></select></div></div>
+  <div class="panel"><div id="tornadoChart" style="height:560px"></div></div>
+</section>
+
+<section id="psa">
+  <h2>Probabilistic sensitivity analysis</h2>
+  <p class="lead">All uncertain inputs are drawn together from their distributions (listed in the assumptions table), 1,000 times, with the selected price fixed. Left: each dot is one simulation on the cost-effectiveness plane. Right: the probability that each option gives the most health for the money at each willingness to pay.</p>
+  <div class="ctrl"><div><button id="runPsa">Run again with current inputs</button></div><div class="src" id="psaStatus"></div></div>
+  <div class="grid2">
+    <div class="panel"><div id="planeChart" style="height:400px"></div></div>
+    <div class="panel"><div id="ceacChart" style="height:400px"></div></div>
+  </div>
+  <table id="psaTable" style="margin-top:14px"></table>
+</section>
+
+<section id="structure">
+  <h2>How the model works</h2>
+  <div class="flow">
+    <div class="box"><b>Weight loss</b><br>Extra % vs lifestyle, from the meta-analysis (trials without diabetes)</div><div class="arr">→</div>
+    <div class="box"><b>BMI change</b><br>Year 1 ramps up; plateau while on drug; regain after stopping</div><div class="arr">→</div>
+    <div class="box"><b>Quality of life</b><br>−0.006 per BMI unit; extra loss with diabetes</div>
+    <div class="box"><b>Type 2 diabetes</b><br>16% lower risk per kg lost (DPP)</div>
+    <div class="box"><b>Survival</b><br>US life table × BMI mortality gradient</div>
+    <div class="box"><b>Medical costs</b><br>$253 per BMI unit above 30</div>
+  </div>
+  <div class="grid2">
+  <div>
+    <h3>Structure</h3>
+    <p>A cohort model with yearly cycles. People start at age 45 with a BMI of 38 and no diabetes, like the SURMOUNT-1 and STEP 1 populations. Both arms get the same lifestyle support, so only the <i>extra</i> weight loss from the drug matters. Each year the model tracks who is alive, who has type 2 diabetes, and how far each arm's average BMI is from the lifestyle arm.</p>
+    <p>In year 1 everyone starts the drug. The effect builds up to its plateau, about 60% of the plateau on average. Year-1 dropouts are already inside the trial estimate (treatment-policy estimand). From year 2 a fixed share stops each year. People who stop pay nothing more and regain weight: two-thirds of the effect is gone within a year, as in the STEP 1 extension, and the rest the next year.</p>
+  </div>
+  <div>
+    <h3>Outcomes and formulas</h3>
+    <ul>
+      <li><b>Utility</b> = age norm − 0.006 × (BMI − 29.5) − diabetes decrement × share with diabetes.</li>
+      <li><b>Diabetes risk</b>: annual hazard = baseline hazard × 0.84<sup>kg lost</sup>.</li>
+      <li><b>Mortality</b> = life-table q<sub>x</sub> × 1.29<sup>(BMI − 29.5)/5</sup>, with the weight-loss part scaled by the "share of risk removed" input.</li>
+      <li><b>Costs</b> = drug + monitoring while on treatment + $253 × (BMI − 30) medical costs.</li>
+      <li>Half-cycle correction on survival; costs and QALYs discounted at 3%.</li>
+      <li><b>ICER</b> = Δcost / ΔQALY versus lifestyle; options compared on an efficiency frontier.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section id="assumptions">
+  <h2>All assumptions</h2>
+  <p class="lead">Every number the model uses. Edit the <b>Value</b> column to try your own; all results on the page update. Tags: <span class="tag k-meta-analysis">meta-analysis</span> from this project, <span class="tag k-published">published</span> from a cited source, <span class="tag k-derived">derived</span> arithmetic on a cited source, <span class="tag k-assumption">assumption</span> a modelling choice, always varied in the sensitivity analyses.</p>
+  <table id="paramTable"></table>
+  <p class="src" style="max-width:none;margin-top:10px" id="otherSources"></p>
+</section>
+
+<section id="validation">
+  <h2>Validation against ICER's 2025 model</h2>
+  <p class="lead">The Institute for Clinical and Economic Review (ICER) published a much larger model of the same drugs in December 2025. It is a useful check because it uses the same net prices.</p>
+  <table id="valTable"></table>
+  <div class="note">This model gives higher costs per QALY than ICER's. That is the expected direction, because this model leaves out several benefits that ICER counts: fewer heart attacks and strokes (ICER uses the SELECT trial's 20% reduction for semaglutide), and less kidney and liver disease. That also explains why the gap is larger for semaglutide, whose cardiovascular benefit is proven in a trial. Both models agree on the ranking (tirzepatide is better value than semaglutide at net prices) and put both drugs in the $50,000–$150,000 per QALY range. The annual price at which this model reaches $100,000/QALY (tirzepatide about <span id="thrT"></span>, semaglutide about <span id="thrS"></span>) is close to the low end of ICER's health-benefit price benchmarks ($11,700–$16,100 and $9,100–$12,500).</div>
+</section>
+
+<section id="limits">
+  <h2>Limitations</h2>
+  <ul>
+    <li><b>Simple by design.</b> No cardiovascular, kidney, liver, sleep-apnoea or osteoarthritis states. Their benefits enter only through the BMI-cost and BMI-mortality links, so the model probably <i>understates</i> the value of the drugs, especially semaglutide.</li>
+    <li><b>Observational links.</b> The effect of BMI on mortality and on medical costs comes from cohort and survey data, not from trials of these drugs. The "share of risk removed" input shows how much of the result depends on that.</li>
+    <li><b>Indirect efficacy.</b> Drug-vs-drug differences come from the meta-analysis's indirect comparisons, with their limits.</li>
+    <li><b>Prices move fast.</b> Net prices are confidential estimates from 2025; list prices are changing in 2027; self-pay prices depend on dose. Orforglipron has no published list or net price, so its self-pay price is used in every scenario.</li>
+    <li><b>Mixed cost years.</b> Costs are taken as published (2019–2026 US dollars) without inflation adjustment, which slightly understates medical-cost offsets.</li>
+    <li><b>No side-effect costs or disutility.</b> Gastrointestinal effects are mostly mild and temporary; gallbladder and pancreatitis events are not modelled.</li>
+    <li><b>Not peer reviewed.</b> A portfolio model to show method and transparency, not a reimbursement submission.</li>
+  </ul>
+</section>
+
+<footer>
+  Cynthia L., with Claude (Anthropic) as research and coding assistant; see the README for who did what · Model code: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis/blob/main/analysis/cea_model.py">analysis/cea_model.py</a> (the browser runs the same model, checked to match) · Built __DATE__.<br>
+  This page is an educational model based on published data and is not medical, pricing or coverage advice.
+</footer>
+</div>
+
+<script>
+const SPEC = __SPEC__;
+const LT = __LT__;
+const PYRES = __RESULTS__;
+const E = makeCEA(SPEC, LT);
+const $ = id => document.getElementById(id);
+const DRUGS = SPEC.drugs;
+const COLORS = {"Tirzepatide": "#1f3a5f", "Semaglutide SC": "#2a7f7f", "Orforglipron": "#c8553d", "Lifestyle": "#9aa6b2"};
+const NAMES = {"Tirzepatide": "Tirzepatide", "Semaglutide SC": "Semaglutide 2.4 mg", "Orforglipron": "Orforglipron", "Lifestyle": "Lifestyle alone"};
+const PRM = Object.fromEntries(SPEC.parameters.map(p => [p.id, p]));
+let P = Object.assign({}, E.BASE);
+let customPrices = null;
+
+const usd = v => v == null || !isFinite(v) ? '—' : (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+const icerTxt = (r) => r.dQ <= 0 ? (r.dC <= 0 ? 'n/a' : 'Dominated') : r.dC <= 0 ? 'Saves money' : usd(r.icer);
+const fmtVal = (v, p) => p.unit.startsWith('$') ? v.toLocaleString('en-US') : String(+(+v).toPrecision(4));
+
+function prices() {
+  const sc = SPEC.price_scenarios[$('scen').value].prices;
+  return customPrices ? customPrices : Object.assign({}, sc);
+}
+
+function setupControls() {
+  $('scen').innerHTML = Object.entries(SPEC.price_scenarios).map(([k, s]) => `<option value="${k}">${s.label}</option>`).join('');
+  $('tDrug').innerHTML = DRUGS.map(d => `<option value="${d}">${NAMES[d]}</option>`).join('');
+  $('scen').onchange = () => { customPrices = null; renderPriceInputs(); renderAll(); };
+  $('wtp').onchange = renderAll;
+  $('tDrug').onchange = renderTornado;
+  $('runPsa').onclick = renderPsa;
+  $('resetAll').onclick = () => { P = Object.assign({}, E.BASE); customPrices = null; renderPriceInputs(); renderParams(); renderAll(); renderPsa(); };
+  renderPriceInputs();
+}
+
+function renderPriceInputs() {
+  const pr = prices();
+  $('priceInputs').innerHTML = DRUGS.map(d => `<div><label for="pr_${d}">${NAMES[d]} $/year</label><input type="number" step="100" id="pr_${d}" value="${pr[d]}"></div>`).join('');
+  DRUGS.forEach(d => $('pr_' + d).oninput = () => {
+    customPrices = Object.fromEntries(DRUGS.map(x => [x, +$('pr_' + x).value || 0]));
+    renderAll();
+  });
+}
+
+function renderParams() {
+  let html = '<tr><th>Input</th><th class="num">Value</th><th class="num">Low</th><th class="num">High</th><th>Uncertainty (PSA)</th><th>Type</th><th>Source</th></tr>', grp = null;
+  const distTxt = p => {
+    const d = p.dist_params || {};
+    return {fixed: 'fixed', normal: `normal(${d.mean}, sd ${d.sd})`, uniform: `uniform ${d.min}–${d.max}`, beta: `beta(${d.alpha}, ${d.beta})`,
+            lognormal: 'lognormal, from 95% CI', gamma: `gamma(shape ${d.shape})`}[p.dist];
+  };
+  SPEC.parameters.forEach(p => {
+    if (p.group !== grp) { grp = p.group; html += `<tr><td class="grp" colspan="7">${grp}</td></tr>`; }
+    const link = p.url ? (p.url.startsWith('http') ? ` <a href="${p.url}" target="_blank" rel="noopener">link</a>` : ` <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis/blob/main/${p.url}" target="_blank" rel="noopener">link</a>`) : '';
+    html += `<tr><td>${p.label}<div class="src">${p.unit}</div></td>
+      <td class="num"><input type="number" step="any" data-id="${p.id}" value="${P[p.id]}" class="${P[p.id] !== p.base ? 'changed' : ''}"></td>
+      <td class="num">${fmtVal(p.low, p)}</td><td class="num">${fmtVal(p.high, p)}</td><td class="src">${distTxt(p)}</td>
+      <td><span class="tag k-${p.kind}">${p.kind}</span></td><td class="src">${p.source}${link}</td></tr>`;
+  });
+  $('paramTable').innerHTML = html;
+  document.querySelectorAll('#paramTable input').forEach(inp => inp.onchange = () => {
+    const v = parseFloat(inp.value); if (!isFinite(v)) { inp.value = P[inp.dataset.id]; return; }
+    P[inp.dataset.id] = v; inp.classList.toggle('changed', v !== PRM[inp.dataset.id].base); renderAll();
+  });
+  const u = SPEC.utility_age_norms, l = SPEC.life_table;
+  $('otherSources').innerHTML = `Also used: US EQ-5D age norms (${u.bands.map(b => `${b[0]}–${b[1]}: ${b[2]}`).join(', ')}), <a href="${u.url}" target="_blank" rel="noopener">${u.source}</a>. Background mortality: <a href="${l.url}" target="_blank" rel="noopener">${l.source}</a>, weighted by the share female; the table is in <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis/blob/main/${l.file}" target="_blank" rel="noopener">${l.file}</a>.`;
+}
+
+function renderAll() {
+  const pr = prices(), w = $('wtp').value, res = E.evaluate(P, pr), fr = E.frontier(res);
+  // key tiles
+  $('keys').innerHTML = DRUGS.map(d => {
+    const r = res[d];
+    return `<div class="key" style="border-top-color:${COLORS[d]}"><div class="k">${NAMES[d]}</div><div class="v">${icerTxt(r)}</div><div class="s">per QALY vs lifestyle at ${usd(pr[d])}/year · meets $${(+w/1000)}k/QALY at ≤ ${usd(r.threshold[w])}/year</div></div>`;
+  }).join('');
+  const ok = DRUGS.filter(d => res[d].dQ > 0 && (res[d].dC <= 0 || res[d].icer <= +w));
+  const best = fr.frontier.filter(f => f.icer == null || f.icer <= +w).pop().option;
+  $('headline').innerHTML = `<b>At ${$('scen').selectedOptions[0].text.toLowerCase()}${customPrices ? ' (edited)' : ''} and $${(+w).toLocaleString()} per QALY:</b> ` +
+    (ok.length ? `${ok.map(d => NAMES[d]).join(', ').replace(/, ([^,]*)$/, ' and $1')} ${ok.length > 1 ? 'are' : 'is'} cost-effective compared with lifestyle alone. ` : 'none of the drugs is cost-effective compared with lifestyle alone. ') +
+    (best !== 'Lifestyle' ? `Compared with each other, <b>${NAMES[best]}</b> gives the most health for the money. ` : '') +
+    'Price drives the answer. Across the four public price scenarios, ' + ['Tirzepatide', 'Semaglutide SC'].map(d => {
+      const v = Object.values(SPEC.price_scenarios).map(s => E.evaluate(P, s.prices)[d]).filter(r => r.dQ > 0).map(r => r.icer);
+      return `${NAMES[d]} ranges from ${usd(Math.min(...v))} to ${usd(Math.max(...v))} per QALY`; }).join(' and ') + '.';
+  const changed = SPEC.parameters.filter(p => P[p.id] !== p.base);
+  $('changedNote').style.display = changed.length || customPrices ? 'block' : 'none';
+  $('changedNote').innerHTML = 'You have changed: ' + [...changed.map(p => `${p.label} (${P[p.id]})`), ...(customPrices ? ['drug prices'] : [])].join('; ') + '. <a href="#" id="rst">Reset</a>';
+  if ($('rst')) $('rst').onclick = e => { e.preventDefault(); $('resetAll').click(); };
+
+  // results table
+  $('resTable').innerHTML = `<tr><th>Drug</th><th class="num">Annual price</th><th class="num">Drug + monitoring cost</th><th class="num">Medical costs avoided</th><th class="num">Net extra cost</th><th class="num">QALYs gained</th><th class="num">Life-years gained</th><th class="num">T2D avoided per 1,000 (10 y)</th><th class="num">Cost per QALY</th><th class="num">Price for $${+w/1000}k/QALY</th></tr>` +
+    DRUGS.map(d => { const r = res[d]; return `<tr><td><b style="color:${COLORS[d]}">${NAMES[d]}</b></td><td class="num">${usd(pr[d])}</td><td class="num">${usd(r.drug_cost)}</td><td class="num">${usd(r.med_offset)}</td><td class="num">${usd(r.dC)}</td><td class="num">${r.dQ.toFixed(3)}</td><td class="num">${r.dLY.toFixed(3)}</td><td class="num">${r.t2d10_avoided_per_1000.toFixed(0)}</td><td class="num"><b>${icerTxt(r)}</b></td><td class="num">${usd(r.threshold[w])}</td></tr>`; }).join('');
+  $('frontierNote').innerHTML = '<b>Comparing all four options together</b> (efficiency frontier): ' +
+    fr.frontier.map(f => f.icer == null ? NAMES[f.option] : `${NAMES[f.option]} (${usd(f.icer)}/QALY vs ${NAMES[f.vs].toLowerCase()})`).join(' → ') +
+    (fr.dominated.length ? '. ' + fr.dominated.map(x => `${NAMES[x.option]} is ${x.type}`).join('; ') + ' (another option, or a mix of two, gives more QALYs for the money).' : '.') +
+    ' This uses indirect drug-vs-drug comparisons from the meta-analysis.';
+
+  // scenario chart
+  const keys = Object.keys(SPEC.price_scenarios);
+  const traces = DRUGS.map(d => ({type: 'bar', name: NAMES[d], marker: {color: COLORS[d]},
+    x: keys.map(k => SPEC.price_scenarios[k].label.replace(/ \(.*\)/, '')),
+    y: keys.map(k => { const r = E.evaluate(P, SPEC.price_scenarios[k].prices)[d]; return r.dQ > 0 ? Math.max(r.icer, 0) : null; }),
+    hovertemplate: '%{x}<br>' + NAMES[d] + ': $%{y:,.0f}/QALY<extra></extra>'}));
+  Plotly.react('scenChart', traces, {barmode: 'group', margin: {l: 70, r: 10, t: 10, b: 60}, font: {family: 'Inter', size: 12},
+    yaxis: {title: 'Cost per QALY ($)', tickformat: ',.0f'}, legend: {orientation: 'h', y: -0.18},
+    shapes: [100000, 150000].map(v => ({type: 'line', xref: 'paper', x0: 0, x1: 1, y0: v, y1: v, line: {dash: 'dash', color: '#5d6b7a', width: 1}}))},
+    {responsive: true, displayModeBar: false});
+  $('priceSources').innerHTML = 'Price sources: ' + keys.map(k => { const s = SPEC.price_scenarios[k]; return `<b>${s.label}</b>: ${s.source} (<a href="${s.url}" target="_blank" rel="noopener">source</a>).`; }).join(' ');
+
+  // validation
+  const net = E.evaluate(P, SPEC.price_scenarios.net.prices), V = SPEC.validation_target;
+  $('valTable').innerHTML = '<tr><th>Drug</th><th class="num">ICER 2025 model ($/QALY)</th><th class="num">This model, net price, current inputs</th><th class="num">This model, base case</th></tr>' +
+    Object.keys(V.per_qaly).map(d => `<tr><td>${NAMES[d]}</td><td class="num"><a href="${V.url}" target="_blank" rel="noopener">${usd(V.per_qaly[d])}</a></td><td class="num">${icerTxt(net[d])}</td><td class="num">${usd(PYRES.scenarios.net.results[d].icer)}</td></tr>`).join('');
+  $('thrT').textContent = usd(net['Tirzepatide'].threshold['100000']);
+  $('thrS').textContent = usd(net['Semaglutide SC'].threshold['100000']);
+  renderTornado();
+}
+
+function renderTornado() {
+  const d = $('tDrug').value, t = E.tornado(P, prices(), d), base = t.base;
+  const rows = t.rows.slice().reverse();
+  const lab = r => `${r.label} (${fmtVal(r.low, PRM[r.id])} – ${fmtVal(r.high, PRM[r.id])})`;
+  const cap = v => v == null ? 1e6 : Math.min(v, 1e6);
+  Plotly.react('tornadoChart', [
+    {type: 'bar', orientation: 'h', name: 'Low value', y: rows.map(lab), base: rows.map(() => base), x: rows.map(r => cap(r.icer_low) - base), marker: {color: '#9fc3c3'},
+     customdata: rows.map(r => r.icer_low), hovertemplate: 'Low: $%{customdata:,.0f}/QALY<extra></extra>'},
+    {type: 'bar', orientation: 'h', name: 'High value', y: rows.map(lab), base: rows.map(() => base), x: rows.map(r => cap(r.icer_high) - base), marker: {color: '#1f3a5f'},
+     customdata: rows.map(r => r.icer_high), hovertemplate: 'High: $%{customdata:,.0f}/QALY<extra></extra>'}],
+    {barmode: 'overlay', margin: {l: 400, r: 20, t: 10, b: 50}, font: {family: 'Inter', size: 11},
+     xaxis: {title: `${NAMES[d]}: cost per QALY ($), base ${usd(base)}`, tickformat: ',.0f'}, legend: {orientation: 'h', y: -0.1},
+     shapes: [{type: 'line', x0: base, x1: base, yref: 'paper', y0: 0, y1: 1, line: {color: '#c8553d', width: 1.5}}]},
+    {responsive: true, displayModeBar: false});
+}
+
+function renderPsa() {
+  $('psaStatus').textContent = 'Running 1,000 simulations…';
+  setTimeout(() => {
+    const t0 = performance.now(), pr = prices(), R = E.psa(P, pr, 1000, 2026);
+    $('psaStatus').textContent = `1,000 simulations in ${Math.round(performance.now() - t0)} ms, seed 2026, ${$('scen').selectedOptions[0].text.toLowerCase()}${customPrices ? ' (edited)' : ''}.`;
+    const maxQ = Math.max(...DRUGS.flatMap(d => R.scatter[d].map(s => s[1])));
+    Plotly.react('planeChart', [
+      ...DRUGS.map(d => ({type: 'scattergl', mode: 'markers', name: NAMES[d], x: R.scatter[d].map(s => s[1]), y: R.scatter[d].map(s => s[0]),
+        marker: {size: 4, opacity: .45, color: COLORS[d]}, hovertemplate: '%{x:.3f} QALY, $%{y:,.0f}<extra>' + NAMES[d] + '</extra>'})),
+      {type: 'scatter', mode: 'lines', name: '$100k/QALY', x: [0, maxQ], y: [0, maxQ * 100000], line: {dash: 'dash', color: '#5d6b7a', width: 1}, hoverinfo: 'skip'}],
+      {margin: {l: 70, r: 10, t: 10, b: 50}, font: {family: 'Inter', size: 12}, xaxis: {title: 'QALYs gained vs lifestyle'},
+       yaxis: {title: 'Extra cost vs lifestyle ($)', tickformat: ',.0f'}, legend: {orientation: 'h', y: -0.2}}, {responsive: true, displayModeBar: false});
+    Plotly.react('ceacChart', Object.keys(R.ceac_best).map(k => ({type: 'scatter', mode: 'lines', name: NAMES[k], x: R.grid, y: R.ceac_best[k],
+      line: {color: COLORS[k], width: 2}, hovertemplate: '$%{x:,.0f}/QALY: %{y:.0%}<extra>' + NAMES[k] + '</extra>'})),
+      {margin: {l: 60, r: 10, t: 10, b: 50}, font: {family: 'Inter', size: 12}, xaxis: {title: 'Willingness to pay per QALY ($)', tickformat: ',.0f'},
+       yaxis: {title: 'Probability most cost-effective', tickformat: '.0%', range: [0, 1]}, legend: {orientation: 'h', y: -0.2}}, {responsive: true, displayModeBar: false});
+    const ix = w => R.grid.indexOf(w);
+    $('psaTable').innerHTML = '<tr><th>Drug</th><th class="num">Mean extra cost</th><th class="num">Mean QALYs gained</th><th class="num">95% range of QALYs</th><th class="num">P(cost-effective vs lifestyle) at $50k</th><th class="num">at $100k</th><th class="num">at $150k</th></tr>' +
+      DRUGS.map(d => { const s = R.scatter[d], c = s.map(x => x[0]), q = s.map(x => x[1]).sort((a, b) => a - b), m = a => a.reduce((x, y) => x + y, 0) / a.length;
+        return `<tr><td>${NAMES[d]}</td><td class="num">${usd(m(c))}</td><td class="num">${m(q).toFixed(3)}</td><td class="num">${q[24].toFixed(3)} to ${q[974].toFixed(3)}</td>${[50000, 100000, 150000].map(w => `<td class="num">${(R.ceac_vs_lifestyle[d][ix(w)] * 100).toFixed(0)}%</td>`).join('')}</tr>`; }).join('');
+  }, 30);
+}
+
+setupControls(); renderParams(); renderAll(); renderPsa();
+</script>
+</body>
+</html>

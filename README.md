@@ -1,6 +1,7 @@
 # GLP-1-based Therapies for Weight Loss: a Meta-analysis of Phase 3 Trials
 
 **Live site:** https://aubrie-bot.github.io/glp1-weight-loss-meta-analysis/
+**Cost-effectiveness model:** https://aubrie-bot.github.io/glp1-weight-loss-meta-analysis/cost-effectiveness.html ([details below](#cost-effectiveness-model))
 
 How much additional weight loss do incretin-based anti-obesity medicines produce compared with placebo,
 and why do trial results differ so much? This project pools 18 placebo-controlled phase 3 trials of
@@ -64,6 +65,88 @@ independent head-to-head check, and an interactive site where readers can drop t
 **What it does not replace:** the published network meta-analyses are systematic, cover far more trials and outcomes
 (safety, quality of life, cardiovascular events) and grade certainty of evidence.
 
+## Cost-effectiveness model
+
+**Page:** https://aubrie-bot.github.io/glp1-weight-loss-meta-analysis/cost-effectiveness.html
+
+What does each drug cost per quality-adjusted life year (QALY) gained, compared with lifestyle support alone, at public
+US prices? The model takes the weight loss from this meta-analysis (trials without diabetes) and follows a cohort
+like the SURMOUNT-1 and STEP 1 populations (age 45, BMI 38, no diabetes) over a lifetime.
+
+```
+extra weight loss (meta-analysis) -> BMI -> quality of life      (-0.006 utility per BMI unit, ICER 2025)
+                                         -> type 2 diabetes risk (16% lower per kg lost, DPP)
+                                         -> mortality            (HR 1.29 per 5 BMI units, Global BMI Mortality Collaboration)
+                                         -> medical costs        ($253 per BMI unit above 30, Ward 2021)
+```
+
+Yearly cycles, US health-care payer perspective, 3% discounting, half-cycle correction. Year-1 dropouts are inside
+the trial estimate; from year 2, 15% stop each year, stop paying, and regain the weight (two-thirds within a year,
+as in the STEP 1 extension).
+
+### Base case (estimated net prices)
+
+| | Annual price | Net extra cost | QALYs gained | Cost per QALY | Price for $100k/QALY | T2D avoided per 1,000 at 10 y |
+|---|---|---|---|---|---|---|
+| Tirzepatide | $7,973 | $36,141 | 0.531 | **$68,089** | $11,010 | 185 |
+| Semaglutide 2.4 mg | $6,830 | $33,114 | 0.366 | **$90,389** | $7,462 | 151 |
+| Orforglipron | $4,788* | $23,150 | 0.292 | **$79,209** | $5,880 | 130 |
+
+\*No published net or list price; the self-pay price is used in every scenario.
+
+On the efficiency frontier (all options compared together), tirzepatide is the only drug that is not extendedly
+dominated; this rests on the meta-analysis's indirect drug-vs-drug comparison.
+
+**Price drives the answer.** Cost per QALY by price scenario:
+
+| | Net (ICER/SSR Health) | List 2026 | Announced list 2027 | Manufacturer self-pay |
+|---|---|---|---|---|
+| Tirzepatide | $68,089 | $132,667 | $132,667 | $45,642 |
+| Semaglutide 2.4 mg | $90,389 | $253,186 | $119,962 | $55,525 |
+
+### Sensitivity analyses
+
+- **One-way (tornado):** the biggest levers are counting the full cost of diabetes on top of the BMI cost
+  (tirzepatide becomes roughly cost-neutral, but this double counts and is shown only as an upper bound),
+  time horizon (10 years: $113,816), how much of the observational BMI-mortality link weight loss really removes
+  (none: $98,750), baseline BMI, and the pooled weight-loss estimate.
+- **Probabilistic (2,000 draws):** probability of being cost-effective against lifestyle at $100,000/QALY:
+  tirzepatide 96%, orforglipron 78%, semaglutide 59%. At $150,000/QALY all are at or above 99%.
+
+### Validation
+
+ICER's December 2025 model, at the same net prices, gives $57,779/QALY for tirzepatide and $66,355 for semaglutide.
+This model is higher, as expected, because it leaves out cardiovascular, kidney and liver benefits (ICER uses the
+SELECT trial's 20% cardiovascular reduction for semaglutide, which is why the gap is larger for semaglutide). The two
+models agree on the ranking, and this model's $100k/QALY prices sit near the low end of ICER's health-benefit price
+benchmarks ($11,700–$16,100 tirzepatide; $9,100–$12,500 semaglutide).
+
+### Every assumption, in one place
+
+All inputs, with value, sensitivity bounds, distribution, source link and whether each one is published, derived,
+from this meta-analysis or an assumption, are in [`data/cea_parameters.json`](data/cea_parameters.json) and in the
+table on the page, where each can be edited. The ones that are **assumptions** (no single source):
+
+| Assumption | Base | Range tested |
+|---|---|---|
+| Year-1 average effect as a share of the plateau | 0.60 | 0.45–0.80 |
+| Annual discontinuation from year 2 | 15% | 5–40% |
+| Effect left in year 2 after stopping | 0.17 | 0–0.33 |
+| Utility lost with type 2 diabetes | 0.04 | 0.02–0.07 |
+| Survival benefit realised from weight loss | 100% of the observational gradient | 0–100% |
+| Extra T2D cost beyond the BMI cost | $0 (avoids double counting) | $0–$12,022 |
+| Monitoring and visits on treatment | $250/year | $0–$600 |
+| Reference BMI for age norms and life table | 29.5 | — |
+| Time horizon | lifetime (to age 100) | 10 years |
+
+**What the model leaves out:** cardiovascular, kidney, liver, sleep-apnoea and joint disease as separate states;
+side-effect costs; inflation adjustment of costs (2019–2026 dollars as published); productivity. It is a transparent
+portfolio model, not a reimbursement submission.
+
+**Checks:** hand-calculable tests in `tests/test_cea.py`; the browser engine (`site/cea_engine.js`) reproduces
+every base-case and tornado number from the Python model (`scripts/check_cea_js.py`, largest relative difference
+about 1e-13).
+
 ## Methods
 
 - **Eligibility:** phase 3, double-blind, placebo-controlled RCTs; adults with overweight/obesity with or
@@ -86,7 +169,8 @@ independent head-to-head check, and an interactive site where readers can drop t
 - Single reviewer for data extraction and risk-of-bias judgements; missing-data risk has been assessed for only
   some trials so far.
 - Between-drug differences are indirect comparisons across trials with different populations and placebo responses.
-- One outcome only: tolerability, discontinuation, cardiometabolic outcomes, weight regain and costs are not analysed.
+- One outcome only in the meta-analysis: tolerability, discontinuation and cardiometabolic outcomes are not pooled.
+  Costs are handled by the separate, simpler cost-effectiveness model above.
 - All trials were manufacturer-funded.
 
 ## Repo layout
@@ -95,14 +179,23 @@ independent head-to-head check, and an interactive site where readers can drop t
 data/trials.csv            extracted trial data, with the source link for every row
 data/risk_of_bias.json     risk-of-bias notes
 data/published_meta_analyses.json  published estimates used for comparison, with sources
+data/cea_parameters.json   every cost-effectiveness input, with source and sensitivity range
+data/us_life_table_2022.csv  US life table (NVSR vol. 74 no. 2), background mortality
 analysis/meta_analysis.py  the analysis           -> results/results.json
-scripts/build_site.py      builds docs/index.html from results + site/template.html
+analysis/cea_model.py      cost-effectiveness     -> results/cea_results.json
+site/cea_engine.js         the same model in JavaScript, used by the page
+scripts/build_site.py      builds docs/index.html and docs/cost-effectiveness.html
+scripts/check_cea_js.py    checks the JavaScript model against Python (needs Node.js)
+tests/test_cea.py          hand-calculable checks of the cost-effectiveness model
 docs/                      the interactive site (GitHub Pages)
 ```
 
 ```bash
 pip install -r requirements.txt
 python analysis/meta_analysis.py
+python analysis/cea_model.py
+python tests/test_cea.py
+python scripts/check_cea_js.py
 python scripts/build_site.py
 ```
 
@@ -115,6 +208,8 @@ This project was done with Claude (Anthropic) as research and coding assistant. 
   meta-analysis, as a health economics and outcomes research (HEOR) portfolio piece.
 - Asked for the comparison with published meta-analyses and for an explanation of why results differ, after
   reviewing the first version, which had no such comparison.
+- Asked for a cost-effectiveness extension built on the meta-analysis, using public prices and efficacy, with a
+  simple ICER, sensitivity analyses and every assumption listed openly.
 - Reviews the results and decides what the project claims.
 
 **Claude (AI assistant)**
@@ -122,13 +217,15 @@ This project was done with Claude (Anthropic) as research and coding assistant. 
   effects, Hartung-Knapp intervals, meta-regression, sensitivity analyses, the SURMOUNT-5 external check).
 - Located the trial reports and the published meta-analyses, and extracted the effect sizes from abstracts.
 - Wrote the analysis code, the interactive site and this README, and made the partial risk-of-bias judgements.
+- For the cost-effectiveness model: chose the model structure, found the prices and other inputs, set the values
+  marked "assumption", wrote the model in Python and JavaScript, and wrote the tests and the page.
 
 **How the output was checked:** every effect size links to its source and derived values are flagged; the
 estimators were cross-checked against independent implementations; the in-browser results reproduce the Python
 results; the head-to-head trial and the published meta-analyses serve as external checks.
 
-**Not yet done by a person:** independent double extraction of the trial data, and risk-of-bias review of each
-trial's full report. Until then, check numbers against the original papers before relying on them.
+**Not yet done by a person:** independent double extraction of the trial data, risk-of-bias review of each
+trial's full report, and a review of the cost-effectiveness inputs, especially those marked "assumption". Until then, check numbers against the original papers before relying on them.
 
 This repository summarizes published research for educational purposes and is not medical advice.
 
