@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLP-1-based Therapies for Weight Loss · Meta-analysis of Phase 3 Trials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jstat@1.9.6/dist/jstat.min.js"></script>
+<style>
+  :root{--ink:#1b2a3a;--muted:#5d6b7a;--line:#dde3ea;--paper:#fbfaf7;--white:#fff;--navy:#1f3a5f;--teal:#2a7f7f;--coral:#c8553d;--sand:#f1ece3;--soft:#eef3f7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .serif,h1,h2,h3{font-family:"Source Serif 4",Georgia,serif}
+  header{background:var(--navy);color:#f3f6fa;padding:44px 0 36px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:#9fc3c3}
+  h1{font-size:2.4rem;font-weight:600;margin:10px 0 8px;line-height:1.2}
+  header p{max-width:820px;color:#cdd8e4;margin:0}
+  nav.toc{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:24px;overflow-x:auto}
+  nav.toc a{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:14px 0;white-space:nowrap;border-bottom:2px solid transparent}
+  nav.toc a:hover{color:var(--navy);border-bottom-color:var(--teal)}
+  section{padding:40px 0 8px}
+  h2{font-size:1.75rem;font-weight:600;margin:0 0 6px}
+  h3{font-size:1.2rem;margin:24px 0 8px}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:860px}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+  .key{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--teal);padding:16px 18px}
+  .key .k{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .key .v{font-family:"Source Serif 4",Georgia,serif;font-size:1.9rem;font-weight:600;margin:4px 0 2px;color:var(--navy)}
+  .key .s{font-size:.8rem;color:var(--muted)}
+  .finding{background:var(--white);border-left:4px solid var(--coral);padding:16px 20px;margin:18px 0;font-size:.95rem}
+  .note{background:var(--soft);padding:12px 16px;font-size:.85rem;color:#3c5266;margin:12px 0}
+  .panel{background:var(--white);border:1px solid var(--line);padding:16px}
+  .ctrl{display:flex;flex-wrap:wrap;gap:18px;align-items:end;margin:10px 0 14px}
+  .ctrl label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  select{padding:8px 10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.88rem;color:var(--ink)}
+  .chk{font-size:.85rem;display:flex;gap:8px;align-items:center}
+  .chk input{accent-color:var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:.84rem;background:var(--white)}
+  th{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px;border-bottom:2px solid var(--navy);font-weight:600;white-space:nowrap}
+  td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  tr.off td{color:#aab4bf}
+  a{color:var(--teal)}
+  .tag{display:inline-block;font-size:.66rem;padding:1px 6px;border:1px solid var(--line);color:var(--muted);margin-left:4px;white-space:nowrap}
+  .tag.warn{border-color:#e3b9ad;color:var(--coral)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .rob td{text-align:center} .rob td:first-child{text-align:left}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:50%}
+  .low{background:#3f9b6b}.some{background:#e0b341}.high{background:var(--coral)}.na{background:#fff;border:1.5px dashed #9aa6b2}
+  footer{margin-top:50px;padding:30px 0 50px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+  @media(max-width:860px){.keys,.grid2{grid-template-columns:1fr 1fr}h1{font-size:1.8rem}.wrap{padding:0 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Evidence synthesis · Health economics &amp; outcomes research</div>
+  <h1>How much weight do GLP-1-based medicines add beyond placebo?</h1>
+  <p>A random-effects meta-analysis of 18 placebo-controlled phase 3 trials of liraglutide, semaglutide, tirzepatide, orforglipron and cagrilintide–semaglutide in adults with overweight or obesity. Every number links back to its published source.</p>
+</div></header>
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Summary</a><a href="#forest">Forest plot</a><a href="#why">Why effects differ</a><a href="#robust">Robustness</a><a href="#validation">External check</a><a href="#bias">Bias</a><a href="#data">Data &amp; sources</a><a href="#methods">Methods</a>
+</div></nav>
+
+<div class="wrap">
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="keys" id="keys"></div>
+  <div class="finding" id="headline"></div>
+</section>
+
+<section id="forest">
+  <h2>Forest plot</h2>
+  <p class="lead">Placebo-subtracted change in body weight, percentage points (negative = more weight lost). Untick trials in the table below to re-run the analysis without them; every estimate on this page updates.</p>
+  <div class="ctrl">
+    <div><label>Group by</label><select id="groupBy"><option value="agent">Agent</option><option value="class">Drug class</option><option value="diabetes">Type 2 diabetes</option><option value="none">No grouping</option></select></div>
+    <div><label>Order within group</label><select id="orderBy"><option value="effect">Effect size</option><option value="year">Year</option></select></div>
+    <label class="chk"><input type="checkbox" id="showPI" checked> Show 95% prediction interval</label>
+  </div>
+  <div class="panel"><div id="forestPlot"></div></div>
+  <p class="note">Squares are trials (size ∝ random-effects weight); horizontal lines are 95% CIs. Diamonds are pooled estimates (REML τ², Hartung-Knapp CI). The thin bar under the overall diamond is the prediction interval: the range in which the effect of a new, similar trial would be expected to fall. Subgroups with only two trials (CagriSema, orforglipron, oral semaglutide) have very wide Hartung-Knapp intervals because the t distribution has one degree of freedom; treat those subtotals as descriptive.</p>
+</section>
+
+<section id="why">
+  <h2>Why effects differ</h2>
+  <p class="lead">Heterogeneity is extreme, so the single pooled number is less informative than what explains the spread. A meta-regression with drug class and diabetes status explains most of it.</p>
+  <div class="grid2">
+    <div><table id="mrTable"></table><p class="note" id="mrNote"></p></div>
+    <div class="panel"><div id="bubble" style="height:360px"></div></div>
+  </div>
+  <h3>Subgroups</h3>
+  <table id="subTable"></table>
+</section>
+
+<section id="robust">
+  <h2>Robustness</h2>
+  <p class="lead">Does the overall estimate depend on any single trial or on analytic choices?</p>
+  <div class="grid2">
+    <div><h3>Sensitivity analyses</h3><table id="sensTable"></table></div>
+    <div><h3>Leave-one-out</h3><div class="panel"><div id="looPlot" style="height:420px"></div></div></div>
+  </div>
+</section>
+
+<section id="validation">
+  <h2>External check against a head-to-head trial</h2>
+  <p class="lead">Comparing drugs across placebo-controlled trials is indirect, because the trials differ in populations and placebo response. SURMOUNT-5 compared tirzepatide and semaglutide directly and was <b>not</b> used in the pooled analysis, so it is an independent check.</p>
+  <div class="panel"><div id="valPlot" style="height:200px"></div></div>
+  <p class="note" id="valNote"></p>
+</section>
+
+<section id="bias">
+  <h2>Risk of bias and small-study effects</h2>
+  <div class="grid2">
+    <div>
+      <h3>Risk of bias (RoB 2, outcome: % weight change)</h3>
+      <table class="rob" id="robTable"></table>
+      <p class="note">Simplified judgements from the published reports. Missing-data risk is marked only where completion figures were checked; the rest are pending a full review of each CONSORT diagram. All trials were funded by the manufacturer, which RoB 2 does not score but readers should weigh.</p>
+    </div>
+    <div>
+      <h3>Funnel plot</h3>
+      <div class="panel"><div id="funnel" style="height:340px"></div></div>
+      <p class="note" id="eggerNote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <h2>Data &amp; sources</h2>
+  <p class="lead">One comparison per trial: the highest dose studied against placebo, at the primary time point. Values flagged <span class="tag warn">derived</span> were not reported as a treatment difference with a CI and were reconstructed as described.</p>
+  <div style="overflow-x:auto"><table id="dataTable"></table></div>
+</section>
+
+<section id="methods">
+  <h2>Methods and limitations</h2>
+  <div class="grid2">
+  <div>
+    <h3>Eligibility</h3>
+    <p>Phase 3, double-blind, placebo-controlled RCTs in adults with overweight or obesity (with or without type 2 diabetes), at least 52 weeks, with percent change in body weight as the primary outcome, for incretin-based agents approved or in late-stage development (liraglutide 3.0 mg, semaglutide 2.4 mg SC, oral semaglutide, tirzepatide, orforglipron, cagrilintide–semaglutide).</p>
+    <p><b>Excluded:</b> randomized-withdrawal trials (STEP 4, SURMOUNT-4), active-comparator trials (STEP 8, SURMOUNT-5), cardiovascular-outcome trials where weight is secondary (SELECT), and trials in specific comorbid populations.</p>
+    <h3>Statistics</h3>
+    <p>Effect size: estimated treatment difference (ETD) in percentage points, SE = CI width / 3.92. Random-effects model; τ² by REML (DerSimonian-Laird as a check); 95% CI by Hartung-Knapp-Sidik-Jonkman; prediction interval with t<sub>k−2</sub>. Subgroup differences by Q-between; meta-regression by REML with Knapp-Hartung SEs; small-study effects by Egger's test. Estimates were verified against two independent implementations (statsmodels for DerSimonian-Laird, Fisher scoring for REML).</p>
+  </div>
+  <div>
+    <h3>Limitations</h3>
+    <ul>
+      <li><b>Targeted, not systematic, search.</b> Trials were identified from the phase 3 programmes of each agent, not from a protocol-registered database search, so this is a structured evidence synthesis rather than a full systematic review.</li>
+      <li><b>Single reviewer.</b> Data were extracted and risk of bias judged by one person, without independent double extraction.</li>
+      <li><b>Estimands differ.</b> SCALE Obesity and Prediabetes predates the estimand framework (LOCF); the rest use treatment-policy or treatment-regimen estimands. A sensitivity analysis restricts to the latter.</li>
+      <li><b>Derived SEs.</b> For five trials, SEs were reconstructed from per-arm CIs (ignoring covariate adjustment, so slightly conservative) or from a kg-scale CI.</li>
+      <li><b>Indirect comparisons.</b> Differences between agents come from different trials with different populations and placebo responses; they are not randomized comparisons.</li>
+      <li><b>One outcome.</b> Weight change only; tolerability, discontinuation, cardiometabolic outcomes, weight regain after stopping and costs are not analysed here.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<footer>
+  Built by Cynthia L. · Data: published trial reports linked in the table · Analysis code and data: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis">github.com/aubrie-bot/glp1-weight-loss-meta-analysis</a> · Analysis run 2026-12-18.<br>
+  This page summarizes published research for educational purposes and is not medical advice.
+</footer>
+</div>
+
+<script>
+const DATA = {"n_trials": 18, "trials": [{"trial": "SCALE Obesity and Prediabetes", "year": 2015, "agent": "Liraglutide", "class": "GLP-1 RA", "diabetes": "No", "weeks": 56, "dose": "3.0 mg daily SC", "population": "Overweight/obesity without diabetes", "y": -5.4, "se": 0.2162, "ci": [-5.82, -4.98], "derived": true, "etd_source": "derived_kg", "estimand": "LOCF (pre-estimand era)", "drug_change": -8.0, "placebo_change": -2.6, "n_drug": "2487", "n_placebo": "1244", "note": "SE approximated from the reported kg difference (-5.6 kg; 95% CI -6.0 to -5.1) divided by mean baseline weight (106.2 kg)", "url": "https://doi.org/10.1056/NEJMoa1411892", "weight": 5.72}, {"trial": "SCALE Diabetes", "year": 2015, "agent": "Liraglutide", "class": "GLP-1 RA", "diabetes": "Yes", "weeks": 56, "dose": "3.0 mg daily SC", "population": "Overweight/obesity with type 2 diabetes", "y": -4.0, "se": 0.5612, "ci": [-5.1, -2.9], "derived": false, "etd_source": "reported", "estimand": "Primary analysis as reported", "drug_change": -6.0, "placebo_change": -2.0, "n_drug": "423", "n_placebo": "212", "note": "", "url": "https://doi.org/10.1001/jama.2015.9676", "weight": 5.65}, {"trial": "SCALE Insulin", "year": 2020, "agent": "Liraglutide", "class": "GLP-1 RA", "diabetes": "Yes", "weeks": 56, "dose": "3.0 mg daily SC", "population": "Type 2 diabetes on basal insulin", "y": -4.3, "se": 0.5867, "ci": [-5.45, -3.15], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -5.8, "placebo_change": -1.5, "n_drug": "198", "n_placebo": "198", "note": "", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7171937/", "weight": 5.65}, {"trial": "STEP 1", "year": 2021, "agent": "Semaglutide SC", "class": "GLP-1 RA", "diabetes": "No", "weeks": 68, "dose": "2.4 mg weekly SC", "population": "Overweight/obesity without diabetes", "y": -12.4, "se": 0.4847, "ci": [-13.35, -11.45], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -14.9, "placebo_change": -2.4, "n_drug": "1306", "n_placebo": "655", "note": "", "url": "https://doi.org/10.1056/NEJMoa2032183", "weight": 5.67}, {"trial": "STEP 2", "year": 2021, "agent": "Semaglutide SC", "class": "GLP-1 RA", "diabetes": "Yes", "weeks": 68, "dose": "2.4 mg weekly SC", "population": "Overweight/obesity with type 2 diabetes", "y": -6.2, "se": 0.5357, "ci": [-7.25, -5.15], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -9.6, "placebo_change": -3.4, "n_drug": "404", "n_placebo": "403", "note": "", "url": "https://doi.org/10.1016/S0140-6736(21)00213-0", "weight": 5.66}, {"trial": "STEP 3", "year": 2021, "agent": "Semaglutide SC", "class": "GLP-1 RA", "diabetes": "No", "weeks": 68, "dose": "2.4 mg weekly SC", "population": "Without diabetes; plus intensive behavioral therapy and initial low-calorie diet", "y": -10.3, "se": 0.8674, "ci": [-12.0, -8.6], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -16.0, "placebo_change": -5.7, "n_drug": "407", "n_placebo": "204", "note": "Both arms received intensive behavioral therapy", "url": "https://doi.org/10.1001/jama.2021.1831", "weight": 5.54}, {"trial": "STEP 5", "year": 2022, "agent": "Semaglutide SC", "class": "GLP-1 RA", "diabetes": "No", "weeks": 104, "dose": "2.4 mg weekly SC", "population": "Overweight/obesity without diabetes", "y": -12.6, "se": 1.4031, "ci": [-15.35, -9.85], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -15.2, "placebo_change": -2.6, "n_drug": "152", "n_placebo": "152", "note": "", "url": "https://doi.org/10.1038/s41591-022-02026-4", "weight": 5.25}, {"trial": "STEP 6", "year": 2022, "agent": "Semaglutide SC", "class": "GLP-1 RA", "diabetes": "Mixed", "weeks": 68, "dose": "2.4 mg weekly SC", "population": "East Asian adults with or without type 2 diabetes", "y": -11.1, "se": 0.9439, "ci": [-12.95, -9.25], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -13.2, "placebo_change": -2.1, "n_drug": "", "n_placebo": "", "note": "", "url": "https://doi.org/10.1016/S2213-8587(22)00008-0", "weight": 5.51}, {"trial": "OASIS 1", "year": 2023, "agent": "Semaglutide oral", "class": "GLP-1 RA", "diabetes": "No", "weeks": 68, "dose": "50 mg daily oral", "population": "Overweight/obesity without diabetes", "y": -12.7, "se": 0.7398, "ci": [-14.15, -11.25], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -15.1, "placebo_change": -2.4, "n_drug": "334", "n_placebo": "333", "note": "", "url": "https://doi.org/10.1016/S0140-6736(23)01185-6", "weight": 5.59}, {"trial": "OASIS 4", "year": 2025, "agent": "Semaglutide oral", "class": "GLP-1 RA", "diabetes": "No", "weeks": 64, "dose": "25 mg daily oral", "population": "Overweight/obesity without diabetes", "y": -11.4, "se": 1.25, "ci": [-13.85, -8.95], "derived": true, "etd_source": "reported_presentation", "estimand": "Treatment policy", "drug_change": -13.6, "placebo_change": -2.2, "n_drug": "", "n_placebo": "", "note": "Values as presented at ObesityWeek 2024; check against the NEJM 2025 paper", "url": "https://www.healio.com/news/endocrinology/20241111/daily-oral-semaglutide-confers-weight-loss-vs-placebo-similar-vs-weekly-injectables", "weight": 5.35}, {"trial": "SURMOUNT-1", "year": 2022, "agent": "Tirzepatide", "class": "GIP/GLP-1 RA", "diabetes": "No", "weeks": 72, "dose": "15 mg weekly SC", "population": "Overweight/obesity without diabetes", "y": -17.8, "se": 0.7809, "ci": [-19.33, -16.27], "derived": true, "etd_source": "derived_arms", "estimand": "Treatment regimen", "drug_change": -20.9, "placebo_change": -3.1, "n_drug": "", "n_placebo": "", "note": "ETD and SE derived from per-arm 95% CIs (15 mg -21.8 to -19.9; placebo -4.3 to -1.9)", "url": "https://doi.org/10.1056/NEJMoa2206038", "weight": 5.58}, {"trial": "SURMOUNT-2", "year": 2023, "agent": "Tirzepatide", "class": "GIP/GLP-1 RA", "diabetes": "Yes", "weeks": 72, "dose": "15 mg weekly SC", "population": "Overweight/obesity with type 2 diabetes", "y": -11.6, "se": 0.7398, "ci": [-13.05, -10.15], "derived": false, "etd_source": "reported", "estimand": "Treatment regimen", "drug_change": -14.7, "placebo_change": -3.2, "n_drug": "", "n_placebo": "", "note": "", "url": "https://doi.org/10.1016/S0140-6736(23)01200-X", "weight": 5.59}, {"trial": "SURMOUNT-3", "year": 2023, "agent": "Tirzepatide", "class": "GIP/GLP-1 RA", "diabetes": "No", "weeks": 72, "dose": "10 or 15 mg (max tolerated) weekly SC", "population": "Randomized after >=5% loss with 12-week intensive lifestyle lead-in", "y": -20.8, "se": 1.199, "ci": [-23.15, -18.45], "derived": false, "etd_source": "reported", "estimand": "Treatment regimen", "drug_change": -18.4, "placebo_change": 2.5, "n_drug": "287", "n_placebo": "292", "note": "Change measured from randomization after lifestyle lead-in; placebo arm regained weight", "url": "https://doi.org/10.1038/s41591-023-02597-w", "weight": 5.38}, {"trial": "SURMOUNT-CN", "year": 2024, "agent": "Tirzepatide", "class": "GIP/GLP-1 RA", "diabetes": "No", "weeks": 52, "dose": "15 mg weekly SC", "population": "Chinese adults without diabetes", "y": -15.1, "se": 1.5562, "ci": [-18.15, -12.05], "derived": false, "etd_source": "reported", "estimand": "Treatment regimen", "drug_change": -17.5, "placebo_change": -2.3, "n_drug": "71", "n_placebo": "69", "note": "", "url": "https://doi.org/10.1001/jama.2024.9217", "weight": 5.15}, {"trial": "ATTAIN-1", "year": 2025, "agent": "Orforglipron", "class": "GLP-1 RA", "diabetes": "No", "weeks": 72, "dose": "36 mg daily oral", "population": "Obesity without diabetes", "y": -9.1, "se": 0.5424, "ci": [-10.16, -8.04], "derived": true, "etd_source": "derived_arms", "estimand": "Treatment regimen", "drug_change": -11.2, "placebo_change": -2.1, "n_drug": "730", "n_placebo": "", "note": "ETD and SE derived from per-arm 95% CIs (36 mg -12.0 to -10.4; placebo -2.8 to -1.4)", "url": "https://doi.org/10.1056/NEJMoa2511774", "weight": 5.66}, {"trial": "ATTAIN-2", "year": 2025, "agent": "Orforglipron", "class": "GLP-1 RA", "diabetes": "Yes", "weeks": 72, "dose": "36 mg daily oral", "population": "Overweight/obesity with type 2 diabetes", "y": -7.1, "se": 0.5381, "ci": [-8.15, -6.05], "derived": true, "etd_source": "derived_arms", "estimand": "Treatment regimen", "drug_change": -9.6, "placebo_change": -2.5, "n_drug": "", "n_placebo": "", "note": "ETD and SE derived from per-arm 95% CIs (36 mg -10.5 to -8.7; placebo -3.0 to -1.9)", "url": "https://doi.org/10.1016/S0140-6736(25)02165-8", "weight": 5.66}, {"trial": "REDEFINE 1", "year": 2025, "agent": "CagriSema", "class": "Amylin + GLP-1 RA", "diabetes": "No", "weeks": 68, "dose": "cagrilintide 2.4 mg + semaglutide 2.4 mg weekly SC", "population": "Overweight/obesity without diabetes", "y": -17.3, "se": 0.3827, "ci": [-18.05, -16.55], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -20.4, "placebo_change": -3.0, "n_drug": "2108", "n_placebo": "705", "note": "", "url": "https://doi.org/10.1056/NEJMoa2502081", "weight": 5.7}, {"trial": "REDEFINE 2", "year": 2025, "agent": "CagriSema", "class": "Amylin + GLP-1 RA", "diabetes": "Yes", "weeks": 68, "dose": "cagrilintide 2.4 mg + semaglutide 2.4 mg weekly SC", "population": "Overweight/obesity with type 2 diabetes", "y": -10.4, "se": 0.4337, "ci": [-11.25, -9.55], "derived": false, "etd_source": "reported", "estimand": "Treatment policy", "drug_change": -13.7, "placebo_change": -3.4, "n_drug": "", "n_placebo": "", "note": "", "url": "https://doi.org/10.1056/NEJMoa2502082", "weight": 5.69}], "overall": {"k": 18, "mu": -11.0279, "tau2": 21.378, "tau": 4.6236, "Q": 1284.772, "Q_p": 0.0, "I2": 98.6768, "ci_wald": [-13.1984, -8.8574], "ci": [-13.3628, -8.6929], "se": 1.1067, "pi": [-21.1068, -0.949]}, "overall_DL": {"k": 18, "mu": -11.0325, "tau2": 23.2266, "tau": 4.8194, "Q": 1284.772, "Q_p": 0.0, "I2": 98.6768, "ci_wald": [-13.2921, -8.7729], "ci": [-13.3673, -8.6976], "se": 1.1067, "pi": [-21.5374, -0.5275]}, "by_agent": {"Liraglutide": {"k": 3, "mu": -4.6938, "tau2": 0.4691, "tau": 0.6849, "Q": 7.6128, "Q_p": 0.0222, "I2": 73.7286, "ci_wald": [-5.6236, -3.764], "ci": [-6.6148, -2.7728], "se": 0.4465, "pi": [-15.2805, 5.8929]}, "Semaglutide SC": {"k": 5, "mu": -10.4273, "tau2": 6.4921, "tau": 2.548, "Q": 79.7419, "Q_p": 0.0, "I2": 94.9838, "ci_wald": [-12.7905, -8.0641], "ci": [-13.7057, -7.149], "se": 1.1808, "pi": [-19.3982, -1.4565]}, "Semaglutide oral": {"k": 2, "mu": -12.3628, "tau2": 0.0, "tau": 0.0, "Q": 0.801, "Q_p": 0.3708, "I2": 0.0, "ci_wald": [-13.6106, -11.1149], "ci": [-19.6028, -5.1227], "se": 0.5698, "pi": null}, "Tirzepatide": {"k": 4, "mu": -16.2938, "tau2": 14.6149, "tau": 3.8229, "Q": 56.0645, "Q_p": 0.0, "I2": 94.649, "ci_wald": [-20.1933, -12.3943], "ci": [-22.5733, -10.0144], "se": 1.9731, "pi": [-34.8368, 2.2492]}, "Orforglipron": {"k": 2, "mu": -8.0989, "tau2": 1.7081, "tau": 1.307, "Q": 6.8521, "Q_p": 0.0089, "I2": 85.4059, "ci_wald": [-10.0588, -6.1389], "ci": [-20.8051, 4.6073], "se": 1.0, "pi": null}, "CagriSema": {"k": 2, "mu": -13.853, "tau2": 23.6377, "tau": 4.8619, "Q": 142.3283, "Q_p": 0.0, "I2": 99.2974, "ci_wald": [-20.6149, -7.0911], "ci": [-57.6894, 29.9834], "se": 3.45, "pi": null}}, "by_agent_test": {"Q_between": 138.0761024550366, "df": 5, "p": 0.0}, "by_class": {"GLP-1 RA": {"k": 12, "mu": -8.7926, "tau2": 10.5107, "tau": 3.242, "Q": 366.8923, "Q_p": 0.0, "I2": 97.0018, "ci_wald": [-10.6787, -6.9066], "ci": [-10.9061, -6.6792], "se": 0.9602, "pi": [-16.3278, -1.2575]}, "GIP/GLP-1 RA": {"k": 4, "mu": -16.2938, "tau2": 14.6149, "tau": 3.8229, "Q": 56.0645, "Q_p": 0.0, "I2": 94.649, "ci_wald": [-20.1933, -12.3943], "ci": [-22.5733, -10.0144], "se": 1.9731, "pi": [-34.8368, 2.2492]}, "Amylin + GLP-1 RA": {"k": 2, "mu": -13.853, "tau2": 23.6377, "tau": 4.8619, "Q": 142.3283, "Q_p": 0.0, "I2": 99.2974, "ci_wald": [-20.6149, -7.0911], "ci": [-57.6894, 29.9834], "se": 3.45, "pi": null}}, "by_class_test": {"Q_between": 12.723478214529697, "df": 2, "p": 0.0017263617713593193}, "by_diabetes": {"No": {"k": 11, "mu": -13.1214, "tau2": 18.5773, "tau": 4.3101, "Q": 1050.6488, "Q_p": 0.0, "I2": 99.0482, "ci_wald": [-15.7282, -10.5146], "ci": [-16.066, -10.1768], "se": 1.3216, "pi": [-23.3253, -2.9175]}, "Yes": {"k": 6, "mu": -7.2576, "tau2": 9.4139, "tau": 3.0682, "Q": 149.9285, "Q_p": 0.0, "I2": 96.6651, "ci_wald": [-9.755, -4.7603], "ci": [-10.5416, -3.9736], "se": 1.2775, "pi": [-16.4817, 1.9665]}, "Mixed": {"k": 1, "mu": -11.1, "tau2": 0.3749, "tau": 0.6123, "Q": 0.0, "Q_p": null, "I2": 0.0, "ci_wald": [-13.3051, -8.8949], "ci": [-13.3051, -8.8949], "se": 1.1251, "pi": null}}, "by_diabetes_test": {"Q_between": 10.660254000484853, "df": 2, "p": 0.004843454853246554}, "meta_regression": {"k": 17, "tau2_residual": 4.687296742674195, "R2_percent": 79.38906573904532, "terms": [{"term": "intercept (GLP-1 RA, no diabetes)", "beta": -10.603809915145222, "se": 0.8205281969089778, "ci": [-12.376453313491307, -8.831166516799136], "p": 8.548906471617101e-09}, {"term": "GIP/GLP-1 RA vs GLP-1 RA", "beta": -7.16960413771795, "se": 1.3973373148342043, "ci": [-10.188367875191645, -4.150840400244255], "p": 0.0001930086877106607}, {"term": "Amylin + GLP-1 RA vs GLP-1 RA", "beta": -6.01365306313739, "se": 1.7093110853749693, "ci": [-9.706395156125868, -2.320910970148912], "p": 0.003780024695680728}, {"term": "Type 2 diabetes (yes vs no)", "beta": 5.529044728367451, "se": 1.1654966629903651, "ci": [3.011142268431089, 8.046947188303813], "p": 0.0003835940461611731}], "note": "STEP 6 (mixed diabetes status) excluded from the regression."}, "leave_one_out": [{"omitted": "SCALE Obesity and Prediabetes", "mu": -11.367677743387668, "ci": [-13.740549012922873, -8.994806473852464], "I2": 98.15722707186481}, {"omitted": "SCALE Diabetes", "mu": -11.443673003157762, "ci": [-13.74978750280556, -9.137558503509965], "I2": 98.66797174535058}, {"omitted": "SCALE Insulin", "mu": -11.425902352388299, "ci": [-13.74807955007882, -9.103725154697777], "I2": 98.68581259690835}, {"omitted": "STEP 1", "mu": -10.948833695334978, "ci": [-13.431945341791499, -8.465722048878456], "I2": 98.70147410771038}, {"omitted": "STEP 2", "mu": -11.31712055183333, "ci": [-13.72185030955892, -8.91239079410774], "I2": 98.72593849642057}, {"omitted": "STEP 3", "mu": -11.074184309525966, "ci": [-13.56050811890929, -8.587860500142643], "I2": 98.75242555253813}, {"omitted": "STEP 5", "mu": -10.9435550447333, "ci": [-13.41995755166118, -8.467152537805418], "I2": 98.74818807145537}, {"omitted": "STEP 6", "mu": -11.02731948399164, "ci": [-13.51507422212833, -8.53956474585495], "I2": 98.74975419277969}, {"omitted": "OASIS 1", "mu": -10.932036132523546, "ci": [-13.411003601757054, -8.453068663290038], "I2": 98.72921871374636}, {"omitted": "OASIS 4", "mu": -11.010332980682653, "ci": [-13.495638302605794, -8.525027658759512], "I2": 98.75103218701705}, {"omitted": "SURMOUNT-1", "mu": -10.622370421208188, "ci": [-12.943274553738675, -8.301466288677702], "I2": 98.61416473375186}, {"omitted": "SURMOUNT-2", "mu": -10.99763145168615, "ci": [-13.48532867749848, -8.50993422587382], "I2": 98.74222557956013}, {"omitted": "SURMOUNT-3", "mu": -10.461654403982193, "ci": [-12.601315736042695, -8.32199307192169], "I2": 98.65195629521082}, {"omitted": "SURMOUNT-CN", "mu": -10.807274198139252, "ci": [-13.236096679520868, -8.378451716757636], "I2": 98.73948431610543}, {"omitted": "ATTAIN-1", "mu": -11.146535006964745, "ci": [-13.622809853057337, -8.670260160872154], "I2": 98.75461007579109}, {"omitted": "ATTAIN-2", "mu": -11.264481889303811, "ci": [-13.698246388707602, -8.83071738990002], "I2": 98.74170017820823}, {"omitted": "REDEFINE 1", "mu": -10.64399247480481, "ci": [-12.987515267165485, -8.300469682444135], "I2": 97.891113509751}, {"omitted": "REDEFINE 2", "mu": -11.069385474296741, "ci": [-13.557945676601925, -8.580825271991557], "I2": 98.74357885428066}], "sensitivity": [{"label": "Excluding SURMOUNT-3 (randomized after a lifestyle lead-in)", "k": 17, "mu": -10.4617, "tau2": 16.8374, "tau": 4.1033, "Q": 1186.9051, "Q_p": 0.0, "I2": 98.652, "weights": [6.0925, 5.9972, 5.987, 6.0253, 6.007, 5.8481, 5.4698, 5.8024, 5.917, 5.5906, 5.8959, 5.917, 5.3412, 6.0045, 6.0061, 6.0567, 6.0419], "ci_wald": [-12.4495, -8.4738], "ci": [-12.6013, -8.322], "se": 1.0093, "pi": [-19.4709, -1.4524]}, {"label": "Excluding trials with intensive lifestyle co-intervention (SURMOUNT-3, STEP 3)", "k": 16, "mu": -10.4752, "tau2": 17.9738, "tau": 4.2396, "Q": 1184.1436, "Q_p": 0.0, "I2": 98.7333, "weights": [6.4575, 6.3627, 6.3526, 6.3907, 6.3725, 5.8351, 6.1685, 6.2829, 5.9564, 6.2618, 6.2829, 5.7055, 6.37, 6.3716, 6.4219, 6.4072], "ci_wald": [-12.5895, -8.3609], "ci": [-12.7643, -8.186], "se": 1.074, "pi": [-19.8578, -1.0925]}, {"label": "Only trials reporting the ETD and its CI directly", "k": 13, "mu": -11.3854, "tau2": 22.2263, "tau": 4.7145, "Q": 729.1917, "Q_p": 0.0, "I2": 98.3543, "weights": [7.8425, 7.8323, 7.8704, 7.8522, 7.6932, 7.3064, 7.6471, 7.7625, 7.7625, 7.4704, 7.1722, 7.9015, 7.8869], "ci_wald": [-13.9913, -8.7795], "ci": [-14.2811, -8.4897], "se": 1.329, "pi": [-22.1667, -0.6042]}, {"label": "Only treatment-policy / treatment-regimen estimands", "k": 16, "mu": -11.8317, "tau2": 18.1146, "tau": 4.2561, "Q": 709.552, "Q_p": 0.0, "I2": 97.886, "weights": [6.3906, 6.4287, 6.4105, 6.2524, 5.8737, 6.2068, 6.3211, 5.995, 6.3, 6.3211, 6.0333, 5.7442, 6.408, 6.4096, 6.4599, 6.4452], "ci_wald": [-13.9604, -9.7029], "ci": [-14.1433, -9.52], "se": 1.0845, "pi": [-21.2527, -2.4106]}, {"label": "Excluding 2025 trials (newest agents and doses)", "k": 13, "mu": -11.0272, "tau2": 25.5321, "tau": 5.0529, "Q": 708.9447, "Q_p": 0.0, "I2": 98.3073, "weights": [7.9137, 7.8315, 7.8227, 7.8559, 7.84, 7.7012, 7.3606, 7.6608, 7.7618, 7.7432, 7.7618, 7.5055, 7.2413], "ci_wald": [-13.8157, -8.2386], "ci": [-14.1261, -7.9282], "se": 1.4223, "pi": [-22.5811, 0.5267]}], "egger": {"intercept": -7.623119542204909, "se": 3.9783937705490175, "p": 0.07339101333111908, "k": 18}, "external_check": {"indirect": {"diff": -5.042301068257874, "ci": [-7.968031096902853, -2.1165710396128956], "tirzepatide_trials": ["SURMOUNT-1", "SURMOUNT-CN"], "semaglutide_trials": ["STEP 1", "STEP 3", "STEP 5"]}, "head_to_head": {"trial": "SURMOUNT-5 (NEJM 2025)", "diff": -6.5, "ci": [-8.126345596729058, -4.873654403270941], "url": "https://doi.org/10.1056/NEJMoa2416394"}}};
+const ROB = [{"trial": "SCALE Obesity and Prediabetes", "j": ["L", "L", "S", "L", "L", "S"], "why": "LOCF imputation with differential completion (71.9% vs 64.4%)"}, {"trial": "SCALE Diabetes", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "SCALE Insulin", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "STEP 1", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "STEP 2", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "STEP 3", "j": ["L", "L", "L", "L", "L", "L"], "why": "92.8% completed the trial"}, {"trial": "STEP 5", "j": ["L", "L", "L", "L", "L", "L"], "why": "92.8% completed the trial"}, {"trial": "STEP 6", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "OASIS 1", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "OASIS 4", "j": ["L", "L", "S", "L", "L", "S"], "why": "Completion 81.5% vs 74.5%; values from conference presentation"}, {"trial": "SURMOUNT-1", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "SURMOUNT-2", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "SURMOUNT-3", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "SURMOUNT-CN", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "ATTAIN-1", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "ATTAIN-2", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "REDEFINE 1", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}, {"trial": "REDEFINE 2", "j": ["L", "L", "N", "L", "L", "N"], "why": ""}];
+const Z = 1.959963984540054;
+const $ = id => document.getElementById(id);
+const f1 = x => (x > 0 ? '+' : '') + x.toFixed(1);
+const fci = ci => `${ci[0].toFixed(1)} to ${ci[1].toFixed(1)}`;
+const tq = (p, df) => jStat.studentt.inv(p, df);
+const COLORS = {'Liraglutide':'#8aa1b8','Semaglutide SC':'#1f3a5f','Semaglutide oral':'#4f6f93','Tirzepatide':'#2a7f7f','Orforglipron':'#7a9e7e','CagriSema':'#c8553d'};
+
+// ---------- Random-effects engine (mirrors analysis/meta_analysis.py) ----------
+function tau2DL(y, v){ const w = v.map(x => 1/x), sw = sum(w), mu = dot(w,y)/sw;
+  const q = y.reduce((s,yi,i) => s + w[i]*(yi-mu)**2, 0), c = sw - sum(w.map(x=>x*x))/sw; return Math.max(0, (q - (y.length-1))/c); }
+function tau2REML(y, v){ // Fisher scoring, Viechtbauer (2005)
+  let t2 = tau2DL(y, v);
+  for (let it = 0; it < 500; it++){
+    const w = v.map(x => 1/(x+t2)), sw = sum(w), mu = dot(w,y)/sw;
+    const r = y.map(yi => yi - mu);
+    // y'PPy and tr(P), tr(PP) with P = W - w w'/sw
+    const Py = r.map((ri,i) => w[i]*ri);
+    const yPPy = dot(Py, Py);
+    const trP = sw - sum(w.map(x=>x*x))/sw;
+    const sw2 = sum(w.map(x=>x*x)), sw3 = sum(w.map(x=>x**3));
+    const trPP = sw2 - 2*sw3/sw + (sw2*sw2)/(sw*sw);
+    const nt = Math.max(0, t2 + (yPPy - trP)/trPP);
+    if (Math.abs(nt - t2) < 1e-10){ t2 = nt; break; } t2 = nt;
+  }
+  return t2;
+}
+function pool(y, se){
+  const k = y.length, v = se.map(s => s*s);
+  if (!k) return null;
+  const wf = v.map(x => 1/x), muf = dot(wf,y)/sum(wf), q = y.reduce((s,yi,i) => s + wf[i]*(yi-muf)**2, 0);
+  const i2 = q > 0 ? Math.max(0, (q-(k-1))/q)*100 : 0;
+  const t2 = k > 1 ? tau2REML(y, v) : 0;
+  const w = v.map(x => 1/(x+t2)), sw = sum(w), mu = dot(w,y)/sw, seMu = Math.sqrt(1/sw);
+  let ci = [mu - Z*seMu, mu + Z*seMu], seH = seMu;
+  if (k > 1){ const qh = y.reduce((s,yi,i) => s + w[i]*(yi-mu)**2, 0)/(k-1); seH = Math.sqrt(Math.max(qh,1e-12)/sw); const t = tq(0.975, k-1); ci = [mu - t*seH, mu + t*seH]; }
+  const pi = k > 2 ? (() => { const h = tq(0.975, k-2)*Math.sqrt(t2 + seMu*seMu); return [mu-h, mu+h]; })() : null;
+  return {k, mu, ci, pi, i2, tau2: t2, tau: Math.sqrt(t2), q, se: seH, weights: w.map(x => x/sw*100)};
+}
+const sum = a => a.reduce((s,x) => s+x, 0), dot = (a,b) => a.reduce((s,x,i) => s + x*b[i], 0);
+
+// ---------- State ----------
+const trials = DATA.trials.map(t => ({...t, on: true}));
+const active = () => trials.filter(t => t.on);
+
+function render(){
+  const act = active(), P = pool(act.map(t => t.y), act.map(t => t.se));
+  if (!P){ $('forestPlot').innerHTML = '<p>No trials selected.</p>'; return; }
+  act.forEach((t,i) => t.w = P.weights[i]);
+  renderKeys(P, act); renderForest(P, act); renderSubgroups(act); renderFunnel(act, P); renderTable();
+}
+
+function renderKeys(P, act){
+  const by = g => { const s = act.filter(t => t.agent === g); return s.length ? pool(s.map(t=>t.y), s.map(t=>t.se)) : null; };
+  const tz = by('Tirzepatide'), sm = by('Semaglutide SC');
+  $('keys').innerHTML = `
+   <div class="key"><div class="k">Pooled effect vs placebo</div><div class="v">${f1(P.mu)} pp</div><div class="s">95% CI ${fci(P.ci)} · ${P.k} trials</div></div>
+   <div class="key"><div class="k">Prediction interval</div><div class="v">${P.pi ? fci(P.pi) : '—'}</div><div class="s">Expected range for a new similar trial</div></div>
+   <div class="key"><div class="k">Heterogeneity</div><div class="v">I² ${P.i2.toFixed(0)}%</div><div class="s">τ = ${P.tau.toFixed(1)} percentage points</div></div>
+   <div class="key"><div class="k">Tirzepatide · Semaglutide SC</div><div class="v">${tz ? f1(tz.mu) : '—'} · ${sm ? f1(sm.mu) : '—'}</div><div class="s">Pooled within agent, all populations</div></div>`;
+  const mr = DATA.meta_regression, cls = mr.terms;
+  $('headline').innerHTML = `<b>Bottom line.</b> Across ${P.k} trials, these medicines reduced body weight by about <b>${Math.abs(P.mu).toFixed(0)} percentage points more than placebo</b> (95% CI ${fci(P.ci)}). But the spread is large (I² ${P.i2.toFixed(0)}%): the effect depends on <b>which drug</b> and <b>who is treated</b>. In the full dataset, drug class and diabetes status together explain about ${mr.R2_percent.toFixed(0)}% of the between-trial variance: the dual GIP/GLP-1 agonist tirzepatide adds about ${Math.abs(cls[1].beta).toFixed(1)} points over GLP-1 receptor agonists, and type 2 diabetes reduces the effect by about ${cls[3].beta.toFixed(1)} points.`;
+}
+
+function renderForest(P, act){
+  const gb = $('groupBy').value, ob = $('orderBy').value, showPI = $('showPI').checked;
+  const keyOf = t => gb === 'none' ? 'All trials' : gb === 'diabetes' ? (t.diabetes === 'Yes' ? 'With type 2 diabetes' : t.diabetes === 'No' ? 'Without diabetes' : 'Mixed population') : t[gb];
+  const groups = {}; act.forEach(t => (groups[keyOf(t)] = groups[keyOf(t)] || []).push(t));
+  const gOrder = Object.keys(groups).sort((a,b) => mean(groups[a].map(t=>t.y)) - mean(groups[b].map(t=>t.y)));
+  const rows = []; // {label, type, ...}
+  gOrder.forEach(g => {
+    if (gb !== 'none') rows.push({label: `<b>${g}</b>`, type: 'head'});
+    const ts = [...groups[g]].sort((a,b) => ob === 'year' ? a.year - b.year : a.y - b.y);
+    ts.forEach(t => rows.push({label: `${t.trial} (${t.year})`, type: 'trial', t}));
+    if (gb !== 'none' && ts.length > 1){ const p = pool(ts.map(t=>t.y), ts.map(t=>t.se)); rows.push({label: `<i>Subtotal (k=${p.k}, I² ${p.i2.toFixed(0)}%)</i>`, type: 'sub', p, g}); }
+    rows.push({label: '', type: 'gap'});
+  });
+  rows.push({label: `<b>Overall (k=${P.k}, I² ${P.i2.toFixed(0)}%)</b>`, type: 'overall', p: P});
+  const n = rows.length, yy = rows.map((r,i) => n - i);
+  const traces = [], shapes = [], ann = [];
+  const right = 3.5;
+  rows.forEach((r,i) => {
+    const y = yy[i];
+    if (r.type === 'trial'){
+      const t = r.t, col = COLORS[t.agent] || '#555';
+      shapes.push({type:'line', x0:t.ci[0], x1:t.ci[1], y0:y, y1:y, line:{color:col, width:1.6}});
+      traces.push({x:[t.y], y:[y], mode:'markers', marker:{symbol:'square', size: 5 + Math.sqrt(t.w)*3.2, color:col},
+        hovertemplate:`<b>${t.trial}</b> (${t.year})<br>${t.agent}, ${t.dose}<br>${t.weeks} weeks · diabetes: ${t.diabetes}<br>ETD ${t.y.toFixed(1)} (${fci(t.ci)})<br>weight ${t.w.toFixed(1)}%<extra></extra>`, showlegend:false});
+      ann.push({x:1.01, y, xref:'paper', text:`${t.y.toFixed(1)} [${fci(t.ci)}]  ${t.w.toFixed(1)}%`, showarrow:false, xanchor:'left', font:{size:11, color:'#5d6b7a'}});
+    }
+    if (r.type === 'sub' || r.type === 'overall'){
+      const p = r.p, h = r.type === 'overall' ? 0.42 : 0.32, col = r.type === 'overall' ? '#1b2a3a' : (COLORS[r.g] || '#5d6b7a');
+      traces.push({x:[p.ci[0], p.mu, p.ci[1], p.mu, p.ci[0]], y:[y, y+h, y, y-h, y], fill:'toself', mode:'lines', line:{color:col, width:1}, fillcolor:col, hoverinfo:'skip', showlegend:false});
+      traces.push({x:[p.mu], y:[y], mode:'markers', marker:{size:1, opacity:0}, hovertemplate:`Pooled ${p.mu.toFixed(2)} (${fci(p.ci)})${p.pi ? `<br>PI ${fci(p.pi)}` : ''}<extra></extra>`, showlegend:false});
+      ann.push({x:1.01, y, xref:'paper', text:`<b>${p.mu.toFixed(1)} [${fci(p.ci)}]</b>`, showarrow:false, xanchor:'left', font:{size:11}});
+      if (r.type === 'overall' && showPI && p.pi) shapes.push({type:'line', x0:p.pi[0], x1:p.pi[1], y0:y-0.62, y1:y-0.62, line:{color:'#c8553d', width:3}});
+    }
+  });
+  const overallY = yy[n-1];
+  shapes.push({type:'line', x0:0, x1:0, y0:0, y1:n+0.5, line:{color:'#9aa6b2', width:1}});
+  shapes.push({type:'line', x0:P.mu, x1:P.mu, y0:overallY, y1:n+0.5, line:{color:'#1b2a3a', width:1, dash:'dot'}});
+  ann.push({x:1.01, xref:'paper', y:n+0.9, text:'<b>ETD [95% CI]   weight</b>', showarrow:false, xanchor:'left', font:{size:11, color:'#5d6b7a'}});
+  const h = Math.max(420, n*24 + 90);
+  $('forestPlot').style.height = h + 'px';
+  Plotly.newPlot('forestPlot', traces, {
+    margin:{l:250, r:230, t:30, b:50}, height:h, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
+    font:{family:'Inter, system-ui, sans-serif', color:'#1b2a3a', size:12},
+    xaxis:{range:[-26, 3], title:{text:'Placebo-subtracted change in body weight (percentage points)  ←  favours drug', font:{size:11}}, zeroline:false, gridcolor:'#eef1f4', dtick:5},
+    yaxis:{tickvals:yy, ticktext:rows.map(r => r.label), range:[0, n+1.3], showgrid:false, zeroline:false},
+    shapes, annotations:ann}, {responsive:true, displayModeBar:false});
+}
+const mean = a => sum(a)/a.length;
+
+function renderSubgroups(act){
+  const tbl = (key, label, fn) => {
+    const g = {}; act.forEach(t => (g[fn(t)] = g[fn(t)] || []).push(t));
+    const res = Object.entries(g).map(([k, ts]) => ({k, p: pool(ts.map(t=>t.y), ts.map(t=>t.se))})).sort((a,b) => a.p.mu - b.p.mu);
+    const est = res.map(r => r.p.mu), se = res.map(r => r.p.se), w = se.map(s => 1/(s*s)), m = dot(w, est)/sum(w);
+    const qb = est.reduce((s,e,i) => s + w[i]*(e-m)**2, 0), df = res.length - 1, p = df > 0 ? 1 - jStat.chisquare.cdf(qb, df) : null;
+    return `<tr><td colspan="5" style="background:#f4f6f9"><b>${label}</b> · test for subgroup differences: Q = ${qb.toFixed(1)}, df = ${df}, p ${p == null ? '—' : p < 0.001 ? '< 0.001' : '= ' + p.toFixed(3)}</td></tr>` +
+      res.map(r => `<tr><td>${r.k}</td><td class="num">${r.p.k}</td><td class="num">${r.p.mu.toFixed(1)}</td><td class="num">${fci(r.p.ci)}</td><td class="num">${r.p.k > 1 ? r.p.i2.toFixed(0) + '%' : '—'}</td></tr>`).join('');
+  };
+  $('subTable').innerHTML = `<tr><th>Subgroup</th><th class="num">Trials</th><th class="num">ETD</th><th class="num">95% CI (HKSJ)</th><th class="num">I²</th></tr>` +
+    tbl('agent', 'By agent', t => t.agent) + tbl('class', 'By drug class', t => t.class) + tbl('diabetes', 'By type 2 diabetes', t => t.diabetes === 'Mixed' ? 'Mixed' : t.diabetes === 'Yes' ? 'With diabetes' : 'Without diabetes');
+}
+
+function renderStatic(){
+  const mr = DATA.meta_regression;
+  $('mrTable').innerHTML = `<tr><th>Term</th><th class="num">β (pp)</th><th class="num">95% CI</th><th class="num">p</th></tr>` +
+    mr.terms.map(t => `<tr><td>${t.term}</td><td class="num">${t.beta.toFixed(2)}</td><td class="num">${fci(t.ci)}</td><td class="num">${t.p < 0.001 ? '< 0.001' : t.p.toFixed(3)}</td></tr>`).join('');
+  $('mrNote').innerHTML = `REML meta-regression with Knapp-Hartung SEs, k = ${mr.k} (STEP 6 excluded: mixed diabetes status). Residual τ² = ${mr.tau2_residual.toFixed(1)}; R² = ${mr.R2_percent.toFixed(0)}% of between-trial variance explained. Fixed to the full dataset (does not update with the trial selection).`;
+  // bubble: effect by class, coloured by diabetes
+  const ts = DATA.trials;
+  Plotly.newPlot('bubble', ['No','Yes','Mixed'].map(d => {
+    const s = ts.filter(t => t.diabetes === d);
+    return {x: s.map(t => t.class), y: s.map(t => t.y), text: s.map(t => t.trial), mode:'markers', name: d === 'No' ? 'Without diabetes' : d === 'Yes' ? 'With type 2 diabetes' : 'Mixed',
+      marker:{size: s.map(t => 8 + Math.sqrt(t.weight)*3), color: d === 'No' ? '#1f3a5f' : d === 'Yes' ? '#c8553d' : '#9aa6b2', opacity:.8, line:{color:'#fff', width:1}},
+      hovertemplate:'%{text}<br>ETD %{y:.1f}<extra></extra>'};
+  }), {margin:{l:50,r:10,t:10,b:60}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+       yaxis:{title:{text:'ETD (pp)', font:{size:11}}, gridcolor:'#eef1f4', zeroline:false}, legend:{orientation:'h', y:-0.22},
+       xaxis:{categoryorder:'array', categoryarray:['GLP-1 RA','Amylin + GLP-1 RA','GIP/GLP-1 RA']}}, {responsive:true, displayModeBar:false});
+
+  $('sensTable').innerHTML = `<tr><th>Analysis</th><th class="num">k</th><th class="num">ETD</th><th class="num">95% CI</th><th class="num">I²</th></tr>` +
+    [{label:'Primary analysis (REML, HKSJ)', ...DATA.overall}, {label:'DerSimonian-Laird τ² (Wald CI not shown)', ...DATA.overall_DL}, ...DATA.sensitivity]
+      .map(s => `<tr><td>${s.label}</td><td class="num">${s.k}</td><td class="num">${s.mu.toFixed(2)}</td><td class="num">${fci(s.ci)}</td><td class="num">${s.I2.toFixed(0)}%</td></tr>`).join('');
+
+  const loo = [...DATA.leave_one_out].sort((a,b) => a.mu - b.mu);
+  Plotly.newPlot('looPlot', [{x: loo.map(l => l.mu), y: loo.map(l => 'without ' + l.omitted), mode:'markers', marker:{color:'#2a7f7f', size:8},
+      error_x:{type:'data', symmetric:false, array: loo.map(l => l.ci[1] - l.mu), arrayminus: loo.map(l => l.mu - l.ci[0]), color:'#9fc3c3', thickness:1.4, width:0},
+      hovertemplate:'%{y}<br>%{x:.2f}<extra></extra>'}],
+    {margin:{l:190,r:10,t:10,b:40}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+     xaxis:{title:{text:'Pooled ETD (pp)', font:{size:11}}, gridcolor:'#eef1f4', range:[-15,-6]}, yaxis:{automargin:true},
+     shapes:[{type:'line', x0:DATA.overall.mu, x1:DATA.overall.mu, yref:'paper', y0:0, y1:1, line:{color:'#c8553d', dash:'dot', width:1}}]}, {responsive:true, displayModeBar:false});
+
+  const ec = DATA.external_check;
+  const vals = [{lab:'Indirect: pooled placebo-controlled trials', d: ec.indirect.diff, ci: ec.indirect.ci, c:'#2a7f7f'}, {lab:'Direct: SURMOUNT-5 head-to-head', d: ec.head_to_head.diff, ci: ec.head_to_head.ci, c:'#1f3a5f'}];
+  Plotly.newPlot('valPlot', vals.map(v => ({x:[v.d], y:[v.lab], mode:'markers', marker:{size:12, color:v.c, symbol:'diamond'},
+      error_x:{type:'data', symmetric:false, array:[v.ci[1]-v.d], arrayminus:[v.d-v.ci[0]], color:v.c, thickness:2, width:6}, hovertemplate:`${v.lab}<br>${v.d.toFixed(1)} (${fci(v.ci)})<extra></extra>`, showlegend:false})),
+    {margin:{l:280,r:20,t:10,b:40}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+     xaxis:{title:{text:'Tirzepatide minus semaglutide, % body weight (pp)', font:{size:11}}, range:[-10,0], gridcolor:'#eef1f4'}}, {responsive:true, displayModeBar:false});
+  $('valNote').innerHTML = `Indirect estimate (people without diabetes; tirzepatide: ${ec.indirect.tirzepatide_trials.join(', ')}; semaglutide 2.4 mg: ${ec.indirect.semaglutide_trials.join(', ')}): <b>${ec.indirect.diff.toFixed(1)} pp</b> (${fci(ec.indirect.ci)}). Head-to-head <a href="${ec.head_to_head.url}" target="_blank" rel="noopener">SURMOUNT-5</a>: <b>${ec.head_to_head.diff.toFixed(1)} pp</b> (${fci(ec.head_to_head.ci)}; CI derived from per-arm CIs). The intervals overlap, which supports using the indirect comparison as an approximation; the indirect estimate is somewhat smaller, as expected when placebo-controlled trials differ in population and placebo response.`;
+
+  const D = ['Randomization','Deviations','Missing data','Measurement','Reporting','Overall'];
+  $('robTable').innerHTML = `<tr><th>Trial</th>${D.map(d => `<th>${d}</th>`).join('')}</tr>` + ROB.map(r => `<tr><td>${r.trial}</td>${r.j.map((j,i) => `<td title="${D[i]}: ${({L:'low risk',S:'some concerns',H:'high risk',N:'not yet assessed'})[j]}${r.why && i === 2 ? ' — ' + r.why : ''}"><span class="dot ${({L:'low',S:'some',H:'high',N:'na'})[j]}"></span></td>`).join('')}</tr>`).join('') +
+    `<tr><td colspan="7" style="font-size:.75rem;color:#5d6b7a"><span class="dot low"></span> low &nbsp; <span class="dot some"></span> some concerns &nbsp; <span class="dot high"></span> high &nbsp; <span class="dot na"></span> not yet assessed. Hover a cell for the reason.</td></tr>`;
+
+  const e = DATA.egger;
+  $('eggerNote').innerHTML = `Egger's test: intercept ${e.intercept.toFixed(2)} (SE ${e.se.toFixed(2)}), p = ${e.p.toFixed(3)}, k = ${e.k}. Asymmetry here mainly reflects <i>which drugs</i> were tested in larger versus smaller trials (newer, more potent agents in some smaller trials; liraglutide in large ones), not missing studies: every trial is a registered phase 3 programme trial with published results. Read this test with caution when heterogeneity is explained by design.`;
+}
+
+function renderFunnel(act, P){
+  const maxSe = Math.max(...act.map(t => t.se)) * 1.1;
+  const ys = [0, maxSe];
+  Plotly.newPlot('funnel', [
+    {x:[P.mu - Z*maxSe, P.mu, P.mu + Z*maxSe], y:[maxSe, 0, maxSe], mode:'lines', line:{color:'#9aa6b2', dash:'dot', width:1}, hoverinfo:'skip', showlegend:false},
+    ...Object.keys(COLORS).map(a => { const s = act.filter(t => t.agent === a); return {x:s.map(t=>t.y), y:s.map(t=>t.se), text:s.map(t=>t.trial), mode:'markers', name:a,
+      marker:{color:COLORS[a], size:9, line:{color:'#fff', width:1}}, hovertemplate:'%{text}<br>ETD %{x:.1f}, SE %{y:.2f}<extra></extra>'}; })],
+    {margin:{l:50,r:10,t:10,b:70}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+     xaxis:{title:{text:'ETD (pp)', font:{size:11}}, gridcolor:'#eef1f4'}, yaxis:{title:{text:'Standard error', font:{size:11}}, autorange:'reversed', gridcolor:'#eef1f4'},
+     legend:{orientation:'h', y:-0.28, font:{size:10}},
+     shapes:[{type:'line', x0:P.mu, x1:P.mu, y0:0, y1:maxSe, line:{color:'#1b2a3a', width:1}}]}, {responsive:true, displayModeBar:false});
+}
+
+function renderTable(){
+  $('dataTable').innerHTML = `<tr><th>Use</th><th>Trial</th><th>Agent and dose</th><th>Population</th><th class="num">Weeks</th><th class="num">n drug / placebo</th><th class="num">Drug</th><th class="num">Placebo</th><th class="num">ETD [95% CI]</th><th>Estimand</th><th>Source</th></tr>` +
+    trials.map((t,i) => `<tr class="${t.on ? '' : 'off'}"><td><input type="checkbox" data-i="${i}" ${t.on ? 'checked' : ''}></td>
+      <td><b>${t.trial}</b> (${t.year})</td><td>${t.agent}<br><span style="color:#5d6b7a;font-size:.78rem">${t.dose}</span></td>
+      <td style="font-size:.8rem">${t.population}</td><td class="num">${t.weeks}</td><td class="num">${t.n_drug || '—'} / ${t.n_placebo || '—'}</td>
+      <td class="num">${t.drug_change.toFixed(1)}%</td><td class="num">${t.placebo_change > 0 ? '+' : ''}${t.placebo_change.toFixed(1)}%</td>
+      <td class="num">${t.y.toFixed(1)} [${fci(t.ci)}]${t.derived ? `<br><span class="tag warn" title="${t.note}">${t.etd_source === 'reported_presentation' ? 'presentation' : 'derived'}</span>` : ''}</td>
+      <td style="font-size:.8rem">${t.estimand}</td><td><a href="${t.url}" target="_blank" rel="noopener">link</a></td></tr>`).join('');
+  document.querySelectorAll('#dataTable input').forEach(cb => cb.onchange = () => {
+    trials[+cb.dataset.i].on = cb.checked;
+    if (active().length < 2){ cb.checked = true; trials[+cb.dataset.i].on = true; return; }
+    render();
+  });
+}
+
+['groupBy','orderBy','showPI'].forEach(id => $(id).onchange = render);
+renderStatic(); render();
+</script>
+</body>
+</html>
