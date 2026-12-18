@@ -55,6 +55,10 @@ Tirzepatide minus semaglutide: −5.0 pp here (indirect), −6.1 pp in a 2026 ne
    meta-analyses borrow strength across hundreds of comparisons. This explains most of the difference in CI width.
 6. **Search date.** The Nature Medicine search ended January 2025, before the orforglipron and CagriSema phase 3 results.
 
+**This is a comparison, not a ranking.** The analyses answer different questions. On methodological quality (e.g. AMSTAR 2:
+protocol registration, systematic search, duplicate extraction, full risk-of-bias assessment), the published network
+meta-analyses are stronger than this one.
+
 **What this analysis adds:** heterogeneity treated as the main finding and explained with a meta-regression, an
 independent head-to-head check, and an interactive site where readers can drop trials and see every estimate update.
 **What it does not replace:** the published network meta-analyses are systematic, cover far more trials and outcomes
