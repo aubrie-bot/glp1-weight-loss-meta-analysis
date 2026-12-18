@@ -1,0 +1,48 @@
+{
+ "_note": "Point estimates as reported in each publication's abstract or main tables. Signs normalised so that negative = more weight lost than comparator. Values not reported for an agent are omitted.",
+ "studies": [
+  {
+   "id": "bmj2026",
+   "label": "BMJ 2026 network meta-analysis",
+   "citation": "Comparative effects of drugs for adults with overweight or obesity: systematic review and network meta-analysis. BMJ 2026;394:e372161",
+   "url": "https://archive-ouverte.unige.ch/unige:195046",
+   "design": "262 trials, 19 drugs; frequentist random-effects NMA plus bayesian dose-response models; search to Nov 2025",
+   "comparator": "Lifestyle modification alone (placebo + lifestyle in drug trials)",
+   "timepoint": "Standardised to one year",
+   "population": "Adults with overweight or obesity, with and without diabetes",
+   "estimates": {
+    "Tirzepatide": [-14.9, -16.0, -13.9],
+    "CagriSema": [-14.8, -16.9, -12.7],
+    "Semaglutide oral": [-10.9, -12.7, -9.1],
+    "Orforglipron": [-9.9, -12.4, -7.5],
+    "Semaglutide SC": [-9.8, -10.6, -9.1]
+   }
+  },
+  {
+   "id": "natmed2025",
+   "label": "Nature Medicine 2025 network meta-analysis",
+   "citation": "McGowan B, Ciudin A, Baker JL, et al. A systematic review and meta-analysis of the efficacy and safety of pharmacological treatments for obesity in adults. Nat Med 2025;31:3317-3329",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532627/",
+   "design": "56 trials of 6 drugs; random-effects NMA; search to Jan 2025 (so no 2025 orforglipron or CagriSema trials)",
+   "comparator": "Placebo",
+   "timepoint": "End of study (any duration)",
+   "population": "Adults; mixes trials with and without diabetes and includes diabetes-programme trials",
+   "estimates": {
+    "Tirzepatide": [-16.2, -21.3, -11.2],
+    "Semaglutide (all formulations)": [-11.9, -15.7, -8.1],
+    "Liraglutide": [-4.5, -7.9, -1.0]
+   }
+  },
+  {
+   "id": "jdiab2026",
+   "label": "Journal of Diabetes 2026 network meta-analysis",
+   "citation": "Who wins the battle against obesity? A network meta-analysis comparing tirzepatide and semaglutide. J Diabetes 2026. doi:10.1111/1753-0407.70192",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12887578/",
+   "design": "28 RCTs, frequentist NMA",
+   "comparator": "Tirzepatide vs semaglutide (indirect + direct)",
+   "timepoint": "End of study",
+   "population": "Adults with obesity",
+   "contrast_tirz_minus_sema": [-6.10, -8.57, -3.64]
+  }
+ ]
+}

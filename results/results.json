@@ -784,6 +784,253 @@
   "df": 2,
   "p": 0.004843454853246554
  },
+ "by_agent_no_diabetes": {
+  "Liraglutide": {
+   "k": 1,
+   "mu": -5.4,
+   "tau2": 0.3466,
+   "tau": 0.5887,
+   "Q": 0.0,
+   "Q_p": null,
+   "I2": 0.0,
+   "ci_wald": [
+    -6.6292,
+    -4.1708
+   ],
+   "ci": [
+    -6.6292,
+    -4.1708
+   ],
+   "se": 0.6271,
+   "pi": null
+  },
+  "Semaglutide SC": {
+   "k": 3,
+   "mu": -11.7432,
+   "tau2": 0.9504,
+   "tau": 0.9749,
+   "Q": 4.6949,
+   "Q_p": 0.0956,
+   "I2": 57.4007,
+   "ci_wald": [
+    -13.215,
+    -10.2715
+   ],
+   "ci": [
+    -14.841,
+    -8.6454
+   ],
+   "se": 0.72,
+   "pi": [
+    -27.3792,
+    3.8927
+   ]
+  },
+  "Semaglutide oral": {
+   "k": 2,
+   "mu": -12.3628,
+   "tau2": 0.0,
+   "tau": 0.0,
+   "Q": 0.801,
+   "Q_p": 0.3708,
+   "I2": 0.0,
+   "ci_wald": [
+    -13.6106,
+    -11.1149
+   ],
+   "ci": [
+    -19.6028,
+    -5.1227
+   ],
+   "se": 0.5698,
+   "pi": null
+  },
+  "Tirzepatide": {
+   "k": 3,
+   "mu": -18.0074,
+   "tau2": 5.7762,
+   "tau": 2.4034,
+   "Q": 8.9272,
+   "Q_p": 0.0115,
+   "I2": 77.5965,
+   "ci_wald": [
+    -21.0418,
+    -14.9729
+   ],
+   "ci": [
+    -24.8639,
+    -11.1508
+   ],
+   "se": 1.5936,
+   "pi": [
+    -54.3327,
+    18.318
+   ]
+  },
+  "Orforglipron": {
+   "k": 1,
+   "mu": -9.1,
+   "tau2": 0.8589,
+   "tau": 0.9268,
+   "Q": 0.0,
+   "Q_p": null,
+   "I2": 0.0,
+   "ci_wald": [
+    -11.2046,
+    -6.9954
+   ],
+   "ci": [
+    -11.2046,
+    -6.9954
+   ],
+   "se": 1.0738,
+   "pi": null
+  },
+  "CagriSema": {
+   "k": 1,
+   "mu": -17.3,
+   "tau2": 0.515,
+   "tau": 0.7176,
+   "Q": 0.0,
+   "Q_p": null,
+   "I2": 0.0,
+   "ci_wald": [
+    -18.894,
+    -15.706
+   ],
+   "ci": [
+    -18.894,
+    -15.706
+   ],
+   "se": 0.8133,
+   "pi": null
+  }
+ },
+ "by_agent_wald": {
+  "Liraglutide": {
+   "k": 3,
+   "mu": -4.6938,
+   "tau2": 0.4691,
+   "tau": 0.6849,
+   "Q": 7.6128,
+   "Q_p": 0.0222,
+   "I2": 73.7286,
+   "ci_wald": [
+    -5.6236,
+    -3.764
+   ],
+   "ci": [
+    -6.6148,
+    -2.7728
+   ],
+   "se": 0.4465,
+   "pi": [
+    -15.2805,
+    5.8929
+   ]
+  },
+  "Semaglutide SC": {
+   "k": 5,
+   "mu": -10.4273,
+   "tau2": 6.4921,
+   "tau": 2.548,
+   "Q": 79.7419,
+   "Q_p": 0.0,
+   "I2": 94.9838,
+   "ci_wald": [
+    -12.7905,
+    -8.0641
+   ],
+   "ci": [
+    -13.7057,
+    -7.149
+   ],
+   "se": 1.1808,
+   "pi": [
+    -19.3982,
+    -1.4565
+   ]
+  },
+  "Semaglutide oral": {
+   "k": 2,
+   "mu": -12.3628,
+   "tau2": 0.0,
+   "tau": 0.0,
+   "Q": 0.801,
+   "Q_p": 0.3708,
+   "I2": 0.0,
+   "ci_wald": [
+    -13.6106,
+    -11.1149
+   ],
+   "ci": [
+    -19.6028,
+    -5.1227
+   ],
+   "se": 0.5698,
+   "pi": null
+  },
+  "Tirzepatide": {
+   "k": 4,
+   "mu": -16.2938,
+   "tau2": 14.6149,
+   "tau": 3.8229,
+   "Q": 56.0645,
+   "Q_p": 0.0,
+   "I2": 94.649,
+   "ci_wald": [
+    -20.1933,
+    -12.3943
+   ],
+   "ci": [
+    -22.5733,
+    -10.0144
+   ],
+   "se": 1.9731,
+   "pi": [
+    -34.8368,
+    2.2492
+   ]
+  },
+  "Orforglipron": {
+   "k": 2,
+   "mu": -8.0989,
+   "tau2": 1.7081,
+   "tau": 1.307,
+   "Q": 6.8521,
+   "Q_p": 0.0089,
+   "I2": 85.4059,
+   "ci_wald": [
+    -10.0588,
+    -6.1389
+   ],
+   "ci": [
+    -20.8051,
+    4.6073
+   ],
+   "se": 1.0,
+   "pi": null
+  },
+  "CagriSema": {
+   "k": 2,
+   "mu": -13.853,
+   "tau2": 23.6377,
+   "tau": 4.8619,
+   "Q": 142.3283,
+   "Q_p": 0.0,
+   "I2": 99.2974,
+   "ci_wald": [
+    -20.6149,
+    -7.0911
+   ],
+   "ci": [
+    -57.6894,
+    29.9834
+   ],
+   "se": 3.45,
+   "pi": null
+  }
+ },
  "meta_regression": {
   "k": 17,
   "tau2_residual": 4.687296742674195,
@@ -1230,5 +1477,288 @@
    ],
    "url": "https://doi.org/10.1056/NEJMoa2416394"
   }
- }
+ },
+ "published_comparison": [
+  {
+   "id": "moiz2025",
+   "citation": "Moiz et al. Ann Intern Med",
+   "year": "2025",
+   "design": "Systematic review (26 RCTs)",
+   "scope": "Tirzepatide 15 mg vs placebo; adults without diabetes",
+   "metric": "% body weight",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39761578/",
+   "note": "Reports the largest single-trial effect per agent ('up to'), not a pooled estimate",
+   "match": "trial:SURMOUNT-1",
+   "estimate": -17.8,
+   "ci": [
+    -19.3,
+    -16.3
+   ],
+   "ours": {
+    "mu": -17.8,
+    "ci": [
+     -19.330522786501398,
+     -16.269477213498604
+    ],
+    "k": 1,
+    "trials": [
+     "SURMOUNT-1"
+    ]
+   }
+  },
+  {
+   "id": "tirz_nodm2025",
+   "citation": "Tirzepatide dose-response meta-analysis (Cureus)",
+   "year": "2025",
+   "design": "Pairwise MA (4 RCTs)",
+   "scope": "Tirzepatide 5-15 mg or MTD vs placebo; adults without diabetes; >=52 weeks",
+   "metric": "% body weight",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234836/",
+   "note": "Pools all doses (5 to 15 mg), fixed or random effects",
+   "match": "tirzepatide_nodm",
+   "estimate": -16.54,
+   "ci": [
+    -17.48,
+    -15.59
+   ],
+   "ours": {
+    "mu": -18.007365664690077,
+    "ci": [
+     -24.863947831293213,
+     -11.150783498086941
+    ],
+    "k": 3,
+    "trials": [
+     "SURMOUNT-1",
+     "SURMOUNT-3",
+     "SURMOUNT-CN"
+    ]
+   }
+  },
+  {
+   "id": "hamarsheh2026",
+   "citation": "Hamarsheh et al. Endocrinol Diabetes Metab",
+   "year": "2026",
+   "design": "Network MA (25 RCTs)",
+   "scope": "Tirzepatide 15 mg vs placebo",
+   "metric": "% body weight",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13239642/",
+   "note": "The paper reports two different CIs for this estimate (abstract -19.45 to -16.49; results -19.72 to -16.21)",
+   "match": "tirzepatide_all",
+   "estimate": -17.97,
+   "ci": [
+    -19.45,
+    -16.49
+   ],
+   "ours": {
+    "mu": -16.293809998478,
+    "ci": [
+     -22.57325083543873,
+     -10.01436916151727
+    ],
+    "k": 4,
+    "trials": [
+     "SURMOUNT-1",
+     "SURMOUNT-2",
+     "SURMOUNT-3",
+     "SURMOUNT-CN"
+    ]
+   }
+  },
+  {
+   "id": "hamarsheh2026c",
+   "citation": "Hamarsheh et al. Endocrinol Diabetes Metab",
+   "year": "2026",
+   "design": "Network MA (25 RCTs)",
+   "scope": "Cagrilintide-semaglutide vs placebo",
+   "metric": "% body weight",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13239642/",
+   "note": "The paper gives two values for CagriSema (-17.84 and -17.46); no CI in the abstract",
+   "match": "cagrisema_all",
+   "estimate": -17.84,
+   "ci": null,
+   "ours": {
+    "mu": -13.85301817710972,
+    "ci": [
+     -57.68940774215365,
+     29.983371387934213
+    ],
+    "k": 2,
+    "trials": [
+     "REDEFINE 1",
+     "REDEFINE 2"
+    ]
+   }
+  },
+  {
+   "id": "sema_nodm2023",
+   "citation": "Semaglutide 2.4 mg updated MA including STEP 5",
+   "year": "2023",
+   "design": "Pairwise MA (RevMan)",
+   "scope": "Semaglutide 2.4 mg vs placebo; adults without diabetes",
+   "metric": "% body weight",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38016699/",
+   "note": "",
+   "match": "semaglutide_nodm",
+   "estimate": -11.8,
+   "ci": [
+    -12.93,
+    -10.68
+   ],
+   "ours": {
+    "mu": -11.743219620562645,
+    "ci": [
+     -14.84103168983252,
+     -8.64540755129277
+    ],
+    "k": 3,
+    "trials": [
+     "STEP 1",
+     "STEP 3",
+     "STEP 5"
+    ]
+   }
+  },
+  {
+   "id": "tan2022",
+   "citation": "Tan et al. J ASEAN Fed Endocr Soc",
+   "year": "2022",
+   "design": "Pairwise MA (4 RCTs)",
+   "scope": "Semaglutide vs placebo; obesity without diabetes",
+   "metric": "% body weight",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36578889/",
+   "note": "",
+   "match": "semaglutide_nodm",
+   "estimate": -11.85,
+   "ci": [
+    -12.81,
+    -10.9
+   ],
+   "ours": {
+    "mu": -11.743219620562645,
+    "ci": [
+     -14.84103168983252,
+     -8.64540755129277
+    ],
+    "k": 3,
+    "trials": [
+     "STEP 1",
+     "STEP 3",
+     "STEP 5"
+    ]
+   }
+  },
+  {
+   "id": "sema_dm2025",
+   "citation": "Semaglutide 2.4 mg with vs without diabetes (Pharmaceuticals)",
+   "year": "2025",
+   "design": "Pairwise MA",
+   "scope": "Semaglutide 2.4 mg vs placebo; adults WITH type 2 diabetes",
+   "metric": "% body weight",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12300051/",
+   "note": "4 studies with diabetes (I2 0%), includes diabetes subgroups of other trials",
+   "match": "semaglutide_dm",
+   "estimate": -6.34,
+   "ci": [
+    -6.98,
+    -5.69
+   ],
+   "ours": {
+    "mu": -6.2,
+    "ci": [
+     -8.091487679927813,
+     -4.308512320072189
+    ],
+    "k": 1,
+    "trials": [
+     "STEP 2"
+    ]
+   }
+  },
+  {
+   "id": "glp_nodm2025",
+   "citation": "GLP-1 RAs in obesity without diabetes (Cureus)",
+   "year": "2025",
+   "design": "Pairwise MA",
+   "scope": "GLP-1-based agents vs placebo; adults without diabetes",
+   "metric": "% body weight",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12670982/",
+   "note": "",
+   "match": "all_nodm",
+   "estimate": -12.79,
+   "ci": [
+    -15.12,
+    -10.46
+   ],
+   "ours": {
+    "mu": -13.121398300033265,
+    "ci": [
+     -16.066003807584718,
+     -10.176792792481812
+    ],
+    "k": 11,
+    "trials": [
+     "SCALE Obesity and Prediabetes",
+     "STEP 1",
+     "STEP 3",
+     "STEP 5",
+     "OASIS 1",
+     "OASIS 4",
+     "SURMOUNT-1",
+     "SURMOUNT-3",
+     "SURMOUNT-CN",
+     "ATTAIN-1",
+     "REDEFINE 1"
+    ]
+   }
+  },
+  {
+   "id": "dcare2025",
+   "citation": "Efficacy of GLP-1 RAs (Diabetes Care)",
+   "year": "2025",
+   "design": "Pairwise MA (47 RCTs)",
+   "scope": "GLP-1 RAs vs placebo; with or without diabetes; all doses",
+   "metric": "kg",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39841962/",
+   "note": "Reported in kg, includes diabetes-dose GLP-1 RAs; not directly comparable",
+   "match": "none",
+   "estimate": -4.57,
+   "ci": [
+    -5.35,
+    -3.78
+   ],
+   "ours": null
+  },
+  {
+   "id": "bernardi2026",
+   "citation": "Bernardi et al. J Diabetes",
+   "year": "2026",
+   "design": "Network MA",
+   "scope": "Tirzepatide vs semaglutide (indirect + direct)",
+   "metric": "% body weight difference",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12887578/",
+   "note": "Sign flipped to tirzepatide minus semaglutide for comparability",
+   "match": "tirz_vs_sema",
+   "estimate": -6.1,
+   "ci": [
+    -8.57,
+    -3.64
+   ],
+   "ours": {
+    "mu": -5.042301068257874,
+    "ci": [
+     -7.968031096902853,
+     -2.1165710396128956
+    ],
+    "k": 5,
+    "trials": [
+     "SURMOUNT-1",
+     "SURMOUNT-CN",
+     "STEP 1",
+     "STEP 3",
+     "STEP 5"
+    ]
+   }
+  }
+ ]
 }

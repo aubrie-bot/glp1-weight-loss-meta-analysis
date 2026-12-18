@@ -29,6 +29,37 @@ trials (−5.0 pp, 95% CI −8.0 to −2.1) is consistent with the head-to-head 
 **Robustness.** Leave-one-out estimates range from −11.4 to −10.5 pp; all prespecified sensitivity analyses
 fall between −10.5 and −11.8 pp.
 
+## Comparison with published meta-analyses
+
+| Agent | This analysis (all trials) | This analysis (no diabetes) | BMJ 2026 NMA, 1 year | Nature Medicine 2025 NMA |
+|---|---|---|---|---|
+| Tirzepatide | −16.3 (−22.6 to −10.0) | −18.0 | −14.9 (−16.0 to −13.9) | −16.2 (−21.3 to −11.2) |
+| CagriSema | −13.9 | −17.3 | −14.8 (−16.9 to −12.7) | — |
+| Semaglutide oral | −12.4 | −12.4 | −10.9 (−12.7 to −9.1) | −11.9 (all semaglutide) |
+| Semaglutide SC | −10.4 (−13.7 to −7.1) | −11.7 | −9.8 (−10.6 to −9.1) | −11.9 (all semaglutide) |
+| Orforglipron | −8.1 | −9.1 | −9.9 (−12.4 to −7.5) | — |
+| Liraglutide | −4.7 (−6.6 to −2.8) | −5.4 | — | −4.5 (−7.9 to −1.0) |
+
+Tirzepatide minus semaglutide: −5.0 pp here (indirect), −6.1 pp in a 2026 network meta-analysis (J Diabetes),
+−6.5 pp in the SURMOUNT-5 head-to-head trial.
+
+**Point estimates agree** within about 1.5 points for most agents. **Why they still differ:**
+
+1. **Population mix.** Type 2 diabetes lowers the effect by about 5.5 pp; syntheses differ in how many diabetes trials
+   they include. This is the largest driver.
+2. **Time point.** BMJ 2026 standardises to one year; this analysis uses each trial's primary end point (52–104 weeks).
+3. **Dose.** Highest dose per trial here; network meta-analyses model all doses, which pulls estimates toward zero.
+4. **Estimand.** Treatment-policy estimates are used here; efficacy (on-treatment) estimates run about 1.5–2.5 pp larger
+   (e.g. SURMOUNT-1 −22.5% vs −20.9%), so syntheses that mix estimands shift upward.
+5. **Interval method.** Hartung-Knapp intervals with 2–5 trials per agent are deliberately wide; network
+   meta-analyses borrow strength across hundreds of comparisons. This explains most of the difference in CI width.
+6. **Search date.** The Nature Medicine search ended January 2025, before the orforglipron and CagriSema phase 3 results.
+
+**What this analysis adds:** heterogeneity treated as the main finding and explained with a meta-regression, an
+independent head-to-head check, and an interactive site where readers can drop trials and see every estimate update.
+**What it does not replace:** the published network meta-analyses are systematic, cover far more trials and outcomes
+(safety, quality of life, cardiovascular events) and grade certainty of evidence.
+
 ## Methods
 
 - **Eligibility:** phase 3, double-blind, placebo-controlled RCTs; adults with overweight/obesity with or
@@ -59,6 +90,7 @@ fall between −10.5 and −11.8 pp.
 ```
 data/trials.csv            extracted trial data, with the source link for every row
 data/risk_of_bias.json     risk-of-bias notes
+data/published_meta_analyses.json  published estimates used for comparison, with sources
 analysis/meta_analysis.py  the analysis           -> results/results.json
 scripts/build_site.py      builds docs/index.html from results + site/template.html
 docs/                      the interactive site (GitHub Pages)
@@ -72,18 +104,27 @@ python scripts/build_site.py
 
 ## How this was built (AI assistance)
 
-I used Claude (Anthropic) as a research and coding assistant for this project, and want to be clear about the
-division of work.
+This project was done with Claude (Anthropic) as research and coding assistant. The split of work, stated plainly:
 
-- **My work:** the research question and its framing for health economics and outcomes research (HEOR), the
-  decision to treat heterogeneity as the main finding rather than a single pooled number, the choice of
-  eligibility criteria and comparisons, and the review of the results and their interpretation.
-- **AI-assisted:** locating the trial reports, extracting effect sizes from the published abstracts, writing the
-  analysis code and the interactive site, and drafting this README.
-- **How the output was checked:** every effect size links to its source and derived values are flagged;
-  the statistics were cross-checked against independent implementations; the head-to-head trial serves as an
-  external check on the indirect comparison. Before relying on any number for clinical or policy use,
-  check it against the original paper.
+**Cynthia L.**
+- Chose the topic and the approach: an evidence synthesis of GLP-1-based weight-loss trials, in the style of a
+  meta-analysis, as a health economics and outcomes research (HEOR) portfolio piece.
+- Asked for the comparison with published meta-analyses and for an explanation of why results differ, after
+  reviewing the first version, which had no such comparison.
+- Reviews the results and decides what the project claims.
+
+**Claude (AI assistant)**
+- Proposed the eligibility criteria, the one-comparison-per-trial rule and the statistical design (REML random
+  effects, Hartung-Knapp intervals, meta-regression, sensitivity analyses, the SURMOUNT-5 external check).
+- Located the trial reports and the published meta-analyses, and extracted the effect sizes from abstracts.
+- Wrote the analysis code, the interactive site and this README, and made the partial risk-of-bias judgements.
+
+**How the output was checked:** every effect size links to its source and derived values are flagged; the
+estimators were cross-checked against independent implementations; the in-browser results reproduce the Python
+results; the head-to-head trial and the published meta-analyses serve as external checks.
+
+**Not yet done by a person:** independent double extraction of the trial data, and risk-of-bias review of each
+trial's full report. Until then, check numbers against the original papers before relying on them.
 
 This repository summarizes published research for educational purposes and is not medical advice.
 

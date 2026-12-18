@@ -63,7 +63,7 @@
   <p>A random-effects meta-analysis of 18 placebo-controlled phase 3 trials of liraglutide, semaglutide, tirzepatide, orforglipron and cagrilintide–semaglutide in adults with overweight or obesity. Every number links back to its published source.</p>
 </div></header>
 <nav class="toc"><div class="wrap">
-  <a href="#summary">Summary</a><a href="#forest">Forest plot</a><a href="#why">Why effects differ</a><a href="#robust">Robustness</a><a href="#validation">External check</a><a href="#bias">Bias</a><a href="#data">Data &amp; sources</a><a href="#methods">Methods</a>
+  <a href="#summary">Summary</a><a href="#forest">Forest plot</a><a href="#why">Why effects differ</a><a href="#robust">Robustness</a><a href="#compare">vs published</a><a href="#validation">External check</a><a href="#bias">Bias</a><a href="#data">Data &amp; sources</a><a href="#methods">Methods</a>
 </div></nav>
 
 <div class="wrap">
@@ -103,6 +103,16 @@
     <div><h3>Sensitivity analyses</h3><table id="sensTable"></table></div>
     <div><h3>Leave-one-out</h3><div class="panel"><div id="looPlot" style="height:420px"></div></div></div>
   </div>
+</section>
+
+<section id="compare">
+  <h2>Comparison with published meta-analyses</h2>
+  <p class="lead">Do these results agree with larger, published syntheses? Point estimates per agent are compared below; the reasons they differ are quantified underneath.</p>
+  <div class="panel"><div id="cmpPlot" style="height:430px"></div></div>
+  <div style="overflow-x:auto;margin-top:14px"><table id="cmpTable"></table></div>
+  <h3>Why the numbers differ</h3>
+  <table id="whyTable"></table>
+  <p class="note"><b>Reading this.</b> Agreement in point estimates (most within about 1.5 points) suggests the trial-level data and pooling are sound. The large differences are in the confidence intervals, and they come from the question asked: this analysis estimates the average effect across heterogeneous trials with a deliberately conservative interval, whereas network meta-analyses borrow strength across hundreds of comparisons and standardise time point and dose.</p>
 </section>
 
 <section id="validation">
@@ -159,7 +169,7 @@
 </section>
 
 <footer>
-  Built by Cynthia L. · Data: published trial reports linked in the table · Analysis code and data: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis">github.com/aubrie-bot/glp1-weight-loss-meta-analysis</a> · Analysis run __DATE__.<br>
+  Cynthia L., with Claude (Anthropic) as research and coding assistant; see the README for who did what · Data: published trial reports linked in the table · Analysis code and data: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis">github.com/aubrie-bot/glp1-weight-loss-meta-analysis</a> · Analysis run __DATE__.<br>
   This page summarizes published research for educational purposes and is not medical advice.
 </footer>
 </div>
@@ -167,6 +177,7 @@
 <script>
 const DATA = __DATA__;
 const ROB = __ROB__;
+const PUB = __PUB__;
 const Z = 1.959963984540054;
 const $ = id => document.getElementById(id);
 const f1 = x => (x > 0 ? '+' : '') + x.toFixed(1);
@@ -364,8 +375,56 @@ function renderTable(){
   });
 }
 
+
+function renderCompare(){
+  const pub = PUB.studies, ours = DATA.by_agent, nd = DATA.by_agent_no_diabetes;
+  const bmj = pub.find(p => p.id === 'bmj2026'), nm = pub.find(p => p.id === 'natmed2025');
+  const agents = ['Tirzepatide','CagriSema','Semaglutide oral','Semaglutide SC','Orforglipron','Liraglutide'];
+  const nmKey = a => a === 'Semaglutide SC' || a === 'Semaglutide oral' ? 'Semaglutide (all formulations)' : a;
+  const series = [
+    {name:'This analysis, all trials (HKSJ CI)', c:'#1f3a5f', get: a => ours[a] ? [ours[a].mu, ...ours[a].ci] : null, off:0.27},
+    {name:'This analysis, trials without diabetes', c:'#2a7f7f', get: a => nd[a] ? [nd[a].mu, ...nd[a].ci] : null, off:0.09},
+    {name:'BMJ 2026 NMA (vs lifestyle, 1 year)', c:'#c8553d', get: a => bmj.estimates[a] ? [bmj.estimates[a][0], Math.min(bmj.estimates[a][1], bmj.estimates[a][2]), Math.max(bmj.estimates[a][1], bmj.estimates[a][2])] : null, off:-0.09},
+    {name:'Nature Medicine 2025 NMA (vs placebo)', c:'#b08a3e', get: a => nm.estimates[nmKey(a)] ? [nm.estimates[nmKey(a)][0], Math.min(nm.estimates[nmKey(a)][1], nm.estimates[nmKey(a)][2]), Math.max(nm.estimates[nmKey(a)][1], nm.estimates[nmKey(a)][2])] : null, off:-0.27},
+  ];
+  const yIdx = a => agents.length - agents.indexOf(a);
+  const traces = series.map(sr => {
+    const pts = agents.map(a => ({a, v: sr.get(a)})).filter(p => p.v);
+    return {name: sr.name, x: pts.map(p => p.v[0]), y: pts.map(p => yIdx(p.a) + sr.off), mode:'markers', marker:{color: sr.c, size:9, symbol: sr.name.startsWith('This') ? 'square' : 'circle'},
+      error_x:{type:'data', symmetric:false, array: pts.map(p => Math.min(p.v[2], 25) - p.v[0]), arrayminus: pts.map(p => p.v[0] - Math.max(p.v[1], -30)), color: sr.c, thickness:1.4, width:0},
+      text: pts.map(p => `${p.a}: ${p.v[0].toFixed(1)} (${p.v[1].toFixed(1)} to ${p.v[2].toFixed(1)})`), hovertemplate:'%{text}<extra>' + sr.name + '</extra>'};
+  });
+  Plotly.newPlot('cmpPlot', traces, {margin:{l:130,r:20,t:10,b:80}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+    xaxis:{title:{text:'Change in body weight vs comparator (pp); bars clipped at -30 / +5', font:{size:11}}, range:[-30,5], gridcolor:'#eef1f4', zeroline:true, zerolinecolor:'#9aa6b2'},
+    yaxis:{tickvals: agents.map(yIdx), ticktext: agents, range:[0.4, agents.length + 0.6]}, legend:{orientation:'h', y:-0.18}}, {responsive:true, displayModeBar:false});
+
+  const cell = v => v ? `${v[0].toFixed(1)} <span style="color:#5d6b7a;font-size:.78rem">(${Math.min(v[1],v[2]).toFixed(1)} to ${Math.max(v[1],v[2]).toFixed(1)})</span>` : '—';
+  $('cmpTable').innerHTML = `<tr><th>Agent</th>${series.map(s => `<th class="num">${s.name}</th>`).join('')}</tr>` +
+    agents.map(a => `<tr><td>${a}</td>${series.map(s => `<td class="num">${cell(s.get(a))}</td>`).join('')}</tr>`).join('') +
+    `<tr><td colspan="5" style="font-size:.78rem;color:#5d6b7a">Sources: <a href="${bmj.url}" target="_blank" rel="noopener">${bmj.citation}</a>. <a href="${nm.url}" target="_blank" rel="noopener">${nm.citation}</a> (semaglutide pooled across formulations). Tirzepatide minus semaglutide: this analysis ${DATA.external_check.indirect.diff.toFixed(1)} pp (indirect, no diabetes); <a href="${PUB.studies[2].url}" target="_blank" rel="noopener">J Diabetes 2026 NMA</a> ${PUB.studies[2].contrast_tirz_minus_sema[0].toFixed(1)} pp (${PUB.studies[2].contrast_tirz_minus_sema[1].toFixed(1)} to ${PUB.studies[2].contrast_tirz_minus_sema[2].toFixed(1)}); SURMOUNT-5 head-to-head ${DATA.external_check.head_to_head.diff.toFixed(1)} pp.</td></tr>`;
+
+  const t = a => ours[a], n = a => nd[a];
+  const why = [
+    ['Population mix (diabetes)', 'Largest single driver. People with type 2 diabetes lose less weight on the same drug.',
+     `Meta-regression: ${DATA.meta_regression.terms[3].beta.toFixed(1)} pp for diabetes. Restricting to trials without diabetes moves tirzepatide from ${t('Tirzepatide').mu.toFixed(1)} to ${n('Tirzepatide').mu.toFixed(1)} and CagriSema from ${t('CagriSema').mu.toFixed(1)} to ${n('CagriSema').mu.toFixed(1)}. Syntheses differ in how many diabetes trials they include.`],
+    ['Time point', 'BMJ 2026 standardises every drug to one year; this analysis uses each trial\'s primary end point (52 to 104 weeks, mostly 68 to 72).',
+     'In most of these trials the weight curve is still falling at week 52, so a one-year estimate is expected to be somewhat smaller than an end-of-trial estimate (tirzepatide −14.9 at one year vs −16.3 here, from 52- to 72-week trials).'],
+    ['Dose', 'This analysis takes the highest dose in each trial; network meta-analyses model all doses or a dose-response curve.',
+     'Lower doses (tirzepatide 5 mg, oral semaglutide 14 mg, orforglipron 6 to 12 mg) pull pooled agent estimates toward zero.'],
+    ['Estimand', 'This analysis prefers the treatment-policy / treatment-regimen estimand (effect regardless of stopping the drug).',
+     'Trials\' efficacy (on-treatment) estimates are about 1.5 to 2.5 pp larger, e.g. SURMOUNT-1 15 mg −22.5% vs −20.9%, REDEFINE 1 −22.7% vs −20.4%, OASIS 1 about −17.4% vs −15.1%. Syntheses that mix estimands shift upward.'],
+    ['Comparator', 'Placebo plus lifestyle advice here and in the Nature Medicine analysis; "lifestyle modification alone" in BMJ 2026.',
+     'In practice the same arms; minor effect.'],
+    ['Interval method', 'Hartung-Knapp intervals with only 2 to 5 trials per agent are deliberately conservative; network meta-analyses use Wald-type intervals and borrow strength across the whole network.',
+     `Same tirzepatide data, Wald interval: ${t('Tirzepatide').ci_wald[0].toFixed(1)} to ${t('Tirzepatide').ci_wald[1].toFixed(1)} vs Hartung-Knapp ${t('Tirzepatide').ci[0].toFixed(1)} to ${t('Tirzepatide').ci[1].toFixed(1)}. This explains most of the width difference, not disagreement about the effect.`],
+    ['Trial set and search date', 'This analysis includes 2025 phase 3 trials (ATTAIN-1/2, REDEFINE 1/2, OASIS 4); the Nature Medicine search ended January 2025.',
+     'Orforglipron and CagriSema therefore have no Nature Medicine estimate. The BMJ search (Nov 2025) covers them.'],
+  ];
+  $('whyTable').innerHTML = '<tr><th>Source of difference</th><th>What differs</th><th>Size and direction</th></tr>' + why.map(w => `<tr><td><b>${w[0]}</b></td><td>${w[1]}</td><td>${w[2]}</td></tr>`).join('');
+}
+
 ['groupBy','orderBy','showPI'].forEach(id => $(id).onchange = render);
-renderStatic(); render();
+renderStatic(); renderCompare(); render();
 </script>
 </body>
 </html>

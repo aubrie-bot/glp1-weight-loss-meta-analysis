@@ -192,6 +192,39 @@ def external_check(rows) -> Dict:
                              "url": "https://doi.org/10.1056/NEJMoa2416394"}}
 
 
+def compare_published(rows, out) -> List[Dict]:
+    """Recompute this project's estimate on the subset that matches each published meta-analysis's scope."""
+    subsets = {
+        "semaglutide_nodm": lambda r: r["agent"] == "Semaglutide SC" and r["diabetes"] == "No",
+        "semaglutide_dm": lambda r: r["agent"] == "Semaglutide SC" and r["diabetes"] == "Yes",
+        "tirzepatide_nodm": lambda r: r["agent"] == "Tirzepatide" and r["diabetes"] == "No",
+        "tirzepatide_all": lambda r: r["agent"] == "Tirzepatide",
+        "cagrisema_all": lambda r: r["agent"] == "CagriSema",
+        "all_nodm": lambda r: r["diabetes"] == "No",
+    }
+    res = []
+    with open(os.path.join(ROOT, "data", "published_meta_analyses.csv"), encoding="utf-8") as f:
+        for p in csv.DictReader(f):
+            m = p["match"]
+            ours = None
+            if m in subsets:
+                s = [r for r in rows if subsets[m](r)]
+                q = pool([r["y"] for r in s], [r["se"] for r in s])
+                ours = {"mu": q["mu"], "ci": q["ci"], "k": q["k"], "trials": [r["trial"] for r in s]}
+            elif m.startswith("trial:"):
+                r = next(r for r in rows if r["trial"] == m.split(":", 1)[1])
+                ours = {"mu": r["y"], "ci": [r["y"] - Z * r["se"], r["y"] + Z * r["se"]], "k": 1, "trials": [r["trial"]]}
+            elif m == "tirz_vs_sema":
+                e = out["external_check"]["indirect"]
+                ours = {"mu": e["diff"], "ci": e["ci"], "k": len(e["tirzepatide_trials"]) + len(e["semaglutide_trials"]),
+                        "trials": e["tirzepatide_trials"] + e["semaglutide_trials"]}
+            res.append({**{k: p[k] for k in ("id", "citation", "year", "design", "scope", "metric", "url", "note", "match")},
+                        "estimate": float(p["estimate"]),
+                        "ci": [float(p["ci_low"]), float(p["ci_high"])] if p["ci_low"] else None,
+                        "ours": ours})
+    return res
+
+
 def summarize(p):
     return {k: (round(v, 4) if isinstance(v, float) else ([round(x, 4) for x in v] if isinstance(v, list) and v and isinstance(v[0], float) else v))
             for k, v in p.items()}
@@ -239,12 +272,17 @@ def main():
         "by_class_test": {k: v for k, v in subgroups(rows, "class").items() if k != "groups"},
         "by_diabetes": {k: summarize({a: b for a, b in v.items() if a != "weights"}) for k, v in subgroups(rows, "diabetes")["groups"].items()},
         "by_diabetes_test": {k: v for k, v in subgroups(rows, "diabetes").items() if k != "groups"},
+        "by_agent_no_diabetes": {k: summarize({a: b for a, b in v.items() if a != "weights"})
+                                 for k, v in subgroups([r for r in rows if r["diabetes"] == "No"], "agent")["groups"].items()},
+        "by_agent_wald": {k: summarize({a: b for a, b in v.items() if a != "weights"})
+                          for k, v in subgroups(rows, "agent")["groups"].items()},
         "meta_regression": meta_regression(rows),
         "leave_one_out": loo,
         "sensitivity": sensitivity,
         "egger": egger(rows),
         "external_check": external_check(rows),
     }
+    out["published_comparison"] = compare_published(rows, out)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     with open(os.path.join(ROOT, "results", "results.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
@@ -263,6 +301,9 @@ def main():
     print("  MR R2 %:", round(out["meta_regression"]["R2_percent"], 1))
     print("Egger:", out["egger"])
     print("External check:", json.dumps(out["external_check"]))
+    for c in out["published_comparison"]:
+        o = c["ours"]
+        print(f"  {c['citation'][:48]:48s} {c['estimate']:7.2f}  ours {o['mu']:7.2f} ({o['ci'][0]:.2f},{o['ci'][1]:.2f}) k={o['k']} {o['trials']}" if o else f"  {c['citation'][:48]:48s} {c['estimate']:7.2f}  ours: not comparable")
 
 
 if __name__ == "__main__":
