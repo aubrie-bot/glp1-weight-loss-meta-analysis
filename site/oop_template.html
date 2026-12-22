@@ -21,30 +21,60 @@ __STYLE__
   .st{white-space:nowrap;font-size:.78rem;font-weight:600}
   .st-site,.st-tracker{color:#2f7d55}.st-partial{color:#7a6a45}.st-conflict{color:var(--coral)}.st-unverified{color:var(--muted)}
   .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
-  @media(max-width:560px){.keys,.grid2{grid-template-columns:1fr}}
+  .pages{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.82rem;margin-bottom:22px}
+  .pages a{color:#9fc3c3}.pages span{color:#fff;font-weight:600}
+  header{padding:24px 0 28px}
+  nav.tabs{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:0 6px}
+  nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-size:.92rem;font-weight:500;padding:14px 14px 11px}
+  nav.tabs button:hover{color:var(--navy)}
+  nav.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--teal);font-weight:600}
+  .pane[hidden],#controls[hidden]{display:none}
+  .pane:focus{outline:none}
+  #controls{padding-top:22px}
+  section{padding:22px 0 8px}
+  details.pane{border-top:1px solid var(--line)}
+  details.pane>summary{font-family:"Source Serif 4",Georgia,serif;font-size:1.4rem;font-weight:600;padding:16px 0;cursor:pointer}
+  details.more{border-top:1px solid var(--line);margin-top:18px}
+  details.more>summary{cursor:pointer;font-weight:600;color:var(--navy);padding:14px 0}
+  .adj>summary{cursor:pointer;font-size:.86rem;color:var(--teal);font-weight:500}
+  .adj .ctrl{margin-top:12px}
+  header h1{font-size:2rem}
+  .keys{margin-top:14px}
+  @media(max-width:560px){.keys{gap:10px}.key{padding:12px}.key .v{font-size:1.5rem}.key .k{letter-spacing:.06em}header h1{font-size:1.45rem}nav.tabs button{padding:10px 9px 8px;font-size:.86rem}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
+  <div class="pages"><a href="index.html">Meta-analysis</a><a href="cost-effectiveness.html">Cost-effectiveness</a><span aria-current="page">Patient cost</span></div>
   <div class="eyebrow">Health economics &amp; outcomes research · Patient perspective</div>
   <h1>What do patients pay for weight-loss medicines, and what do they get for it?</h1>
   <p>US cash prices for people without coverage, combined with trial results. Prices were checked on 21–22 December 2026. Change the inputs to match a situation.</p>
 </div></header>
-<nav class="toc"><div class="wrap">
-  <a href="index.html">← Meta-analysis</a><a href="cost-effectiveness.html">Cost-effectiveness</a><a href="#summary">Summary</a><a href="#time">Cost over time</a><a href="#value">Cost per weight lost</a><a href="#budget">Household budget</a><a href="#qaly">Cost per QALY</a><a href="#compounded">Compounded tirzepatide</a><a href="#inputs">Inputs</a><a href="#limits">Limitations</a>
+<nav class="tabs"><div class="wrap" role="tablist" aria-label="Topics">
+  <button role="tab" id="t-overview" aria-controls="overview" data-tab="overview">Cost</button>
+  <button role="tab" id="t-worth" aria-controls="worth" data-tab="worth">Value for money</button>
+  <button role="tab" id="t-afford" aria-controls="afford" data-tab="afford">Affordability</button>
+  <button role="tab" id="t-compounded-tab" aria-controls="compounded-tab" data-tab="compounded-tab">Compounded</button>
+  <button role="tab" id="t-about" aria-controls="about" data-tab="about">Inputs &amp; limits</button>
 </div></nav>
 
 <div class="wrap">
-<section id="summary">
-  <h2>First-year cost of FDA-approved options</h2>
+<div id="controls">
   <div class="ctrl">
     <div><label for="income">Household income ($/year)</label><input type="number" id="income" step="1000" min="1000"></div>
     <div><label for="zdose">Zepbound maintenance dose</label><select id="zdose"></select></div>
+    <div><button id="reset">Reset</button></div>
+  </div>
+  <details class="adj"><summary>More inputs</summary><div class="ctrl">
     <div><label for="late">Refills made after 45 days: <span id="lateV"></span></label><input type="range" id="late" min="0" max="1" step="0.05"></div>
     <div><label for="visits">Clinician visits ($/year)</label><input type="number" id="visits" step="50" min="0"></div>
     <div class="chk"><input type="checkbox" id="promo"><label for="promo" style="margin:0;letter-spacing:0;text-transform:none;font-size:.85rem">Include temporary offers</label></div>
-    <div><button id="reset">Reset</button></div>
-  </div>
+  </div></details>
+</div>
+<div class="pane" role="tabpanel" id="overview" aria-labelledby="t-overview" tabindex="0">
+<section id="summary">
+  <h2>First-year cost of FDA-approved options</h2>
   <div class="keys" id="keys"></div>
   <div class="finding" id="headline"></div>
 </section>
@@ -52,22 +82,18 @@ __STYLE__
 <section id="time">
   <h2>Cost over time</h2>
   <p class="lead">Total paid since starting, including dose increases. With the starting inputs the Wegovy pill and Foundayo lines overlap. The shaded band covers the compounded tirzepatide plans on a community price list. Most of those prices could not be confirmed, and the products are not FDA-approved.</p>
-  <div class="panel"><div id="cumChart" style="height:420px"></div></div>
-  <div class="scroll" style="margin-top:14px"><table id="cumTable"></table></div>
+  <div class="panel"><div id="cumChart" style="height:360px"></div></div>
+  <details class="more"><summary>See the figures</summary><div class="scroll"><table id="cumTable"></table></div></details>
 </section>
+</div>
 
+<div class="pane" role="tabpanel" id="worth" aria-labelledby="t-worth" tabindex="0">
 <section id="value">
   <h2>Cost per percentage point of weight lost</h2>
   <p class="lead">What a patient pays up to the trial's end point, divided by the extra weight loss over placebo in that trial. Lines show the trial's 95% confidence interval. Lower is better.</p>
-  <div class="panel"><div id="ppChart" style="height:330px"></div></div>
+  <div class="panel"><div id="ppChart" style="height:290px"></div></div>
   <div class="scroll" style="margin-top:14px"><table id="ppTable"></table></div>
   <div class="note">The trials were separate, with different lengths (64–72 weeks) and populations, so small gaps between drugs are not meaningful. The 72-week column puts every drug on the same duration, assuming the weight loss stays level after the trial ended. Compounded tirzepatide has no figure here because no trial shows what these products achieve.</div>
-</section>
-
-<section id="budget">
-  <h2>Share of household income</h2>
-  <p class="lead">First-year cost as a share of the income entered above. The Commonwealth Fund counts insured people as underinsured when out-of-pocket costs reach 10% of household income (5% for low-income adults).</p>
-  <div class="scroll"><table id="budTable"></table></div>
 </section>
 
 <section id="qaly">
@@ -77,31 +103,13 @@ __STYLE__
   <div class="scroll"><table id="qTable"></table></div>
   <p class="src">Highest maintenance dose. The model covers three drugs; the Wegovy pill is not in it.</p>
 </section>
+</div>
 
-<section id="compounded">
-  <h2>Compounded tirzepatide: price check</h2>
-  <p class="lead">The starting point for this analysis was a <a href="https://www.reddit.com/r/tirzepatidecompound/" target="_blank" rel="noopener nofollow">community list</a> of telehealth plans updated on 11 November 2026. Its 64 detailed plans were compared with provider sites and a price tracker.</p>
-  <div class="finding"><b>These products are not FDA-approved.</b> FDA does not review them for safety, effectiveness or quality, and had received more than 900 adverse event reports for compounded tirzepatide by 31 October 2026, which it considers likely underreported (<a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" target="_blank" rel="noopener">FDA</a>). A lower price here is not evidence of better value.</div>
-  <h3>First-year cost by plan</h3>
-  <div class="panel"><div id="compChart" style="height:230px"></div></div>
-  <p class="src" id="compNote"></p>
-  <h3>What the check found</h3>
-  <ul id="found"></ul>
-  <h3>Every plan on the list</h3>
-  <div class="ctrl">
-    <div><label for="fTier">Plan</label><select id="fTier"><option value="">All</option><option value="starter">Starter</option><option value="higher">Higher dose</option></select></div>
-    <div><label for="fProv">Provider</label><select id="fProv"></select></div>
-    <div><label for="fStat">Check result</label><select id="fStat"></select></div>
-    <div class="src" id="fCount"></div>
-  </div>
-  <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="planTable"></table></div>
-  <h3>Regulatory status</h3>
-  <ul>
-    <li>FDA says tirzepatide is on neither the bulk substances list for outsourcing facilities (503B) nor the drug shortage list. In most cases an outsourcing facility needs one of the two to compound from bulk ingredient (<a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize" target="_blank" rel="noopener">FDA</a>). The list describes Nova and PGRrx as 503B; this project did not check how their products are made.</li>
-    <li>On 30 April 2026 FDA proposed keeping tirzepatide, semaglutide and liraglutide off that list (<a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-exclude-semaglutide-tirzepatide-and-liraglutide-503b-bulks-list" target="_blank" rel="noopener">FDA</a>). No final decision was found.</li>
-    <li>Pharmacies filling individual prescriptions (503A) generally may not regularly make what is essentially a copy of a marketed drug, unless the prescriber documents a significant difference for that patient.</li>
-    <li>FDA sent warning letters to two companies on the list: <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/empower-clinic-services-llc-dba-empower-pharmacy-738238-09182026" target="_blank" rel="noopener">Empower Pharmacy</a> (18 September 2026; tirzepatide products and manufacturing conditions) and <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/pomegranate-health-736509-11242026" target="_blank" rel="noopener">Pomegranate Health</a> (24 November 2026; website claims about compounded semaglutide). The other companies were not searched one by one.</li>
-  </ul>
+<div class="pane" role="tabpanel" id="afford" aria-labelledby="t-afford" tabindex="0">
+<section id="budget">
+  <h2>Share of household income</h2>
+  <p class="lead">First-year cost as a share of the income entered above. The Commonwealth Fund counts insured people as underinsured when out-of-pocket costs reach 10% of household income (5% for low-income adults).</p>
+  <div class="scroll"><table id="budTable"></table></div>
 </section>
 
 <section id="coverage">
@@ -113,7 +121,39 @@ __STYLE__
     <tr><td>Wegovy savings offer</td><td>From $25 a month; maximum saving $100 a month</td><td>Not for people with government coverage; other eligibility limits apply (<a href="https://www.novocare.com/pharmacy/wegovy/offer.html" target="_blank" rel="noopener">NovoCare</a>)</td></tr>
   </table></div>
 </section>
+</div>
 
+<div class="pane" role="tabpanel" id="compounded-tab" aria-labelledby="t-compounded-tab" tabindex="0">
+<section id="compounded">
+  <h2>Compounded tirzepatide: price check</h2>
+  <p class="lead">The starting point for this analysis was a <a href="https://www.reddit.com/r/tirzepatidecompound/" target="_blank" rel="noopener nofollow">community list</a> of telehealth plans updated on 11 November 2026. Its 64 detailed plans were compared with provider sites and a price tracker.</p>
+  <div class="finding"><b>These products are not FDA-approved.</b> FDA does not review them for safety, effectiveness or quality, and had received more than 900 adverse event reports for compounded tirzepatide by 31 October 2026, which it considers likely underreported (<a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" target="_blank" rel="noopener">FDA</a>). A lower price here is not evidence of better value.</div>
+  <h3>First-year cost by plan</h3>
+  <div class="panel"><div id="compChart" style="height:230px"></div></div>
+  <p class="src" id="compNote"></p>
+  <h3>What the check found</h3>
+  <ul id="found"></ul>
+  <details class="more"><summary>See every plan on the list</summary>
+  <div class="ctrl">
+    <div><label for="fTier">Plan</label><select id="fTier"><option value="">All</option><option value="starter">Starter</option><option value="higher">Higher dose</option></select></div>
+    <div><label for="fProv">Provider</label><select id="fProv"></select></div>
+    <div><label for="fStat">Check result</label><select id="fStat"></select></div>
+    <div class="src" id="fCount"></div>
+  </div>
+  <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="planTable"></table></div>
+  </details>
+  <details class="more"><summary>Regulatory status and FDA warning letters</summary>
+  <ul>
+    <li>FDA says tirzepatide is on neither the bulk substances list for outsourcing facilities (503B) nor the drug shortage list. In most cases an outsourcing facility needs one of the two to compound from bulk ingredient (<a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize" target="_blank" rel="noopener">FDA</a>). The list describes Nova and PGRrx as 503B; this project did not check how their products are made.</li>
+    <li>On 30 April 2026 FDA proposed keeping tirzepatide, semaglutide and liraglutide off that list (<a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-exclude-semaglutide-tirzepatide-and-liraglutide-503b-bulks-list" target="_blank" rel="noopener">FDA</a>). No final decision was found.</li>
+    <li>Pharmacies filling individual prescriptions (503A) generally may not regularly make what is essentially a copy of a marketed drug, unless the prescriber documents a significant difference for that patient.</li>
+    <li>FDA sent warning letters to two companies on the list: <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/empower-clinic-services-llc-dba-empower-pharmacy-738238-09182026" target="_blank" rel="noopener">Empower Pharmacy</a> (18 September 2026; tirzepatide products and manufacturing conditions) and <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/pomegranate-health-736509-11242026" target="_blank" rel="noopener">Pomegranate Health</a> (24 November 2026; website claims about compounded semaglutide). The other companies were not searched one by one.</li>
+  </ul>
+  </details>
+</section>
+</div>
+
+<div class="pane" role="tabpanel" id="about" aria-labelledby="t-about" tabindex="0">
 <section id="inputs">
   <h2>Prices and assumptions</h2>
   <div class="scroll"><table id="priceTable"></table></div>
@@ -131,6 +171,7 @@ __STYLE__
     <li>The <a href="cost-effectiveness.html">cost-effectiveness page</a> uses an earlier orforglipron price of $399 a month. This page uses the current $299.</li>
   </ul>
 </section>
+</div>
 
 <footer>
   Cynthia L., with Claude (Anthropic) as research and coding assistant; see the README for who did what · Model code: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis/blob/main/analysis/oop_model.py">analysis/oop_model.py</a> (the browser runs the same model, checked to match) · Built __DATE__.<br>
@@ -175,7 +216,7 @@ function render() {
     ...rows.map(r => ({x: yr, y: wk.map(w => w ? M.brandCost(r.x, r.t, w, P) : 0), mode: 'lines', name: r.x.short + ' ' + r.t.label,
       line: {width: 2.2, color: COLORS[r.x.id], dash: r.x.id === 'foundayo' ? 'dot' : 'solid'}, hovertemplate: '%{y:$,.0f}<extra>' + r.x.short + '</extra>'}))],
     {margin: {l: 64, r: 16, t: 10, b: 50}, font: FONT, hovermode: 'x unified', hoverlabel: {bgcolor: '#fff'}, xaxis: {title: 'Years since starting', range: [0, 5], hoverformat: '.1f', gridcolor: '#eef1f4'},
-     yaxis: {tickformat: '$,.0f', rangemode: 'tozero', gridcolor: '#eef1f4'}, legend: {orientation: 'h', y: -0.2}}, CFG);
+     yaxis: {tickformat: '$,.0f', rangemode: 'tozero', gridcolor: '#eef1f4'}, legend: {orientation: 'h', y: narrow() ? -0.32 : -0.2}}, CFG);
   $('cumTable').innerHTML = '<tr><th>Option</th><th class="num">First 12 weeks</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">5 years</th></tr>' +
     rows.map((r, i) => `<tr><td>${sw(r.x.id)}${r.x.name}, ${r.t.label}</td><td class="num">${usd(M.brandCost(r.x, r.t, 12, P))}</td><td class="num">${usd(r.y1)}</td><td class="num">${usd(r.y2 - r.y1)}</td><td class="num">${usd(last[i])}</td></tr>`).join('') +
     `<tr><td><span class="sw" style="background:${GREY}"></span>Compounded tirzepatide, lowest to highest listed plan</td>${[12, 52].map(w => { const q = M.compRange(w); return `<td class="num">${usd(q.low)}–${usd(q.high)}</td>`; }).join('')}<td class="num">—</td><td class="num">${usd(M.compRange(260).low)}–${usd(M.compRange(260).high)}</td></tr>`;
@@ -235,6 +276,28 @@ $('promo').onchange = () => { P.promo = $('promo').checked; render(); };
 $('zdose').onchange = () => { zi = +$('zdose').value; render(); };
 $('reset').onclick = () => { init(); render(); };
 init(); render(); renderComp();
+
+// Tabs. Old section links (#value, #inputs ...) open the tab that holds the section.
+const TABS = [...document.querySelectorAll('[role=tab]')];
+function show(id, focus) {
+  TABS.forEach(b => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.dataset.tab).hidden = !on; if (on && focus) b.focus(); });
+  $('controls').hidden = id === 'compounded-tab' || id === 'about';
+  $(id).querySelectorAll('.js-plotly-plot').forEach(c => Plotly.Plots.resize(c));
+}
+function fromHash() {
+  const el = location.hash && document.getElementById(location.hash.slice(1)), pane = el && el.closest('.pane');
+  show(pane ? pane.id : TABS[0].dataset.tab);
+  if (pane && el !== pane) el.scrollIntoView();
+}
+function pick(b, focus) {
+  history.replaceState(null, '', '#' + b.dataset.tab); show(b.dataset.tab, focus);
+  const top = document.querySelector('header').offsetHeight; if (window.scrollY > top) window.scrollTo(0, top);
+}
+TABS.forEach((b, i) => {
+  b.onclick = () => pick(b);
+  b.onkeydown = e => { const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1}[e.key]; if (n !== undefined) { e.preventDefault(); pick(TABS[(n + TABS.length) % TABS.length], true); } };
+});
+window.addEventListener('hashchange', fromHash); fromHash();
 </script>
 </body>
 </html>
