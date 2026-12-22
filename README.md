@@ -91,12 +91,13 @@ as in the STEP 1 extension).
 |---|---|---|---|---|---|---|
 | Tirzepatide | $7,973 | $36,141 | 0.531 | **$68,089** | $11,010 | 185 |
 | Semaglutide 2.4 mg | $6,830 | $33,114 | 0.366 | **$90,389** | $7,462 | 151 |
-| Orforglipron | $4,788* | $23,150 | 0.292 | **$79,209** | $5,880 | 130 |
+| Orforglipron | $3,638* | $16,748 | 0.292 | **$57,305** | $5,880 | 130 |
 
-\*No published net or list price; the self-pay price is used in every scenario.
+\*No published net price; the self-pay price ($299 per 30 tablets, December 2026) stands in for it here.
 
-On the efficiency frontier (all options compared together), tirzepatide is the only drug that is not extendedly
-dominated; this rests on the meta-analysis's indirect drug-vs-drug comparison.
+On the efficiency frontier (all options compared together), orforglipron comes first ($57,305 per QALY vs
+lifestyle), then tirzepatide ($81,303 per QALY vs orforglipron); semaglutide is extendedly dominated. This rests on the meta-analysis's indirect drug-vs-drug comparison
+and on comparing a self-pay price with net prices.
 
 **Price drives the answer.** Cost per QALY by price scenario:
 
@@ -104,6 +105,7 @@ dominated; this rests on the meta-analysis's indirect drug-vs-drug comparison.
 |---|---|---|---|---|
 | Tirzepatide | $68,089 | $132,667 | $132,667 | $45,642 |
 | Semaglutide 2.4 mg | $90,389 | $253,186 | $119,962 | $55,525 |
+| Orforglipron | $57,305 (self-pay price) | $138,407 | $138,407 | $57,305 |
 
 ### Sensitivity analyses
 
@@ -112,7 +114,7 @@ dominated; this rests on the meta-analysis's indirect drug-vs-drug comparison.
   time horizon (10 years: $113,816), how much of the observational BMI-mortality link weight loss really removes
   (none: $98,750), baseline BMI, and the pooled weight-loss estimate.
 - **Probabilistic (2,000 draws):** probability of being cost-effective against lifestyle at $100,000/QALY:
-  tirzepatide 96%, orforglipron 78%, semaglutide 59%. At $150,000/QALY all are at or above 99%.
+  tirzepatide 96%, orforglipron 98%, semaglutide 59%. At $150,000/QALY all are at or above 99%.
 
 ### Validation
 
@@ -169,8 +171,6 @@ these products achieve. A community list of 64 telehealth plans gives $1,096-$2,
 Of the 64 plans, 15 match a provider site or price tracker, 11 are partly consistent, 1 differs and 37 could not be confirmed.
 Each plan's check result is in [`data/oop_parameters.json`](data/oop_parameters.json).
 
-This page uses the current Foundayo cash price ($299). The cost-effectiveness model above still uses an earlier $399.
-
 **Checks:** hand-calculable tests in `tests/test_oop.py`; `scripts/check_oop_js.py` confirms the browser matches Python.
 
 ## Methods
@@ -216,6 +216,7 @@ site/oop_engine.js         the same model in JavaScript
 scripts/check_oop_js.py    checks it against Python (needs Node.js)
 tests/test_oop.py          hand-calculable checks of the patient-cost model
 scripts/build_site.py      builds the three pages in docs/
+site/tabs.js, tabs.css     topic tabs and phone layout, shared by the three pages
 scripts/check_cea_js.py    checks the JavaScript model against Python (needs Node.js)
 tests/test_cea.py          hand-calculable checks of the cost-effectiveness model
 docs/                      the interactive site (GitHub Pages)

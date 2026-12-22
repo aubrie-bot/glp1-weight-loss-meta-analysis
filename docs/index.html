@@ -54,19 +54,78 @@
   .low{background:#3f9b6b}.some{background:#e0b341}.high{background:var(--coral)}.na{background:#fff;border:1.5px dashed #9aa6b2}
   footer{margin-top:50px;padding:30px 0 50px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
   @media(max-width:860px){.keys,.grid2{grid-template-columns:1fr 1fr}h1{font-size:1.8rem}.wrap{padding:0 18px}}
+  /* Shared by all three pages: page links, topic tabs, folding blocks, phone layout */
+  .pages{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.82rem;margin-bottom:22px}
+  .pages a{color:#9fc3c3}.pages span{color:#fff;font-weight:600}
+  header{padding:24px 0 28px}
+  header h1{font-size:2rem}
+  nav.tabs{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:0 6px}
+  nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:inherit;font-size:.92rem;font-weight:500;padding:14px 14px 11px;cursor:pointer}
+  nav.tabs button:hover{color:var(--navy)}
+  nav.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--teal);font-weight:600}
+  .pane[hidden],#controls[hidden]{display:none}
+  .pane:focus{outline:none}
+  #controls{padding-top:22px}
+  section{padding:22px 0 8px}
+  .keys{margin-top:14px}
+  .scroll{overflow-x:auto}
+  details.more{border-top:1px solid var(--line);margin-top:18px}
+  details.more>summary{cursor:pointer;font-weight:600;color:var(--navy);padding:14px 0}
+  .grid2>*{min-width:0}
+  .cardbtn{display:none}
+  select{max-width:100%}
+  .rob th,#psaTable th,#resTable th{white-space:normal}
+  .rob th{letter-spacing:.02em;padding:8px 4px;text-align:center}.rob th:first-child{text-align:left}.rob td{padding:7px 4px}
+  @media(max-width:700px){
+    .grid2{grid-template-columns:1fr}
+    .keys{grid-template-columns:1fr 1fr;gap:10px}
+    .key{padding:12px}.key .v{font-size:1.35rem}.key .k{letter-spacing:.06em}
+    header{padding:16px 0 18px}.pages{margin-bottom:12px}header .eyebrow{display:none}
+    header h1{font-size:1.35rem}header p{font-size:.86rem;line-height:1.5}
+    table:not(.cards){font-size:.8rem}table:not(.cards) th{white-space:normal;letter-spacing:.04em;padding:8px 5px}table:not(.cards) td{padding:7px 5px}
+    h2{font-size:1.4rem;line-height:1.3}
+    .panel{padding:8px}
+    nav.tabs button{padding:12px 9px 9px;font-size:.86rem}
+    /* 16px inputs stop iPhones zooming in on focus */
+    select,input[type=number]{font-size:16px!important;min-height:44px}
+    input[type=range]{height:36px}
+    .chk{min-height:40px}.chk input,td input[type=checkbox]{width:20px;height:20px}
+    /* wide tables become one card per row, each value beside its column name */
+    table.cards,table.cards tbody{display:block;background:none}
+    table.cards tr{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);padding:6px 12px;margin-bottom:10px}
+    table.cards tr.head{display:none}
+    table.cards td{display:flex;justify-content:space-between;gap:14px;border:0;border-bottom:1px solid #eef1f4;padding:7px 0;text-align:right;white-space:normal!important;max-width:none}
+    table.cards td>.val{min-width:0;overflow-wrap:anywhere}
+    table.cards td:last-child{border-bottom:0}
+    table.cards td::before{content:attr(data-label);color:var(--muted);font-size:.76rem;text-align:left;flex:0 0 42%}
+    table.cards td.first{font-weight:600;text-align:left;order:-1;align-items:center}
+    table.cards tr:not(.open) td.extra{display:none}
+    .cardbtn{display:block;flex:0 0 auto;min-height:40px;padding:4px 0 4px 12px;border:0;background:none;color:var(--teal);font:inherit;font-size:.82rem;font-weight:500;cursor:pointer}
+    table.cards td.first::before,table.cards td[colspan]::before{display:none}
+    table.cards td[colspan]{display:block;text-align:left}
+    table.cards td.text{display:block;text-align:left}
+    table.cards td.text::before{display:block;margin-bottom:2px}
+  }
 </style>
 </head>
 <body>
 <header><div class="wrap">
+  <div class="pages"><span aria-current="page">Meta-analysis</span><a href="cost-effectiveness.html">Cost-effectiveness</a><a href="patient-cost.html">Patient cost</a></div>
   <div class="eyebrow">Evidence synthesis · Health economics &amp; outcomes research</div>
   <h1>How much more weight do people lose on GLP-1-based medicines than on placebo?</h1>
   <p>A random-effects meta-analysis of 18 placebo-controlled phase 3 trials of liraglutide, semaglutide, tirzepatide, orforglipron and cagrilintide–semaglutide in adults with overweight or obesity. Every number links back to its published source.</p>
 </div></header>
-<nav class="toc"><div class="wrap">
-  <a href="#summary">Summary</a><a href="#forest">Forest plot</a><a href="#why">Why effects differ</a><a href="#robust">Robustness</a><a href="#compare">vs published</a><a href="#validation">External check</a><a href="#bias">Bias</a><a href="#data">Data &amp; sources</a><a href="#methods">Methods</a><a href="cost-effectiveness.html" style="color:var(--coral)">Cost-effectiveness →</a><a href="patient-cost.html" style="color:var(--coral)">Patient cost →</a>
+<nav class="tabs"><div class="wrap" role="tablist" aria-label="Topics">
+  <button role="tab" id="t-results" aria-controls="results" data-tab="results">Results</button>
+  <button role="tab" id="t-differences" aria-controls="differences" data-tab="differences">Why effects differ</button>
+  <button role="tab" id="t-checks" aria-controls="checks" data-tab="checks">Checks</button>
+  <button role="tab" id="t-published" aria-controls="published" data-tab="published">vs published</button>
+  <button role="tab" id="t-sources" aria-controls="sources" data-tab="sources">Data &amp; methods</button>
 </div></nav>
 
 <div class="wrap">
+<div class="pane" role="tabpanel" id="results" aria-labelledby="t-results" tabindex="0">
 <section id="summary">
   <h2>Summary</h2>
   <div class="keys" id="keys"></div>
@@ -75,7 +134,7 @@
 
 <section id="forest">
   <h2>Forest plot</h2>
-  <p class="lead">Placebo-subtracted change in body weight, percentage points (negative = more weight lost). Untick trials in the table below to re-run the analysis without them; every estimate on this page updates.</p>
+  <p class="lead">Placebo-subtracted change in body weight, percentage points (negative = more weight lost). Untick trials in <a href="#data">Data &amp; methods</a> to re-run the analysis without them; the pooled estimates update.</p>
   <div class="ctrl">
     <div><label>Group by</label><select id="groupBy"><option value="agent">Agent</option><option value="class">Drug class</option><option value="diabetes">Type 2 diabetes</option><option value="none">No grouping</option></select></div>
     <div><label>Order within group</label><select id="orderBy"><option value="effect">Effect size</option><option value="year">Year</option></select></div>
@@ -84,36 +143,29 @@
   <div class="panel"><div id="forestPlot"></div></div>
   <p class="note">Squares are trials (size ∝ random-effects weight); horizontal lines are 95% CIs. Diamonds are pooled estimates (REML τ², Hartung-Knapp CI). The thin bar under the overall diamond is the prediction interval: the range in which the effect of a new, similar trial would be expected to fall. Subgroups with only two trials (CagriSema, orforglipron, oral semaglutide) have very wide Hartung-Knapp intervals because the t distribution has one degree of freedom; treat those subtotals as descriptive.</p>
 </section>
+</div>
 
+<div class="pane" role="tabpanel" id="differences" aria-labelledby="t-differences" tabindex="0">
 <section id="why">
   <h2>Why effects differ</h2>
   <p class="lead">Heterogeneity is extreme, so the single pooled number is less informative than what explains the spread. A meta-regression with drug class and diabetes status explains most of it.</p>
   <div class="grid2">
-    <div><table id="mrTable"></table><p class="note" id="mrNote"></p></div>
+    <div><table id="mrTable" data-plain></table><p class="note" id="mrNote"></p></div>
     <div class="panel"><div id="bubble" style="height:360px"></div></div>
   </div>
   <h3>Subgroups</h3>
-  <table id="subTable"></table>
+  <table id="subTable" data-plain></table>
 </section>
+</div>
 
+<div class="pane" role="tabpanel" id="checks" aria-labelledby="t-checks" tabindex="0">
 <section id="robust">
   <h2>Robustness</h2>
   <p class="lead">Does the overall estimate depend on any single trial or on analytic choices?</p>
   <div class="grid2">
-    <div><h3>Sensitivity analyses</h3><table id="sensTable"></table></div>
-    <div><h3>Leave-one-out</h3><div class="panel"><div id="looPlot" style="height:420px"></div></div></div>
+    <div><h3>Sensitivity analyses</h3><table id="sensTable" data-plain></table></div>
+    <div><h3>Leave-one-out</h3><p class="note">Pooled estimate after leaving out the named trial.</p><div class="panel"><div id="looPlot" style="height:480px"></div></div></div>
   </div>
-</section>
-
-<section id="compare">
-  <h2>Comparison with published meta-analyses</h2>
-  <p class="lead">Do these results agree with larger, published syntheses? Point estimates per agent are compared below; the reasons they differ are quantified underneath.</p>
-  <div class="panel"><div id="cmpPlot" style="height:430px"></div></div>
-  <div style="overflow-x:auto;margin-top:14px"><table id="cmpTable"></table></div>
-  <h3>Why the numbers differ</h3>
-  <table id="whyTable"></table>
-  <p class="note"><b>Reading this.</b> Agreement in point estimates (most within about 1.5 points) suggests the trial-level data and pooling are sound. The large differences are in the confidence intervals, and they come from the question asked: this analysis estimates the average effect across heterogeneous trials with a deliberately conservative interval, whereas network meta-analyses borrow strength across hundreds of comparisons and standardise time point and dose.</p>
-  <p class="note"><b>Not a ranking.</b> These analyses answer different questions, so their numbers are compared and explained here, not ranked. Methodological quality is a separate matter that can be appraised with tools such as AMSTAR 2 (protocol registration, systematic search, duplicate data extraction, full risk-of-bias assessment). On those criteria the published network meta-analyses are stronger than this one.</p>
 </section>
 
 <section id="validation">
@@ -128,7 +180,7 @@
   <div class="grid2">
     <div>
       <h3>Risk of bias (RoB 2, outcome: % weight change)</h3>
-      <table class="rob" id="robTable"></table>
+      <div class="scroll"><table class="rob" id="robTable"></table></div>
       <p class="note">Simplified judgements from the published reports. Missing-data risk is marked only where completion figures were checked; the rest are pending a full review of each CONSORT diagram. All trials were funded by the manufacturer, which RoB 2 does not score but readers should weigh.</p>
     </div>
     <div>
@@ -138,11 +190,26 @@
     </div>
   </div>
 </section>
+</div>
 
+<div class="pane" role="tabpanel" id="published" aria-labelledby="t-published" tabindex="0">
+<section id="compare">
+  <h2>Comparison with published meta-analyses</h2>
+  <p class="lead">Do these results agree with larger, published syntheses? Point estimates per agent are compared below; the reasons they differ are quantified underneath.</p>
+  <div class="panel"><div id="cmpPlot" style="height:430px"></div></div>
+  <div style="overflow-x:auto;margin-top:14px"><table id="cmpTable" data-keep="1"></table></div>
+  <h3>Why the numbers differ</h3>
+  <table id="whyTable" data-keep="1"></table>
+  <p class="note"><b>Reading this.</b> Agreement in point estimates (most within about 1.5 points) suggests the trial-level data and pooling are sound. The large differences are in the confidence intervals, and they come from the question asked: this analysis estimates the average effect across heterogeneous trials with a deliberately conservative interval, whereas network meta-analyses borrow strength across hundreds of comparisons and standardise time point and dose.</p>
+  <p class="note"><b>Not a ranking.</b> These analyses answer different questions, so their numbers are compared and explained here, not ranked. Methodological quality is a separate matter that can be appraised with tools such as AMSTAR 2 (protocol registration, systematic search, duplicate data extraction, full risk-of-bias assessment). On those criteria the published network meta-analyses are stronger than this one.</p>
+</section>
+</div>
+
+<div class="pane" role="tabpanel" id="sources" aria-labelledby="t-sources" tabindex="0">
 <section id="data">
   <h2>Data &amp; sources</h2>
   <p class="lead">One comparison per trial: the highest dose studied against placebo, at the primary time point. Values flagged <span class="tag warn">derived</span> were not reported as a treatment difference with a CI and were reconstructed as described.</p>
-  <div style="overflow-x:auto"><table id="dataTable"></table></div>
+  <div style="overflow-x:auto"><table id="dataTable" data-lead="1" data-keep="0,8"></table></div>
 </section>
 
 <section id="methods">
@@ -168,6 +235,7 @@
   </div>
   </div>
 </section>
+</div>
 
 <footer>
   Cynthia L., with Claude (Anthropic) as research and coding assistant; see the README for who did what · Data: published trial reports linked in the table · Analysis code and data: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis">github.com/aubrie-bot/glp1-weight-loss-meta-analysis</a> · Analysis run 2026-12-22.<br>
@@ -181,6 +249,9 @@ const ROB = [{"trial": "SCALE Obesity and Prediabetes", "j": ["L", "L", "S", "L"
 const PUB = {"_note": "Point estimates as reported in each publication's abstract or main tables. Signs normalised so that negative = more weight lost than comparator. Values not reported for an agent are omitted.", "studies": [{"id": "bmj2026", "label": "BMJ 2026 network meta-analysis", "citation": "Comparative effects of drugs for adults with overweight or obesity: systematic review and network meta-analysis. BMJ 2026;394:e372161", "url": "https://archive-ouverte.unige.ch/unige:195046", "design": "262 trials, 19 drugs; frequentist random-effects NMA plus bayesian dose-response models; search to Nov 2025", "comparator": "Lifestyle modification alone (placebo + lifestyle in drug trials)", "timepoint": "Standardised to one year", "population": "Adults with overweight or obesity, with and without diabetes", "estimates": {"Tirzepatide": [-14.9, -16.0, -13.9], "CagriSema": [-14.8, -16.9, -12.7], "Semaglutide oral": [-10.9, -12.7, -9.1], "Orforglipron": [-9.9, -12.4, -7.5], "Semaglutide SC": [-9.8, -10.6, -9.1]}}, {"id": "natmed2025", "label": "Nature Medicine 2025 network meta-analysis", "citation": "McGowan B, Ciudin A, Baker JL, et al. A systematic review and meta-analysis of the efficacy and safety of pharmacological treatments for obesity in adults. Nat Med 2025;31:3317-3329", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532627/", "design": "56 trials of 6 drugs; random-effects NMA; search to Jan 2025 (so no 2025 orforglipron or CagriSema trials)", "comparator": "Placebo", "timepoint": "End of study (any duration)", "population": "Adults; mixes trials with and without diabetes and includes diabetes-programme trials", "estimates": {"Tirzepatide": [-16.2, -21.3, -11.2], "Semaglutide (all formulations)": [-11.9, -15.7, -8.1], "Liraglutide": [-4.5, -7.9, -1.0]}}, {"id": "jdiab2026", "label": "Journal of Diabetes 2026 network meta-analysis", "citation": "Who wins the battle against obesity? A network meta-analysis comparing tirzepatide and semaglutide. J Diabetes 2026. doi:10.1111/1753-0407.70192", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12887578/", "design": "28 RCTs, frequentist NMA", "comparator": "Tirzepatide vs semaglutide (indirect + direct)", "timepoint": "End of study", "population": "Adults with obesity", "contrast_tirz_minus_sema": [-6.1, -8.57, -3.64]}]};
 const Z = 1.959963984540054;
 const $ = id => document.getElementById(id);
+const narrow = () => window.innerWidth < 700;
+// Break a long label over lines for phone charts
+const wrapTxt = (s, n) => s.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length > n) a.push(w); else a[a.length - 1] = l ? l + ' ' + w : w; return a; }, ['']).join('<br>');
 const f1 = x => (x > 0 ? '+' : '') + x.toFixed(1);
 const fci = ci => `${ci[0].toFixed(1)} to ${ci[1].toFixed(1)}`;
 const tq = (p, df) => jStat.studentt.inv(p, df);
@@ -251,11 +322,11 @@ function renderForest(P, act){
   gOrder.forEach(g => {
     if (gb !== 'none') rows.push({label: `<b>${g}</b>`, type: 'head'});
     const ts = [...groups[g]].sort((a,b) => ob === 'year' ? a.year - b.year : a.y - b.y);
-    ts.forEach(t => rows.push({label: `${t.trial} (${t.year})`, type: 'trial', t}));
-    if (gb !== 'none' && ts.length > 1){ const p = pool(ts.map(t=>t.y), ts.map(t=>t.se)); rows.push({label: `<i>Subtotal (k=${p.k}, I² ${p.i2.toFixed(0)}%)</i>`, type: 'sub', p, g}); }
+    ts.forEach(t => rows.push({label: narrow() ? wrapTxt(t.trial, 19) : `${t.trial} (${t.year})`, type: 'trial', t}));
+    if (gb !== 'none' && ts.length > 1){ const p = pool(ts.map(t=>t.y), ts.map(t=>t.se)); rows.push({label: narrow() ? `<i>Subtotal (k=${p.k})</i>` : `<i>Subtotal (k=${p.k}, I² ${p.i2.toFixed(0)}%)</i>`, type: 'sub', p, g}); }
     rows.push({label: '', type: 'gap'});
   });
-  rows.push({label: `<b>Overall (k=${P.k}, I² ${P.i2.toFixed(0)}%)</b>`, type: 'overall', p: P});
+  rows.push({label: narrow() ? `<b>Overall (k=${P.k})</b>` : `<b>Overall (k=${P.k}, I² ${P.i2.toFixed(0)}%)</b>`, type: 'overall', p: P});
   const n = rows.length, yy = rows.map((r,i) => n - i);
   const traces = [], shapes = [], ann = [];
   const right = 3.5;
@@ -266,26 +337,26 @@ function renderForest(P, act){
       shapes.push({type:'line', x0:t.ci[0], x1:t.ci[1], y0:y, y1:y, line:{color:col, width:1.6}});
       traces.push({x:[t.y], y:[y], mode:'markers', marker:{symbol:'square', size: 5 + Math.sqrt(t.w)*3.2, color:col},
         hovertemplate:`<b>${t.trial}</b> (${t.year})<br>${t.agent}, ${t.dose}<br>${t.weeks} weeks · diabetes: ${t.diabetes}<br>ETD ${t.y.toFixed(1)} (${fci(t.ci)})<br>weight ${t.w.toFixed(1)}%<extra></extra>`, showlegend:false});
-      ann.push({x:1.01, y, xref:'paper', text:`${t.y.toFixed(1)} [${fci(t.ci)}]  ${t.w.toFixed(1)}%`, showarrow:false, xanchor:'left', font:{size:11, color:'#5d6b7a'}});
+      ann.push({x:1.01, y, xref:'paper', text: narrow() ? t.y.toFixed(1) : `${t.y.toFixed(1)} [${fci(t.ci)}]  ${t.w.toFixed(1)}%`, showarrow:false, xanchor:'left', font:{size:11, color:'#5d6b7a'}});
     }
     if (r.type === 'sub' || r.type === 'overall'){
       const p = r.p, h = r.type === 'overall' ? 0.42 : 0.32, col = r.type === 'overall' ? '#1b2a3a' : (COLORS[r.g] || '#5d6b7a');
       traces.push({x:[p.ci[0], p.mu, p.ci[1], p.mu, p.ci[0]], y:[y, y+h, y, y-h, y], fill:'toself', mode:'lines', line:{color:col, width:1}, fillcolor:col, hoverinfo:'skip', showlegend:false});
       traces.push({x:[p.mu], y:[y], mode:'markers', marker:{size:1, opacity:0}, hovertemplate:`Pooled ${p.mu.toFixed(2)} (${fci(p.ci)})${p.pi ? `<br>PI ${fci(p.pi)}` : ''}<extra></extra>`, showlegend:false});
-      ann.push({x:1.01, y, xref:'paper', text:`<b>${p.mu.toFixed(1)} [${fci(p.ci)}]</b>`, showarrow:false, xanchor:'left', font:{size:11}});
+      ann.push({x:1.01, y, xref:'paper', text: narrow() ? `<b>${p.mu.toFixed(1)}</b>` : `<b>${p.mu.toFixed(1)} [${fci(p.ci)}]</b>`, showarrow:false, xanchor:'left', font:{size:11}});
       if (r.type === 'overall' && showPI && p.pi) shapes.push({type:'line', x0:p.pi[0], x1:p.pi[1], y0:y-0.62, y1:y-0.62, line:{color:'#c8553d', width:3}});
     }
   });
   const overallY = yy[n-1];
   shapes.push({type:'line', x0:0, x1:0, y0:0, y1:n+0.5, line:{color:'#9aa6b2', width:1}});
   shapes.push({type:'line', x0:P.mu, x1:P.mu, y0:overallY, y1:n+0.5, line:{color:'#1b2a3a', width:1, dash:'dot'}});
-  ann.push({x:1.01, xref:'paper', y:n+0.9, text:'<b>ETD [95% CI]   weight</b>', showarrow:false, xanchor:'left', font:{size:11, color:'#5d6b7a'}});
+  ann.push({x:1.01, xref:'paper', y:n+0.9, text: narrow() ? '<b>ETD</b>' : '<b>ETD [95% CI]   weight</b>', showarrow:false, xanchor:'left', font:{size:11, color:'#5d6b7a'}});
   const h = Math.max(420, n*24 + 90);
   $('forestPlot').style.height = h + 'px';
   Plotly.newPlot('forestPlot', traces, {
-    margin:{l:250, r:230, t:30, b:50}, height:h, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
-    font:{family:'Inter, system-ui, sans-serif', color:'#1b2a3a', size:12},
-    xaxis:{range:[-26, 3], title:{text:'Placebo-subtracted change in body weight (percentage points)  ←  favours drug', font:{size:11}}, zeroline:false, gridcolor:'#eef1f4', dtick:5},
+    margin: narrow() ? {l:122, r:40, t:30, b:50} : {l:250, r:230, t:30, b:50}, height:h, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
+    font:{family:'Inter, system-ui, sans-serif', color:'#1b2a3a', size: narrow() ? 10.5 : 12},
+    xaxis:{range:[-26, 3], title:{text: narrow() ? '←  favours drug (percentage points)' : 'Placebo-subtracted change in body weight (percentage points)  ←  favours drug', font:{size:11}}, zeroline:false, gridcolor:'#eef1f4', dtick:5},
     yaxis:{tickvals:yy, ticktext:rows.map(r => r.label), range:[0, n+1.3], showgrid:false, zeroline:false},
     shapes, annotations:ann}, {responsive:true, displayModeBar:false});
 }
@@ -316,7 +387,7 @@ function renderStatic(){
     return {x: s.map(t => t.class), y: s.map(t => t.y), text: s.map(t => t.trial), mode:'markers', name: d === 'No' ? 'Without diabetes' : d === 'Yes' ? 'With type 2 diabetes' : 'Mixed',
       marker:{size: s.map(t => 8 + Math.sqrt(t.weight)*3), color: d === 'No' ? '#1f3a5f' : d === 'Yes' ? '#c8553d' : '#9aa6b2', opacity:.8, line:{color:'#fff', width:1}},
       hovertemplate:'%{text}<br>ETD %{y:.1f}<extra></extra>'};
-  }), {margin:{l:50,r:10,t:10,b:60}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+  }), {margin:{l:50,r: narrow() ? 34 : 10,t:10,b:60}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
        yaxis:{title:{text:'ETD (pp)', font:{size:11}}, gridcolor:'#eef1f4', zeroline:false}, legend:{orientation:'h', y:-0.22},
        xaxis:{categoryorder:'array', categoryarray:['GLP-1 RA','Amylin + GLP-1 RA','GIP/GLP-1 RA']}}, {responsive:true, displayModeBar:false});
 
@@ -325,24 +396,25 @@ function renderStatic(){
       .map(s => `<tr><td>${s.label}</td><td class="num">${s.k}</td><td class="num">${s.mu.toFixed(2)}</td><td class="num">${fci(s.ci)}</td><td class="num">${s.I2.toFixed(0)}%</td></tr>`).join('');
 
   const loo = [...DATA.leave_one_out].sort((a,b) => a.mu - b.mu);
-  Plotly.newPlot('looPlot', [{x: loo.map(l => l.mu), y: loo.map(l => 'without ' + l.omitted), mode:'markers', marker:{color:'#2a7f7f', size:8},
+  Plotly.newPlot('looPlot', [{x: loo.map(l => l.mu), y: loo.map(l => narrow() ? wrapTxt(l.omitted, 19) : 'without ' + l.omitted), mode:'markers', marker:{color:'#2a7f7f', size:8},
       error_x:{type:'data', symmetric:false, array: loo.map(l => l.ci[1] - l.mu), arrayminus: loo.map(l => l.mu - l.ci[0]), color:'#9fc3c3', thickness:1.4, width:0},
       hovertemplate:'%{y}<br>%{x:.2f}<extra></extra>'}],
-    {margin:{l:190,r:10,t:10,b:40}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+    {margin:{l: narrow() ? 110 : 190,r:10,t:10,b:40}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
      xaxis:{title:{text:'Pooled ETD (pp)', font:{size:11}}, gridcolor:'#eef1f4', range:[-15,-6]}, yaxis:{automargin:true},
      shapes:[{type:'line', x0:DATA.overall.mu, x1:DATA.overall.mu, yref:'paper', y0:0, y1:1, line:{color:'#c8553d', dash:'dot', width:1}}]}, {responsive:true, displayModeBar:false});
 
   const ec = DATA.external_check;
   const vals = [{lab:'Indirect: pooled placebo-controlled trials', d: ec.indirect.diff, ci: ec.indirect.ci, c:'#2a7f7f'}, {lab:'Direct: SURMOUNT-5 head-to-head', d: ec.head_to_head.diff, ci: ec.head_to_head.ci, c:'#1f3a5f'}];
-  Plotly.newPlot('valPlot', vals.map(v => ({x:[v.d], y:[v.lab], mode:'markers', marker:{size:12, color:v.c, symbol:'diamond'},
+  Plotly.newPlot('valPlot', vals.map(v => ({x:[v.d], y:[narrow() ? wrapTxt(v.lab, 18) : v.lab], mode:'markers', marker:{size:12, color:v.c, symbol:'diamond'},
       error_x:{type:'data', symmetric:false, array:[v.ci[1]-v.d], arrayminus:[v.d-v.ci[0]], color:v.c, thickness:2, width:6}, hovertemplate:`${v.lab}<br>${v.d.toFixed(1)} (${fci(v.ci)})<extra></extra>`, showlegend:false})),
-    {margin:{l:280,r:20,t:10,b:40}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
-     xaxis:{title:{text:'Tirzepatide minus semaglutide, % body weight (pp)', font:{size:11}}, range:[-10,0], gridcolor:'#eef1f4'}}, {responsive:true, displayModeBar:false});
+    {margin:{l: narrow() ? 115 : 280,r: narrow() ? 12 : 20,t:10,b:40}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+     xaxis:{title:{text: narrow() ? 'Tirzepatide minus semaglutide (pp)' : 'Tirzepatide minus semaglutide, % body weight (pp)', font:{size:11}}, range:[-10,0], gridcolor:'#eef1f4'}}, {responsive:true, displayModeBar:false});
   $('valNote').innerHTML = `Indirect estimate (people without diabetes; tirzepatide: ${ec.indirect.tirzepatide_trials.join(', ')}; semaglutide 2.4 mg: ${ec.indirect.semaglutide_trials.join(', ')}): <b>${ec.indirect.diff.toFixed(1)} pp</b> (${fci(ec.indirect.ci)}). Head-to-head <a href="${ec.head_to_head.url}" target="_blank" rel="noopener">SURMOUNT-5</a>: <b>${ec.head_to_head.diff.toFixed(1)} pp</b> (${fci(ec.head_to_head.ci)}; CI derived from per-arm CIs). The intervals overlap, which supports using the indirect comparison as an approximation; the indirect estimate is somewhat smaller, as expected when placebo-controlled trials differ in population and placebo response.`;
 
   const D = ['Randomization','Deviations','Missing data','Measurement','Reporting','Overall'];
-  $('robTable').innerHTML = `<tr><th>Trial</th>${D.map(d => `<th>${d}</th>`).join('')}</tr>` + ROB.map(r => `<tr><td>${r.trial}</td>${r.j.map((j,i) => `<td title="${D[i]}: ${({L:'low risk',S:'some concerns',H:'high risk',N:'not yet assessed'})[j]}${r.why && i === 2 ? ' — ' + r.why : ''}"><span class="dot ${({L:'low',S:'some',H:'high',N:'na'})[j]}"></span></td>`).join('')}</tr>`).join('') +
-    `<tr><td colspan="7" style="font-size:.75rem;color:#5d6b7a"><span class="dot low"></span> low &nbsp; <span class="dot some"></span> some concerns &nbsp; <span class="dot high"></span> high &nbsp; <span class="dot na"></span> not yet assessed. Hover a cell for the reason.</td></tr>`;
+  $('robTable').innerHTML = `<tr><th>Trial</th>${D.map((d, i) => `<th>${narrow() ? ['Rand.', 'Dev.', 'Miss.', 'Meas.', 'Rep.', 'All'][i] : d}</th>`).join('')}</tr>` + ROB.map(r => `<tr><td>${r.trial}</td>${r.j.map((j,i) => `<td data-tip="${r.trial}, ${D[i].toLowerCase()}: ${({L:'low risk',S:'some concerns',H:'high risk',N:'not yet assessed'})[j]}${r.why && i === 2 ? ' — ' + r.why : ''}"><span class="dot ${({L:'low',S:'some',H:'high',N:'na'})[j]}"></span></td>`).join('')}</tr>`).join('') +
+    `<tr><td colspan="7" style="font-size:.75rem;color:#5d6b7a"><span class="dot low"></span> low &nbsp; <span class="dot some"></span> some concerns &nbsp; <span class="dot high"></span> high &nbsp; <span class="dot na"></span> not yet assessed. Tap or click a cell for the reason. <b id="robTip" role="status"></b></td></tr>`;
+  $('robTable').onclick = ev => { const c = ev.target.closest('td[data-tip]'); if (c) $('robTip').textContent = c.dataset.tip; };
 
   const e = DATA.egger;
   $('eggerNote').innerHTML = `Egger's test: intercept ${e.intercept.toFixed(2)} (SE ${e.se.toFixed(2)}), p = ${e.p.toFixed(3)}, k = ${e.k}. Asymmetry here mainly reflects <i>which drugs</i> were tested in larger versus smaller trials (newer, more potent agents in some smaller trials; liraglutide in large ones), not missing studies: every trial is a registered phase 3 programme trial with published results. Read this test with caution when heterogeneity is explained by design.`;
@@ -395,8 +467,8 @@ function renderCompare(){
       error_x:{type:'data', symmetric:false, array: pts.map(p => Math.min(p.v[2], 25) - p.v[0]), arrayminus: pts.map(p => p.v[0] - Math.max(p.v[1], -30)), color: sr.c, thickness:1.4, width:0},
       text: pts.map(p => `${p.a}: ${p.v[0].toFixed(1)} (${p.v[1].toFixed(1)} to ${p.v[2].toFixed(1)})`), hovertemplate:'%{text}<extra>' + sr.name + '</extra>'};
   });
-  Plotly.newPlot('cmpPlot', traces, {margin:{l:130,r:20,t:10,b:80}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
-    xaxis:{title:{text:'Change in body weight vs comparator (pp); bars clipped at -30 / +5', font:{size:11}}, range:[-30,5], gridcolor:'#eef1f4', zeroline:true, zerolinecolor:'#9aa6b2'},
+  Plotly.newPlot('cmpPlot', traces, {margin:{l: narrow() ? 100 : 130,r: narrow() ? 8 : 20,t:10,b:80}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
+    xaxis:{title:{text: narrow() ? 'Change vs comparator (pp)' : 'Change in body weight vs comparator (pp); bars clipped at -30 / +5', font:{size:11}}, range:[-30,5], gridcolor:'#eef1f4', zeroline:true, zerolinecolor:'#9aa6b2'},
     yaxis:{tickvals: agents.map(yIdx), ticktext: agents, range:[0.4, agents.length + 0.6]}, legend:{orientation:'h', y:-0.18}}, {responsive:true, displayModeBar:false});
 
   const cell = v => v ? `${v[0].toFixed(1)} <span style="color:#5d6b7a;font-size:.78rem">(${Math.min(v[1],v[2]).toFixed(1)} to ${Math.max(v[1],v[2]).toFixed(1)})</span>` : '—';
@@ -426,6 +498,9 @@ function renderCompare(){
 
 ['groupBy','orderBy','showPI'].forEach(id => $(id).onchange = render);
 renderStatic(); renderCompare(); render();
+let wasNarrow = narrow();
+window.addEventListener('resize', () => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); renderStatic(); renderCompare(); render(); } });
 </script>
+<script src="tabs.js"></script>
 </body>
 </html>

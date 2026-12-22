@@ -17,32 +17,12 @@ __STYLE__
   input[type=range]{width:170px;accent-color:var(--teal)}
   button{padding:8px 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:.82rem;cursor:pointer}
   .src{font-size:.78rem;color:var(--muted)}
-  .scroll{overflow-x:auto}
   .st{white-space:nowrap;font-size:.78rem;font-weight:600}
   .st-site,.st-tracker{color:#2f7d55}.st-partial{color:#7a6a45}.st-conflict{color:var(--coral)}.st-unverified{color:var(--muted)}
   .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
-  .pages{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.82rem;margin-bottom:22px}
-  .pages a{color:#9fc3c3}.pages span{color:#fff;font-weight:600}
-  header{padding:24px 0 28px}
-  nav.tabs{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
-  nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:0 6px}
-  nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-size:.92rem;font-weight:500;padding:14px 14px 11px}
-  nav.tabs button:hover{color:var(--navy)}
-  nav.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--teal);font-weight:600}
-  .pane[hidden],#controls[hidden]{display:none}
-  .pane:focus{outline:none}
-  #controls{padding-top:22px}
-  section{padding:22px 0 8px}
-  details.pane{border-top:1px solid var(--line)}
-  details.pane>summary{font-family:"Source Serif 4",Georgia,serif;font-size:1.4rem;font-weight:600;padding:16px 0;cursor:pointer}
-  details.more{border-top:1px solid var(--line);margin-top:18px}
-  details.more>summary{cursor:pointer;font-weight:600;color:var(--navy);padding:14px 0}
   .adj>summary{cursor:pointer;font-size:.86rem;color:var(--teal);font-weight:500}
   .adj .ctrl{margin-top:12px}
-  header h1{font-size:2rem}
-  .keys{margin-top:14px}
-  @media(max-width:560px){.keys{gap:10px}.key{padding:12px}.key .v{font-size:1.5rem}.key .k{letter-spacing:.06em}header h1{font-size:1.45rem}nav.tabs button{padding:10px 9px 8px;font-size:.86rem}}
-</style>
+__TABS_CSS__</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -83,7 +63,7 @@ __STYLE__
   <h2>Cost over time</h2>
   <p class="lead">Total paid since starting, including dose increases. With the starting inputs the Wegovy pill and Foundayo lines overlap. The shaded band covers the compounded tirzepatide plans on a community price list. Most of those prices could not be confirmed, and the products are not FDA-approved.</p>
   <div class="panel"><div id="cumChart" style="height:360px"></div></div>
-  <details class="more"><summary>See the figures</summary><div class="scroll"><table id="cumTable"></table></div></details>
+  <details class="more"><summary>See the figures</summary><div class="scroll"><table id="cumTable" data-keep="2"></table></div></details>
 </section>
 </div>
 
@@ -92,7 +72,7 @@ __STYLE__
   <h2>Cost per percentage point of weight lost</h2>
   <p class="lead">What a patient pays up to the trial's end point, divided by the extra weight loss over placebo in that trial. Lines show the trial's 95% confidence interval. Lower is better.</p>
   <div class="panel"><div id="ppChart" style="height:290px"></div></div>
-  <div class="scroll" style="margin-top:14px"><table id="ppTable"></table></div>
+  <div class="scroll" style="margin-top:14px"><table id="ppTable" data-keep="4"></table></div>
   <div class="note">The trials were separate, with different lengths (64–72 weeks) and populations, so small gaps between drugs are not meaningful. The 72-week column puts every drug on the same duration, assuming the weight loss stays level after the trial ended. Compounded tirzepatide has no figure here because no trial shows what these products achieve.</div>
 </section>
 
@@ -100,7 +80,7 @@ __STYLE__
   <h2>Lifetime cost per QALY, counting only the patient's money</h2>
   <p class="lead">This uses the <a href="cost-effectiveness.html">cost-effectiveness model</a> with cash prices. An insurer benefits when weight loss lowers medical bills, but a patient keeps only part of that saving.</p>
   <div class="ctrl"><div><label for="share">Medical savings the patient keeps: <span id="shareV"></span></label><input type="range" id="share" min="0" max="1" step="0.05"></div></div>
-  <div class="scroll"><table id="qTable"></table></div>
+  <div class="scroll"><table id="qTable" data-keep="4"></table></div>
   <p class="src">Highest maintenance dose. The model covers three drugs; the Wegovy pill is not in it.</p>
 </section>
 </div>
@@ -109,7 +89,7 @@ __STYLE__
 <section id="budget">
   <h2>Share of household income</h2>
   <p class="lead">First-year cost as a share of the income entered above. The Commonwealth Fund counts insured people as underinsured when out-of-pocket costs reach 10% of household income (5% for low-income adults).</p>
-  <div class="scroll"><table id="budTable"></table></div>
+  <div class="scroll"><table id="budTable" data-keep="2"></table></div>
 </section>
 
 <section id="coverage">
@@ -123,7 +103,7 @@ __STYLE__
 </section>
 </div>
 
-<div class="pane" role="tabpanel" id="compounded-tab" aria-labelledby="t-compounded-tab" tabindex="0">
+<div class="pane" data-controls="off" role="tabpanel" id="compounded-tab" aria-labelledby="t-compounded-tab" tabindex="0">
 <section id="compounded">
   <h2>Compounded tirzepatide: price check</h2>
   <p class="lead">The starting point for this analysis was a <a href="https://www.reddit.com/r/tirzepatidecompound/" target="_blank" rel="noopener nofollow">community list</a> of telehealth plans updated on 11 November 2026. Its 64 detailed plans were compared with provider sites and a price tracker.</p>
@@ -140,7 +120,7 @@ __STYLE__
     <div><label for="fStat">Check result</label><select id="fStat"></select></div>
     <div class="src" id="fCount"></div>
   </div>
-  <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="planTable"></table></div>
+  <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="planTable" data-lead="1" data-keep="0,2,3"></table></div>
   </details>
   <details class="more"><summary>Regulatory status and FDA warning letters</summary>
   <ul>
@@ -153,11 +133,11 @@ __STYLE__
 </section>
 </div>
 
-<div class="pane" role="tabpanel" id="about" aria-labelledby="t-about" tabindex="0">
+<div class="pane" data-controls="off" role="tabpanel" id="about" aria-labelledby="t-about" tabindex="0">
 <section id="inputs">
   <h2>Prices and assumptions</h2>
-  <div class="scroll"><table id="priceTable"></table></div>
-  <div class="scroll" style="margin-top:18px"><table id="paramTable"></table></div>
+  <div class="scroll"><table id="priceTable" data-keep="1"></table></div>
+  <div class="scroll" style="margin-top:18px"><table id="paramTable" data-keep="1"></table></div>
 </section>
 
 <section id="limits">
@@ -168,7 +148,6 @@ __STYLE__
     <li>The model assumes a patient reaches and stays on the chosen dose. Many people stop earlier, and weight usually returns after stopping.</li>
     <li>Clinician visits are added to the approved drugs only, because compounded plans usually bundle them. That is an assumption, not a checked fact for each plan.</li>
     <li>The community list is a self-selected survey, gives no milligram doses and does not define "higher dose". Its "3 months" is treated as 12 weeks.</li>
-    <li>The <a href="cost-effectiveness.html">cost-effectiveness page</a> uses an earlier orforglipron price of $399 a month. This page uses the current $299.</li>
   </ul>
 </section>
 </div>
@@ -276,28 +255,9 @@ $('promo').onchange = () => { P.promo = $('promo').checked; render(); };
 $('zdose').onchange = () => { zi = +$('zdose').value; render(); };
 $('reset').onclick = () => { init(); render(); };
 init(); render(); renderComp();
-
-// Tabs. Old section links (#value, #inputs ...) open the tab that holds the section.
-const TABS = [...document.querySelectorAll('[role=tab]')];
-function show(id, focus) {
-  TABS.forEach(b => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.dataset.tab).hidden = !on; if (on && focus) b.focus(); });
-  $('controls').hidden = id === 'compounded-tab' || id === 'about';
-  $(id).querySelectorAll('.js-plotly-plot').forEach(c => Plotly.Plots.resize(c));
-}
-function fromHash() {
-  const el = location.hash && document.getElementById(location.hash.slice(1)), pane = el && el.closest('.pane');
-  show(pane ? pane.id : TABS[0].dataset.tab);
-  if (pane && el !== pane) el.scrollIntoView();
-}
-function pick(b, focus) {
-  history.replaceState(null, '', '#' + b.dataset.tab); show(b.dataset.tab, focus);
-  const top = document.querySelector('header').offsetHeight; if (window.scrollY > top) window.scrollTo(0, top);
-}
-TABS.forEach((b, i) => {
-  b.onclick = () => pick(b);
-  b.onkeydown = e => { const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1}[e.key]; if (n !== undefined) { e.preventDefault(); pick(TABS[(n + TABS.length) % TABS.length], true); } };
-});
-window.addEventListener('hashchange', fromHash); fromHash();
+let wasNarrow = narrow();
+window.addEventListener('resize', () => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); render(); renderComp(); } });
 </script>
+<script src="tabs.js"></script>
 </body>
 </html>
