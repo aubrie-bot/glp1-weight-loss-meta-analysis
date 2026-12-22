@@ -34,3 +34,12 @@ page = (page.replace("__STYLE__", style.rstrip()).replace("__SPEC__", json.dumps
 open(os.path.join(ROOT, "docs", "cost-effectiveness.html"), "w", encoding="utf-8").write(page)
 shutil.copy(os.path.join(ROOT, "site", "cea_engine.js"), os.path.join(ROOT, "docs", "cea_engine.js"))
 print("wrote docs/cost-effectiveness.html")
+
+# Patient out-of-pocket page
+oop = json.load(open(os.path.join(ROOT, "data", "oop_parameters.json"), encoding="utf-8"))
+page = open(os.path.join(ROOT, "site", "oop_template.html"), encoding="utf-8").read()
+page = (page.replace("__STYLE__", style.rstrip()).replace("__SPEC__", json.dumps(oop)).replace("__CEASPEC__", json.dumps(spec))
+            .replace("__LT__", json.dumps(lt)).replace("__DATE__", datetime.date.today().isoformat()))
+open(os.path.join(ROOT, "docs", "patient-cost.html"), "w", encoding="utf-8").write(page)
+shutil.copy(os.path.join(ROOT, "site", "oop_engine.js"), os.path.join(ROOT, "docs", "oop_engine.js"))
+print("wrote docs/patient-cost.html")

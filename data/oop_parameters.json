@@ -1,0 +1,980 @@
+{
+ "_about": "Patient out-of-pocket (self-pay) model inputs, US, checked 21-22 December 2026. Manufacturer prices from manufacturer pages; compounded prices from a community list, each with a check status.",
+ "checked": "2026-12-22",
+ "currency": "USD",
+ "perspective": "Patient paying cash, no insurance",
+ "products": [
+  {
+   "id": "zepbound",
+   "name": "Zepbound (tirzepatide)",
+   "short": "Zepbound",
+   "cea": "Tirzepatide",
+   "form": "Weekly injection, vial or KwikPen",
+   "days": 28,
+   "supplies": true,
+   "default": 2,
+   "steps": [
+    {
+     "dose": "2.5 mg",
+     "price": 299,
+     "late": 299,
+     "promo": 299
+    },
+    {
+     "dose": "5 mg",
+     "price": 399,
+     "late": 399,
+     "promo": 399
+    },
+    {
+     "dose": "7.5 mg",
+     "price": 449,
+     "late": 499,
+     "promo": 449
+    },
+    {
+     "dose": "10 mg",
+     "price": 449,
+     "late": 699,
+     "promo": 449
+    },
+    {
+     "dose": "12.5 mg",
+     "price": 449,
+     "late": 699,
+     "promo": 449
+    },
+    {
+     "dose": "15 mg",
+     "price": 449,
+     "late": 699,
+     "promo": 449
+    }
+   ],
+   "url": "https://www.lilly.com/lillydirect/zepbound",
+   "targets": [
+    {
+     "step": 1,
+     "label": "5 mg",
+     "etd": -11.9,
+     "lo": -13.4,
+     "hi": -10.4,
+     "weeks": 72,
+     "trial": "SURMOUNT-1",
+     "url": "https://doi.org/10.1056/NEJMoa2206038"
+    },
+    {
+     "step": 3,
+     "label": "10 mg",
+     "etd": -16.4,
+     "lo": -17.9,
+     "hi": -14.8,
+     "weeks": 72,
+     "trial": "SURMOUNT-1",
+     "url": "https://doi.org/10.1056/NEJMoa2206038"
+    },
+    {
+     "step": 5,
+     "label": "15 mg",
+     "etd": -17.8,
+     "lo": -19.3,
+     "hi": -16.3,
+     "weeks": 72,
+     "trial": "SURMOUNT-1",
+     "url": "https://doi.org/10.1056/NEJMoa2206038"
+    }
+   ],
+   "terms": "7.5-15 mg costs $449 only if refilled within 45 days; otherwise $499 (7.5 mg) or $699 (10-15 mg)"
+  },
+  {
+   "id": "wegovy_pen",
+   "name": "Wegovy pen (semaglutide)",
+   "short": "Wegovy pen",
+   "cea": "Semaglutide SC",
+   "form": "Weekly injection",
+   "days": 28,
+   "supplies": false,
+   "default": 0,
+   "steps": [
+    {
+     "dose": "0.25 mg",
+     "price": 349,
+     "late": 349,
+     "promo": 199
+    },
+    {
+     "dose": "0.5 mg",
+     "price": 349,
+     "late": 349,
+     "promo": 199
+    },
+    {
+     "dose": "1 mg",
+     "price": 349,
+     "late": 349,
+     "promo": 349
+    },
+    {
+     "dose": "1.7 mg",
+     "price": 349,
+     "late": 349,
+     "promo": 349
+    },
+    {
+     "dose": "2.4 mg",
+     "price": 349,
+     "late": 349,
+     "promo": 349
+    }
+   ],
+   "url": "https://www.novocare.com/pharmacy/wegovy/offer.html",
+   "targets": [
+    {
+     "step": 4,
+     "label": "2.4 mg",
+     "etd": -12.4,
+     "lo": -13.4,
+     "hi": -11.5,
+     "weeks": 68,
+     "trial": "STEP 1",
+     "url": "https://doi.org/10.1056/NEJMoa2032183"
+    }
+   ],
+   "terms": "New patients pay $199 for the first two fills (0.25 and 0.5 mg) through 31 December 2026; the 7.2 mg pen costs $399 and is not modelled"
+  },
+  {
+   "id": "wegovy_pill",
+   "name": "Wegovy pill (oral semaglutide)",
+   "short": "Wegovy pill",
+   "cea": null,
+   "form": "Daily tablet",
+   "days": 30,
+   "supplies": false,
+   "default": 0,
+   "steps": [
+    {
+     "dose": "1.5 mg",
+     "price": 149,
+     "late": 149,
+     "promo": 149
+    },
+    {
+     "dose": "4 mg",
+     "price": 199,
+     "late": 199,
+     "promo": 199
+    },
+    {
+     "dose": "9 mg",
+     "price": 299,
+     "late": 299,
+     "promo": 299
+    },
+    {
+     "dose": "25 mg",
+     "price": 299,
+     "late": 299,
+     "promo": 299
+    }
+   ],
+   "url": "https://www.novocare.com/pharmacy/wegovy/offer.html",
+   "targets": [
+    {
+     "step": 3,
+     "label": "25 mg",
+     "etd": -11.4,
+     "lo": -13.9,
+     "hi": -9.0,
+     "weeks": 64,
+     "trial": "OASIS 4",
+     "url": "https://doi.org/10.1056/NEJMoa2500969"
+    }
+   ],
+   "terms": "30 tablets per fill"
+  },
+  {
+   "id": "foundayo",
+   "name": "Foundayo (orforglipron)",
+   "short": "Foundayo",
+   "cea": "Orforglipron",
+   "form": "Daily tablet",
+   "days": 30,
+   "supplies": false,
+   "default": 0,
+   "steps": [
+    {
+     "dose": "0.8 mg",
+     "price": 149,
+     "late": 149,
+     "promo": 149
+    },
+    {
+     "dose": "2.5 mg",
+     "price": 199,
+     "late": 199,
+     "promo": 149
+    },
+    {
+     "dose": "5.5 mg",
+     "price": 299,
+     "late": 299,
+     "promo": 199
+    },
+    {
+     "dose": "9 mg",
+     "price": 299,
+     "late": 299,
+     "promo": 299
+    },
+    {
+     "dose": "14.5 mg",
+     "price": 299,
+     "late": 349,
+     "promo": 299
+    },
+    {
+     "dose": "17.2 mg",
+     "price": 299,
+     "late": 349,
+     "promo": 299
+    }
+   ],
+   "url": "https://www.lilly.com/lillydirect/foundayo",
+   "targets": [
+    {
+     "step": 5,
+     "label": "17.2 mg",
+     "etd": -9.1,
+     "lo": -10.16,
+     "hi": -8.04,
+     "weeks": 72,
+     "trial": "ATTAIN-1",
+     "url": "https://doi.org/10.1056/NEJMoa2511774"
+    }
+   ],
+   "terms": "2.5 and 5.5 mg are $149 and $199 through 31 March 2027, then $199 and $299; 14.5 and 17.2 mg cost $349 if refilled after 45 days"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "late",
+   "label": "Share of fills made after 45 days",
+   "unit": "proportion",
+   "base": 0,
+   "low": 0,
+   "high": 1,
+   "kind": "assumption",
+   "source": "0 = every refill on time. Affects Zepbound 7.5 mg and above and Foundayo 14.5 mg and above"
+  },
+  {
+   "id": "visits",
+   "label": "Clinician visits and monitoring (brand options)",
+   "unit": "$/year",
+   "base": 250,
+   "low": 0,
+   "high": 600,
+   "kind": "assumption",
+   "source": "About two self-paid visits a year, the same value as the cost-effectiveness page. Not added to compounded plans, which usually bundle the telehealth visit"
+  },
+  {
+   "id": "supplies",
+   "label": "Needles and syringes for Zepbound",
+   "unit": "$/fill",
+   "base": 5,
+   "low": 0,
+   "high": 20,
+   "kind": "assumption",
+   "source": "Lilly states injection supplies are not included; amount assumed"
+  },
+  {
+   "id": "med_share",
+   "label": "Share of medical-cost savings the patient keeps",
+   "unit": "proportion",
+   "base": 0.1,
+   "low": 0,
+   "high": 1,
+   "kind": "assumption",
+   "source": "Out-of-pocket spending was 10% of US national health spending in 2025 (CMS); used only for cost per QALY",
+   "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+  },
+  {
+   "id": "income",
+   "label": "Household income",
+   "unit": "$/year",
+   "base": 87460,
+   "low": 30000,
+   "high": 200000,
+   "kind": "published",
+   "source": "US median household income 2025, Census Bureau",
+   "url": "https://www.census.gov/newsroom/press-releases/2026/income-poverty-health-insurance-coverage.html"
+  },
+  {
+   "id": "wt0",
+   "label": "Starting weight",
+   "unit": "kg",
+   "base": 105,
+   "low": 80,
+   "high": 140,
+   "kind": "published",
+   "source": "About the SURMOUNT-1 and STEP 1 mean",
+   "url": "https://doi.org/10.1056/NEJMoa2206038"
+  }
+ ],
+ "burden_threshold": {
+  "value": 0.1,
+  "source": "Commonwealth Fund underinsurance definition: out-of-pocket costs of 10% or more of household income (5% for low-income adults)",
+  "url": "https://datacenter.commonwealthfund.org/sites/default/files/documents/___media_files_news_news_releases_2017_oct_embargoed_collins_underinsured_biennial_ib_embargoed_v2_10172017.pdf"
+ },
+ "compounded": {
+  "source": "r/tirzepatidecompound \"Where to Buy: Telehealth Providers\", updated 11 November 2026 (community survey)",
+  "url": "https://www.reddit.com/r/tirzepatidecompound/",
+  "weeks_per_plan": 12,
+  "membership": {
+   "provider": "Collective",
+   "per_year": 199,
+   "per_4wk": 69
+  },
+  "plans": [
+   {
+    "tier": "starter",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 279,
+    "note": "",
+    "status": "tracker",
+    "check": "Price tracker, 12 Dec 2026: $279 per 3 months"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinOlaHealth",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 289,
+    "note": "",
+    "status": "unverified",
+    "check": "Provider site shows monthly prices only ($129-$189 for these pharmacies)"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinOlaHealth",
+    "pharmacy": "ReviveRX",
+    "type": "503A",
+    "price_12wk": 299,
+    "note": "",
+    "status": "unverified",
+    "check": "Provider site shows monthly prices only ($129-$189 for these pharmacies)"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinRift",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 299,
+    "note": "",
+    "status": "partial",
+    "check": "Price tracker, 19 Dec 2026: $299 per 3 months, but from a different pharmacy"
+   },
+   {
+    "tier": "starter",
+    "provider": "TryTrillium",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 299,
+    "note": "",
+    "status": "site",
+    "check": "Provider site: $299 starter at this pharmacy"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Hallandale",
+    "type": "503A",
+    "price_12wk": 329,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "PreventiveMD",
+    "pharmacy": "Empower",
+    "type": "503A",
+    "price_12wk": 334,
+    "note": "",
+    "status": "tracker",
+    "check": "Price tracker, 17 Dec 2026: $334 per 3 months, every dose"
+   },
+   {
+    "tier": "starter",
+    "provider": "PreventiveMD",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 334,
+    "note": "",
+    "status": "tracker",
+    "check": "Price tracker, 17 Dec 2026: $334 per 3 months, every dose"
+   },
+   {
+    "tier": "starter",
+    "provider": "PreventiveMD",
+    "pharmacy": "Boudreaux's",
+    "type": "503A",
+    "price_12wk": 334,
+    "note": "",
+    "status": "tracker",
+    "check": "Price tracker, 17 Dec 2026: $334 per 3 months, every dose"
+   },
+   {
+    "tier": "starter",
+    "provider": "PreventiveMD",
+    "pharmacy": "Hillstone",
+    "type": "503A",
+    "price_12wk": 334,
+    "note": "",
+    "status": "unverified",
+    "check": "Pharmacy not named by the tracker"
+   },
+   {
+    "tier": "starter",
+    "provider": "TryTrillium",
+    "pharmacy": "Southend",
+    "type": "503A",
+    "price_12wk": 349,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($299-$399 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinRift",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 349,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinRift",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 349,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 349,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinOlaHealth",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 349,
+    "note": "",
+    "status": "unverified",
+    "check": "Provider site shows monthly prices only ($129-$189 for these pharmacies)"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 359,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Millers",
+    "type": "503A",
+    "price_12wk": 387,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinBigEasy",
+    "pharmacy": "Center City",
+    "type": "503A",
+    "price_12wk": 389,
+    "note": "",
+    "status": "unverified",
+    "check": "Pharmacy not shown on the provider site"
+   },
+   {
+    "tier": "starter",
+    "provider": "TryTrillium",
+    "pharmacy": "Hallandale",
+    "type": "503A",
+    "price_12wk": 399,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($299-$399 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "starter",
+    "provider": "TryTrillium",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 399,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($299-$399 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "starter",
+    "provider": "TryTrillium",
+    "pharmacy": "PGRrx",
+    "type": "503B",
+    "price_12wk": 399,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($299-$399 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "starter",
+    "provider": "Collective",
+    "pharmacy": "Wells",
+    "type": "503A",
+    "price_12wk": 406,
+    "note": "Price reflected here is actually the $199/year membership fee plus 3 months of shipments at $69/month.",
+    "status": "site",
+    "check": "Provider site: $69 a month plus $199 a year"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinRift",
+    "pharmacy": "PGRrx",
+    "type": "503B",
+    "price_12wk": 439,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Empower",
+    "type": "503A",
+    "price_12wk": 447,
+    "note": "Actually a 1 month plan for $149",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinPomegranate",
+    "pharmacy": "OptioRx",
+    "type": "503A",
+    "price_12wk": 449,
+    "note": "Actually a 2 month plan for $299",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinRift",
+    "pharmacy": "Southend",
+    "type": "503A",
+    "price_12wk": 469,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinBigEasy",
+    "pharmacy": "PGRrx",
+    "type": "503B",
+    "price_12wk": 469,
+    "note": "",
+    "status": "site",
+    "check": "Provider site: $469 per 12 weeks"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinBigEasy",
+    "pharmacy": "Hallandale",
+    "type": "503A",
+    "price_12wk": 499,
+    "note": "",
+    "status": "site",
+    "check": "Provider site: $499 starter, 12 weeks"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinBigEasy",
+    "pharmacy": "OptioRx",
+    "type": "503A",
+    "price_12wk": 499,
+    "note": "Actually a 2 month plan prorated to $419",
+    "status": "site",
+    "check": "Provider site: $419 per 10 weeks, about $503 per 12 weeks"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinRift",
+    "pharmacy": "Hallandale",
+    "type": "503A",
+    "price_12wk": 499,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "starter",
+    "provider": "TryTrillium",
+    "pharmacy": "OptioRx",
+    "type": "503A",
+    "price_12wk": 524,
+    "note": "Actually a 2 month plan for $349",
+    "status": "unverified",
+    "check": "Outside the provider site range ($299-$399 per 3 months)"
+   },
+   {
+    "tier": "starter",
+    "provider": "JoinRift",
+    "pharmacy": "OptioRx",
+    "type": "503A",
+    "price_12wk": 599,
+    "note": "Actually a 2 month plan for $399",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinOlaHealth",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 289,
+    "note": "",
+    "status": "unverified",
+    "check": "Provider site shows monthly prices only ($129-$189 for these pharmacies)"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinRift",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 299,
+    "note": "",
+    "status": "partial",
+    "check": "Price tracker, 19 Dec 2026: $299 per 3 months, but from a different pharmacy"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 299,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinOlaHealth",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 329,
+    "note": "",
+    "status": "unverified",
+    "check": "Provider site shows monthly prices only ($129-$189 for these pharmacies)"
+   },
+   {
+    "tier": "higher",
+    "provider": "PreventiveMD",
+    "pharmacy": "Empower",
+    "type": "503A",
+    "price_12wk": 334,
+    "note": "",
+    "status": "tracker",
+    "check": "Price tracker, 17 Dec 2026: $334 per 3 months, every dose"
+   },
+   {
+    "tier": "higher",
+    "provider": "PreventiveMD",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 334,
+    "note": "",
+    "status": "tracker",
+    "check": "Price tracker, 17 Dec 2026: $334 per 3 months, every dose"
+   },
+   {
+    "tier": "higher",
+    "provider": "PreventiveMD",
+    "pharmacy": "Boudreaux's",
+    "type": "503A",
+    "price_12wk": 334,
+    "note": "",
+    "status": "tracker",
+    "check": "Price tracker, 17 Dec 2026: $334 per 3 months, every dose"
+   },
+   {
+    "tier": "higher",
+    "provider": "PreventiveMD",
+    "pharmacy": "Hillstone",
+    "type": "503A",
+    "price_12wk": 334,
+    "note": "",
+    "status": "unverified",
+    "check": "Pharmacy not named by the tracker"
+   },
+   {
+    "tier": "higher",
+    "provider": "TryTrillium",
+    "pharmacy": "Drug Crafters",
+    "type": "503A",
+    "price_12wk": 349,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($349-$499 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinRift",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 349,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinRift",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 349,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Hallandale",
+    "type": "503A",
+    "price_12wk": 349,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinOlaHealth",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 399,
+    "note": "",
+    "status": "unverified",
+    "check": "Provider site shows monthly prices only ($129-$189 for these pharmacies)"
+   },
+   {
+    "tier": "higher",
+    "provider": "Collective",
+    "pharmacy": "Wells",
+    "type": "503A",
+    "price_12wk": 406,
+    "note": "Price reflected here is actually the $199/year membership fee plus 3 months of shipments at $69/month.",
+    "status": "site",
+    "check": "Provider site: $69 a month plus $199 a year"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Millers",
+    "type": "503A",
+    "price_12wk": 417,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinOlaHealth",
+    "pharmacy": "ReviveRX",
+    "type": "503A",
+    "price_12wk": 429,
+    "note": "",
+    "status": "unverified",
+    "check": "Provider site shows monthly prices only ($129-$189 for these pharmacies)"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinRift",
+    "pharmacy": "PGRrx",
+    "type": "503B",
+    "price_12wk": 439,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 439,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinBigEasy",
+    "pharmacy": "Center City",
+    "type": "503A",
+    "price_12wk": 439,
+    "note": "",
+    "status": "unverified",
+    "check": "Pharmacy not shown on the provider site"
+   },
+   {
+    "tier": "higher",
+    "provider": "TryTrillium",
+    "pharmacy": "Southend",
+    "type": "503A",
+    "price_12wk": 449,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($349-$499 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinRift",
+    "pharmacy": "Southend",
+    "type": "503A",
+    "price_12wk": 469,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinBigEasy",
+    "pharmacy": "PGRrx",
+    "type": "503B",
+    "price_12wk": 469,
+    "note": "",
+    "status": "site",
+    "check": "Provider site: $469 per 12 weeks"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinRift",
+    "pharmacy": "Hallandale",
+    "type": "503A",
+    "price_12wk": 499,
+    "note": "",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "TryTrillium",
+    "pharmacy": "Nova",
+    "type": "503B",
+    "price_12wk": 499,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($349-$499 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "higher",
+    "provider": "TryTrillium",
+    "pharmacy": "Hallandale",
+    "type": "503A",
+    "price_12wk": 499,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($349-$499 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "higher",
+    "provider": "TryTrillium",
+    "pharmacy": "PGRrx",
+    "type": "503B",
+    "price_12wk": 499,
+    "note": "",
+    "status": "partial",
+    "check": "Inside the provider site range ($349-$499 per 3 months); pharmacy price not shown"
+   },
+   {
+    "tier": "higher",
+    "provider": "TryTrillium",
+    "pharmacy": "OptioRx",
+    "type": "503A",
+    "price_12wk": 524,
+    "note": "Actually a 2 month plan for $349",
+    "status": "unverified",
+    "check": "Outside the provider site range ($349-$499 per 3 months)"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinPomegranate",
+    "pharmacy": "OptioRx",
+    "type": "503A",
+    "price_12wk": 524,
+    "note": "Actually a 2 month plan for $349",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinBigEasy",
+    "pharmacy": "Hallandale",
+    "type": "503A",
+    "price_12wk": 529,
+    "note": "",
+    "status": "conflict",
+    "check": "Provider site: $599.97 per 12 weeks"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinPomegranate",
+    "pharmacy": "Empower",
+    "type": "503A",
+    "price_12wk": 567,
+    "note": "Actually a 1 month plan for $189",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinRift",
+    "pharmacy": "OptioRx",
+    "type": "503A",
+    "price_12wk": 599,
+    "note": "Actually a 2 month plan for $399",
+    "status": "unverified",
+    "check": "No public price found"
+   },
+   {
+    "tier": "higher",
+    "provider": "JoinBigEasy",
+    "pharmacy": "OptioRx",
+    "type": "503A",
+    "price_12wk": 599,
+    "note": "Actually a 10 week plan prorated to $499",
+    "status": "site",
+    "check": "Provider site: $499.97 per 10 weeks, about $600 per 12 weeks"
+   }
+  ]
+ }
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Do Patients Pay for Weight-loss Medicines? · Out-of-pocket Cost Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="cea_engine.js"></script>
+<script src="oop_engine.js"></script>
+<style>
+__STYLE__
+  input[type=number],input[type=range]{font:inherit;font-size:.88rem}
+  input[type=number]{width:120px;padding:7px 9px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  input[type=range]{width:170px;accent-color:var(--teal)}
+  button{padding:8px 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:.82rem;cursor:pointer}
+  .src{font-size:.78rem;color:var(--muted)}
+  .scroll{overflow-x:auto}
+  .st{white-space:nowrap;font-size:.78rem;font-weight:600}
+  .st-site,.st-tracker{color:#2f7d55}.st-partial{color:#7a6a45}.st-conflict{color:var(--coral)}.st-unverified{color:var(--muted)}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+  @media(max-width:560px){.keys,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Health economics &amp; outcomes research · Patient perspective</div>
+  <h1>What do patients pay for weight-loss medicines, and what do they get for it?</h1>
+  <p>US cash prices for people without coverage, combined with trial results. Prices were checked on 21–22 December 2026. Change the inputs to match a situation.</p>
+</div></header>
+<nav class="toc"><div class="wrap">
+  <a href="index.html">← Meta-analysis</a><a href="cost-effectiveness.html">Cost-effectiveness</a><a href="#summary">Summary</a><a href="#time">Cost over time</a><a href="#value">Cost per weight lost</a><a href="#budget">Household budget</a><a href="#qaly">Cost per QALY</a><a href="#compounded">Compounded tirzepatide</a><a href="#inputs">Inputs</a><a href="#limits">Limitations</a>
+</div></nav>
+
+<div class="wrap">
+<section id="summary">
+  <h2>First-year cost of FDA-approved options</h2>
+  <div class="ctrl">
+    <div><label for="income">Household income ($/year)</label><input type="number" id="income" step="1000" min="1000"></div>
+    <div><label for="zdose">Zepbound maintenance dose</label><select id="zdose"></select></div>
+    <div><label for="late">Refills made after 45 days: <span id="lateV"></span></label><input type="range" id="late" min="0" max="1" step="0.05"></div>
+    <div><label for="visits">Clinician visits ($/year)</label><input type="number" id="visits" step="50" min="0"></div>
+    <div class="chk"><input type="checkbox" id="promo"><label for="promo" style="margin:0;letter-spacing:0;text-transform:none;font-size:.85rem">Include temporary offers</label></div>
+    <div><button id="reset">Reset</button></div>
+  </div>
+  <div class="keys" id="keys"></div>
+  <div class="finding" id="headline"></div>
+</section>
+
+<section id="time">
+  <h2>Cost over time</h2>
+  <p class="lead">Total paid since starting, including dose increases. With the starting inputs the Wegovy pill and Foundayo lines overlap. The shaded band covers the compounded tirzepatide plans on a community price list. Most of those prices could not be confirmed, and the products are not FDA-approved.</p>
+  <div class="panel"><div id="cumChart" style="height:420px"></div></div>
+  <div class="scroll" style="margin-top:14px"><table id="cumTable"></table></div>
+</section>
+
+<section id="value">
+  <h2>Cost per percentage point of weight lost</h2>
+  <p class="lead">What a patient pays up to the trial's end point, divided by the extra weight loss over placebo in that trial. Lines show the trial's 95% confidence interval. Lower is better.</p>
+  <div class="panel"><div id="ppChart" style="height:330px"></div></div>
+  <div class="scroll" style="margin-top:14px"><table id="ppTable"></table></div>
+  <div class="note">The trials were separate, with different lengths (64–72 weeks) and populations, so small gaps between drugs are not meaningful. The 72-week column puts every drug on the same duration, assuming the weight loss stays level after the trial ended. Compounded tirzepatide has no figure here because no trial shows what these products achieve.</div>
+</section>
+
+<section id="budget">
+  <h2>Share of household income</h2>
+  <p class="lead">First-year cost as a share of the income entered above. The Commonwealth Fund counts insured people as underinsured when out-of-pocket costs reach 10% of household income (5% for low-income adults).</p>
+  <div class="scroll"><table id="budTable"></table></div>
+</section>
+
+<section id="qaly">
+  <h2>Lifetime cost per QALY, counting only the patient's money</h2>
+  <p class="lead">This uses the <a href="cost-effectiveness.html">cost-effectiveness model</a> with cash prices. An insurer benefits when weight loss lowers medical bills, but a patient keeps only part of that saving.</p>
+  <div class="ctrl"><div><label for="share">Medical savings the patient keeps: <span id="shareV"></span></label><input type="range" id="share" min="0" max="1" step="0.05"></div></div>
+  <div class="scroll"><table id="qTable"></table></div>
+  <p class="src">Highest maintenance dose. The model covers three drugs; the Wegovy pill is not in it.</p>
+</section>
+
+<section id="compounded">
+  <h2>Compounded tirzepatide: price check</h2>
+  <p class="lead">The starting point for this analysis was a <a href="https://www.reddit.com/r/tirzepatidecompound/" target="_blank" rel="noopener nofollow">community list</a> of telehealth plans updated on 11 November 2026. Its 64 detailed plans were compared with provider sites and a price tracker.</p>
+  <div class="finding"><b>These products are not FDA-approved.</b> FDA does not review them for safety, effectiveness or quality, and had received more than 900 adverse event reports for compounded tirzepatide by 31 October 2026, which it considers likely underreported (<a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" target="_blank" rel="noopener">FDA</a>). A lower price here is not evidence of better value.</div>
+  <h3>First-year cost by plan</h3>
+  <div class="panel"><div id="compChart" style="height:230px"></div></div>
+  <p class="src" id="compNote"></p>
+  <h3>What the check found</h3>
+  <ul id="found"></ul>
+  <h3>Every plan on the list</h3>
+  <div class="ctrl">
+    <div><label for="fTier">Plan</label><select id="fTier"><option value="">All</option><option value="starter">Starter</option><option value="higher">Higher dose</option></select></div>
+    <div><label for="fProv">Provider</label><select id="fProv"></select></div>
+    <div><label for="fStat">Check result</label><select id="fStat"></select></div>
+    <div class="src" id="fCount"></div>
+  </div>
+  <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="planTable"></table></div>
+  <h3>Regulatory status</h3>
+  <ul>
+    <li>FDA says tirzepatide is on neither the bulk substances list for outsourcing facilities (503B) nor the drug shortage list. In most cases an outsourcing facility needs one of the two to compound from bulk ingredient (<a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fda-clarifies-policies-compounders-national-glp-1-supply-begins-stabilize" target="_blank" rel="noopener">FDA</a>). The list describes Nova and PGRrx as 503B; this project did not check how their products are made.</li>
+    <li>On 30 April 2026 FDA proposed keeping tirzepatide, semaglutide and liraglutide off that list (<a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-exclude-semaglutide-tirzepatide-and-liraglutide-503b-bulks-list" target="_blank" rel="noopener">FDA</a>). No final decision was found.</li>
+    <li>Pharmacies filling individual prescriptions (503A) generally may not regularly make what is essentially a copy of a marketed drug, unless the prescriber documents a significant difference for that patient.</li>
+    <li>FDA sent warning letters to two companies on the list: <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/empower-clinic-services-llc-dba-empower-pharmacy-738238-09182026" target="_blank" rel="noopener">Empower Pharmacy</a> (18 September 2026; tirzepatide products and manufacturing conditions) and <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/pomegranate-health-736509-11242026" target="_blank" rel="noopener">Pomegranate Health</a> (24 November 2026; website claims about compounded semaglutide). The other companies were not searched one by one.</li>
+  </ul>
+</section>
+
+<section id="coverage">
+  <h2>If there is coverage</h2>
+  <p class="lead">The figures above are for people paying cash. These routes cost less for those who qualify.</p>
+  <div class="scroll"><table>
+    <tr><th>Route</th><th>Patient pays</th><th>Who qualifies</th></tr>
+    <tr><td>Medicare GLP-1 Bridge</td><td>$50 a month for Foundayo, Wegovy or the Zepbound KwikPen</td><td>Part D members meeting BMI and health criteria; excludes type 2 diabetes, moderate-to-severe sleep apnea and fatty liver disease (<a href="https://www.medicare.gov/publications/12234-medicare-glp-1-bridge-glp-1-drugs-for-50-a-month.pdf" target="_blank" rel="noopener">Medicare</a>)</td></tr>
+    <tr><td>Wegovy savings offer</td><td>From $25 a month; maximum saving $100 a month</td><td>Not for people with government coverage; other eligibility limits apply (<a href="https://www.novocare.com/pharmacy/wegovy/offer.html" target="_blank" rel="noopener">NovoCare</a>)</td></tr>
+  </table></div>
+</section>
+
+<section id="inputs">
+  <h2>Prices and assumptions</h2>
+  <div class="scroll"><table id="priceTable"></table></div>
+  <div class="scroll" style="margin-top:18px"><table id="paramTable"></table></div>
+</section>
+
+<section id="limits">
+  <h2>Limitations</h2>
+  <ul>
+    <li>Prices change often and were read once. Manufacturers can change or end cash programs at any time.</li>
+    <li>Taxes, travel, lost work time and the cost of side effects are left out.</li>
+    <li>The model assumes a patient reaches and stays on the chosen dose. Many people stop earlier, and weight usually returns after stopping.</li>
+    <li>Clinician visits are added to the approved drugs only, because compounded plans usually bundle them. That is an assumption, not a checked fact for each plan.</li>
+    <li>The community list is a self-selected survey, gives no milligram doses and does not define "higher dose". Its "3 months" is treated as 12 weeks.</li>
+    <li>The <a href="cost-effectiveness.html">cost-effectiveness page</a> uses an earlier orforglipron price of $399 a month. This page uses the current $299.</li>
+  </ul>
+</section>
+
+<footer>
+  Cynthia L., with Claude (Anthropic) as research and coding assistant; see the README for who did what · Model code: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis/blob/main/analysis/oop_model.py">analysis/oop_model.py</a> (the browser runs the same model, checked to match) · Built __DATE__.<br>
+  Educational analysis of public prices. Not medical, legal or purchasing advice, and not an endorsement of any provider. No provider or manufacturer paid for or reviewed it.
+</footer>
+</div>
+
+<script>
+const SPEC = __SPEC__, CEASPEC = __CEASPEC__, LT = __LT__;
+const M = makeOOP(SPEC, makeCEA(CEASPEC, LT));
+const $ = id => document.getElementById(id), PR = SPEC.products, COMP = SPEC.compounded;
+const COLORS = {zepbound: '#2f5f9e', wegovy_pen: '#0a9a84', foundayo: '#c8553d', wegovy_pill: '#9350b5'}, GREY = '#8a94a0';
+const usd = v => (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+const pct = v => (v * 100).toFixed(1) + '%';
+const sw = id => `<span class="sw" style="background:${COLORS[id]}"></span>`;
+const STAT = {site: 'Matches provider site', tracker: 'Matches price tracker', partial: 'Partly consistent', conflict: 'Differs from provider site', unverified: 'Not confirmed'};
+const FONT = {family: 'Inter', size: 12, color: '#1b2a3a'}, CFG = {responsive: true, displayModeBar: false};
+const narrow = () => window.innerWidth < 700;
+let P, zi;
+const target = x => x.id === 'zepbound' ? x.targets[zi] : x.targets[0];
+
+function init() {
+  P = Object.assign({}, M.BASE); zi = PR[0].default;
+  $('income').value = P.income; $('visits').value = P.visits; $('late').value = P.late; $('share').value = P.med_share;
+  $('promo').checked = P.promo; $('zdose').value = zi;
+}
+function render() {
+  $('lateV').textContent = Math.round(P.late * 100) + '%'; $('shareV').textContent = Math.round(P.med_share * 100) + '%';
+  const rows = PR.map(x => { const t = target(x); return {x, t, y1: M.brandCost(x, t, 52, P), y2: M.brandCost(x, t, 104, P), e: M.perPoint(x, t, P), c72: M.perPoint(x, t, P, 72)}; });
+  $('keys').innerHTML = rows.map(r => `<div class="key" style="border-top-color:${COLORS[r.x.id]}"><div class="k">${r.x.short} ${r.t.label}</div><div class="v">${usd(r.y1)}</div><div class="s">${usd(r.y1 / 12)} a month on average · ${pct(r.y1 / P.income)} of income</div></div>`).join('');
+  const lo = [...rows].sort((a, b) => a.y1 - b.y1), pp = [...rows].sort((a, b) => a.e.per_pp - b.e.per_pp), c = M.compRange(52);
+  const cheap = rows.filter(r => r.y1 - lo[0].y1 < 1), names = a => a.map(r => 'the ' + r.x.short.replace('Foundayo', 'Foundayo tablet')).join(' and ');
+  $('headline').innerHTML = `<b>${cheap.length > 1 ? 'Tablets cost' : cheap[0].x.short + ' costs'} the least in the first year:</b> ${usd(lo[0].y1)} for ${names(cheap)}, against ${usd(lo[3].y1)} for ${lo[3].x.short}. Per percentage point of weight lost, the ${pp[0].x.short} has the lowest estimate at ${usd(pp[0].e.per_pp)}, but the confidence intervals of several drugs overlap. The compounded plans on the community list run from ${usd(c.low)} to ${usd(c.high)} in the first year, with no trial evidence for those products.`;
+
+  // cumulative
+  const wk = Array.from({length: 66}, (_, i) => i * 4), yr = wk.map(w => w / 52), rg = wk.map(w => w ? M.compRange(w) : {low: 0, median: 0, high: 0});
+  const last = rows.map(r => M.brandCost(r.x, r.t, 260, P));
+  Plotly.react('cumChart', [
+    {x: yr, y: rg.map(r => r.high), mode: 'lines', line: {width: 0}, hoverinfo: 'skip', showlegend: false},
+    {x: yr, y: rg.map(r => r.low), mode: 'lines', line: {width: 0}, fill: 'tonexty', fillcolor: 'rgba(138,148,160,.22)', name: 'Compounded, range', hoverinfo: 'skip'},
+    {x: yr, y: rg.map(r => r.median), mode: 'lines', line: {width: 2, dash: 'dash', color: GREY}, name: 'Compounded, median', hovertemplate: '%{y:$,.0f}<extra>Compounded, median</extra>'},
+    ...rows.map(r => ({x: yr, y: wk.map(w => w ? M.brandCost(r.x, r.t, w, P) : 0), mode: 'lines', name: r.x.short + ' ' + r.t.label,
+      line: {width: 2.2, color: COLORS[r.x.id], dash: r.x.id === 'foundayo' ? 'dot' : 'solid'}, hovertemplate: '%{y:$,.0f}<extra>' + r.x.short + '</extra>'}))],
+    {margin: {l: 64, r: 16, t: 10, b: 50}, font: FONT, hovermode: 'x unified', hoverlabel: {bgcolor: '#fff'}, xaxis: {title: 'Years since starting', range: [0, 5], hoverformat: '.1f', gridcolor: '#eef1f4'},
+     yaxis: {tickformat: '$,.0f', rangemode: 'tozero', gridcolor: '#eef1f4'}, legend: {orientation: 'h', y: -0.2}}, CFG);
+  $('cumTable').innerHTML = '<tr><th>Option</th><th class="num">First 12 weeks</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">5 years</th></tr>' +
+    rows.map((r, i) => `<tr><td>${sw(r.x.id)}${r.x.name}, ${r.t.label}</td><td class="num">${usd(M.brandCost(r.x, r.t, 12, P))}</td><td class="num">${usd(r.y1)}</td><td class="num">${usd(r.y2 - r.y1)}</td><td class="num">${usd(last[i])}</td></tr>`).join('') +
+    `<tr><td><span class="sw" style="background:${GREY}"></span>Compounded tirzepatide, lowest to highest listed plan</td>${[12, 52].map(w => { const q = M.compRange(w); return `<td class="num">${usd(q.low)}–${usd(q.high)}</td>`; }).join('')}<td class="num">—</td><td class="num">${usd(M.compRange(260).low)}–${usd(M.compRange(260).high)}</td></tr>`;
+
+  // per point
+  const o = [...rows].sort((a, b) => b.e.per_pp - a.e.per_pp);
+  Plotly.react('ppChart', [{type: 'scatter', mode: 'markers+text', y: o.map(r => `${r.x.short} ${r.t.label}`), x: o.map(r => r.e.per_pp), text: o.map(r => usd(r.e.per_pp)), textposition: 'top center', cliponaxis: false,
+    marker: {size: 12, color: o.map(r => COLORS[r.x.id])}, error_x: {type: 'data', symmetric: false, array: o.map(r => r.e.per_pp_hi - r.e.per_pp), arrayminus: o.map(r => r.e.per_pp - r.e.per_pp_lo), color: '#5d6b7a', thickness: 1.6, width: 5},
+    customdata: o.map(r => [r.e.per_pp_lo, r.e.per_pp_hi]), hovertemplate: '%{y}: %{x:$,.0f} (%{customdata[0]:$,.0f}–%{customdata[1]:$,.0f})<extra></extra>'}],
+    {margin: {l: 135, r: 24, t: 24, b: 48}, font: FONT, showlegend: false, xaxis: {title: narrow() ? '$ per percentage point' : 'Dollars paid per percentage point of extra weight loss', rangemode: 'tozero', tickformat: '$,.0f', gridcolor: '#eef1f4'}, yaxis: {automargin: true, range: [-.6, 3.7]}}, CFG);
+  $('ppTable').innerHTML = '<tr><th>Option</th><th>Trial</th><th class="num">Extra weight loss vs placebo</th><th class="num">Paid to end point</th><th class="num">Per point</th><th class="num">Per point, 72 weeks</th><th class="num">Per kg</th></tr>' +
+    rows.map(r => `<tr><td>${sw(r.x.id)}${r.x.short} ${r.t.label}</td><td><a href="${r.t.url}" target="_blank" rel="noopener">${r.t.trial}</a>, ${r.t.weeks} weeks</td><td class="num">${-r.t.etd} points (${-r.t.hi}–${-r.t.lo})</td><td class="num">${usd(r.e.cost)}</td><td class="num"><b>${usd(r.e.per_pp)}</b></td><td class="num">${usd(r.c72.per_pp)}</td><td class="num">${usd(r.e.per_kg)}</td></tr>`).join('');
+
+  $('budTable').innerHTML = '<tr><th>Option</th><th class="num">Year 1 cost</th><th class="num">Share of income</th><th class="num">Income at which it is 10%</th><th>At this income</th></tr>' +
+    rows.map(r => { const s = r.y1 / P.income; return `<tr><td>${sw(r.x.id)}${r.x.short} ${r.t.label}</td><td class="num">${usd(r.y1)}</td><td class="num"><b>${pct(s)}</b></td><td class="num">${usd(r.y1 / SPEC.burden_threshold.value)}</td><td>${s >= .1 ? '⚠ At or above 10%' : s >= .05 ? 'Between 5% and 10%' : 'Below 5%'}</td></tr>`; }).join('');
+
+  const q = M.qaly(P);
+  $('qTable').innerHTML = '<tr><th>Drug</th><th class="num">Cash price a year</th><th class="num">Lifetime net cost to patient</th><th class="num">QALYs gained</th><th class="num">Cost per QALY</th></tr>' +
+    PR.filter(x => x.cea).map(x => { const r = q[x.cea]; return `<tr><td>${sw(x.id)}${x.name}</td><td class="num">${usd(r.price)}</td><td class="num">${usd(r.dC)}</td><td class="num">${r.dQ.toFixed(2)}</td><td class="num"><b>${usd(r.icer)}</b></td></tr>`; }).join('');
+
+  $('paramTable').innerHTML = '<tr><th>Input</th><th class="num">Current</th><th class="num">Base</th><th>Type</th><th>Source</th></tr>' + SPEC.parameters.map(p =>
+    `<tr><td>${p.label} <span class="src">(${p.unit})</span></td><td class="num">${P[p.id].toLocaleString('en-US')}</td><td class="num">${p.base.toLocaleString('en-US')}</td><td><span class="tag ${p.kind === 'assumption' ? 'warn' : ''}">${p.kind}</span></td><td class="src">${p.source}${p.url ? ` <a href="${p.url}" target="_blank" rel="noopener">link</a>` : ''}</td></tr>`).join('');
+}
+function renderComp() {
+  const d = M.PAIRS.map(a => ({n: a.provider + ', ' + a.pharmacy, c: M.compCost(a, 52)})).sort((a, b) => a.c - b.c), r = M.compRange(52);
+  const seen = []; // stack dots that would overlap
+  d.forEach(a => { let k = 0; while (seen.some(s => s.k === k && Math.abs(s.c - a.c) < 45)) k++; a.k = k; seen.push(a); });
+  Plotly.react('compChart', [{type: 'scatter', mode: 'markers', x: d.map(a => a.c), y: d.map(a => a.k), text: d.map(a => a.n), marker: {size: 11, color: GREY, line: {color: '#fff', width: 1.5}}, hovertemplate: '%{text}: %{x:$,.0f}<extra></extra>'}],
+    {margin: {l: 20, r: 20, t: 30, b: 48}, font: FONT, showlegend: false, xaxis: {title: 'First-year cost', tickformat: '$,.0f', gridcolor: '#eef1f4', range: [900, 2750]}, yaxis: {visible: false, range: [-.8, 5.5]},
+     shapes: [{type: 'line', x0: r.median, x1: r.median, yref: 'paper', y0: 0, y1: 1, line: {color: '#5d6b7a', dash: 'dash', width: 1.2}}], annotations: [{x: r.median, yref: 'paper', y: 1.04, yanchor: 'bottom', text: 'Median ' + usd(r.median), showarrow: false}]}, CFG);
+  $('compNote').textContent = `Each dot is one of ${r.n} provider–pharmacy pairs: 12 weeks at the starter price, then 40 weeks at the higher-dose price, using the cheapest listed plan of each kind. One provider charges an annual membership once, not every quarter.`;
+  const n = k => COMP.plans.filter(a => a.status === k).length, N = COMP.plans.length;
+  $('found').innerHTML = [
+    `<b>${n('site') + n('tracker')} of ${N} plans</b> match a provider site or a price tracker. ${n('partial')} are partly consistent, ${n('conflict')} differs, and <b>${n('unverified')} could not be confirmed</b>.`,
+    'Big Easy with Hallandale costs $599.97 for 12 weeks at higher doses on the provider site, against $529 on the list.',
+    'Fifty410 is listed at $399 to $549, but its <a href="https://www.fifty410.com/pricing/tirzepatide" target="_blank" rel="noopener nofollow">own page</a> shows $349 for 3 months at every dose. It appears only in the list\'s overview, so it is not among the 64 plans or the dots above.',
+    'Ten "3-month" prices are really 1-month, 2-month or 10-week plans scaled up, so the first payment is smaller and the commitment shorter.',
+    'Collective\'s $406 includes a $199 yearly fee. Four quarters at $406 would suggest $1,624 a year; the real first-year total is $1,096.',
+    'The overview and the details disagree: Center City plans are missing from the overview, and Big Easy with OptioRx is $579 in one place and $599 in the other.',
+  ].map(s => `<li>${s}</li>`).join('');
+  $('fProv').innerHTML = '<option value="">All</option>' + [...new Set(COMP.plans.map(a => a.provider))].sort().map(v => `<option>${v}</option>`).join('');
+  $('fStat').innerHTML = '<option value="">All</option>' + Object.entries(STAT).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  ['fTier', 'fProv', 'fStat'].forEach(i => $(i).onchange = renderPlans); renderPlans();
+  $('priceTable').innerHTML = '<tr><th>Option</th><th>Price per fill by dose</th><th>Terms</th></tr>' + PR.map(x =>
+    `<tr><td>${sw(x.id)}${x.name}<div class="src">${x.form}, ${x.days} days per fill</div></td><td>${x.steps.map(s => `${s.dose}: $${s.price}`).join('<br>')}</td><td class="src">${x.terms}. <a href="${x.url}" target="_blank" rel="noopener">Manufacturer page</a></td></tr>`).join('');
+}
+function renderPlans() {
+  const L = COMP.plans.filter(a => (!$('fTier').value || a.tier === $('fTier').value) && (!$('fProv').value || a.provider === $('fProv').value) && (!$('fStat').value || a.status === $('fStat').value));
+  $('fCount').textContent = `${L.length} of ${COMP.plans.length} plans`;
+  $('planTable').innerHTML = '<tr><th>Plan</th><th>Provider</th><th>Pharmacy (as listed)</th><th class="num">Listed, 3 months</th><th>Check</th></tr>' + L.map(a =>
+    `<tr><td>${a.tier === 'starter' ? 'Starter' : 'Higher dose'}</td><td>${a.provider}</td><td>${a.pharmacy} <span class="src">${a.type}</span></td><td class="num">$${a.price_12wk}</td><td><span class="st st-${a.status}">${STAT[a.status]}</span><div class="src">${a.check}${a.note ? '. List note: ' + a.note : ''}</div></td></tr>`).join('');
+}
+$('zdose').innerHTML = PR[0].targets.map((t, i) => `<option value="${i}">${t.label}</option>`).join('');
+const num = (id, k, min) => $(id).oninput = () => { const v = parseFloat($(id).value); if (isFinite(v) && v >= min) { P[k] = v; render(); } };
+num('income', 'income', 1000); num('visits', 'visits', 0); num('late', 'late', 0); num('share', 'med_share', 0);
+$('promo').onchange = () => { P.promo = $('promo').checked; render(); };
+$('zdose').onchange = () => { zi = +$('zdose').value; render(); };
+$('reset').onclick = () => { init(); render(); };
+init(); render(); renderComp();
+</script>
+</body>
+</html>

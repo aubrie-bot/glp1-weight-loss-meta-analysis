@@ -2,6 +2,7 @@
 
 **Live site:** https://aubrie-bot.github.io/glp1-weight-loss-meta-analysis/
 **Cost-effectiveness model:** https://aubrie-bot.github.io/glp1-weight-loss-meta-analysis/cost-effectiveness.html ([details below](#cost-effectiveness-model))
+**Patient out-of-pocket cost:** https://aubrie-bot.github.io/glp1-weight-loss-meta-analysis/patient-cost.html ([details below](#patient-out-of-pocket-cost))
 
 How much additional weight loss do incretin-based anti-obesity medicines produce compared with placebo,
 and why do trial results differ so much? This project pools 18 placebo-controlled phase 3 trials of
@@ -147,6 +148,31 @@ portfolio model, not a reimbursement submission.
 every base-case and tornado number from the Python model (`scripts/check_cea_js.py`, largest relative difference
 about 1e-13).
 
+## Patient out-of-pocket cost
+
+**Page:** https://aubrie-bot.github.io/glp1-weight-loss-meta-analysis/patient-cost.html
+
+What does a US patient paying cash spend, and what do they get for it? Prices checked 21-22 December 2026.
+Base case: refills on time, temporary offers excluded, $250 a year for clinician visits.
+
+| | Year 1 | Share of median household income ($87,460) | Paid per percentage point of weight lost (95% CI of the trial effect) |
+|---|---|---|---|
+| Zepbound 15 mg | $5,952 | 6.8% | $467 (431-510) |
+| Wegovy pen 2.4 mg | $4,787 | 5.5% | $505 (467-544) |
+| Wegovy pill 25 mg | $3,628 | 4.1% | $397 (325-503) |
+| Foundayo 17.2 mg | $3,628 | 4.1% | $563 (504-637) |
+
+The effect comes from one pivotal trial per drug (SURMOUNT-1, STEP 1, OASIS 4, ATTAIN-1), so these are indirect comparisons.
+
+**Compounded tirzepatide** is costed but gets no cost-per-outcome figure: it is not FDA-approved and no trial shows what
+these products achieve. A community list of 64 telehealth plans gives $1,096-$2,596 for the first year (median $1,829).
+Of the 64 plans, 15 match a provider site or price tracker, 11 are partly consistent, 1 differs and 37 could not be confirmed.
+Each plan's check result is in [`data/oop_parameters.json`](data/oop_parameters.json).
+
+This page uses the current Foundayo cash price ($299). The cost-effectiveness model above still uses an earlier $399.
+
+**Checks:** hand-calculable tests in `tests/test_oop.py`; `scripts/check_oop_js.py` confirms the browser matches Python.
+
 ## Methods
 
 - **Eligibility:** phase 3, double-blind, placebo-controlled RCTs; adults with overweight/obesity with or
@@ -184,7 +210,12 @@ data/us_life_table_2022.csv  US life table (NVSR vol. 74 no. 2), background mort
 analysis/meta_analysis.py  the analysis           -> results/results.json
 analysis/cea_model.py      cost-effectiveness     -> results/cea_results.json
 site/cea_engine.js         the same model in JavaScript, used by the page
-scripts/build_site.py      builds docs/index.html and docs/cost-effectiveness.html
+data/oop_parameters.json   cash prices, their check status and the patient-cost assumptions
+analysis/oop_model.py      patient out-of-pocket cost -> results/oop_results.json
+site/oop_engine.js         the same model in JavaScript
+scripts/check_oop_js.py    checks it against Python (needs Node.js)
+tests/test_oop.py          hand-calculable checks of the patient-cost model
+scripts/build_site.py      builds the three pages in docs/
 scripts/check_cea_js.py    checks the JavaScript model against Python (needs Node.js)
 tests/test_cea.py          hand-calculable checks of the cost-effectiveness model
 docs/                      the interactive site (GitHub Pages)
@@ -196,6 +227,9 @@ python analysis/meta_analysis.py
 python analysis/cea_model.py
 python tests/test_cea.py
 python scripts/check_cea_js.py
+python analysis/oop_model.py
+python tests/test_oop.py
+python scripts/check_oop_js.py
 python scripts/build_site.py
 ```
 
@@ -210,6 +244,8 @@ This project was done with Claude (Anthropic) as research and coding assistant. 
   reviewing the first version, which had no such comparison.
 - Asked for a cost-effectiveness extension built on the meta-analysis, using public prices and efficacy, with a
   simple ICER, sensitivity analyses and every assumption listed openly.
+- Asked for a patient out-of-pocket analysis, supplied the community price list it starts from, and asked for its
+  figures to be checked.
 - Reviews the results and decides what the project claims.
 
 **Claude (AI assistant)**
@@ -219,13 +255,15 @@ This project was done with Claude (Anthropic) as research and coding assistant. 
 - Wrote the analysis code, the interactive site and this README, and made the partial risk-of-bias judgements.
 - For the cost-effectiveness model: chose the model structure, found the prices and other inputs, set the values
   marked "assumption", wrote the model in Python and JavaScript, and wrote the tests and the page.
+- For the patient-cost page: checked the prices, chose the method and assumptions, and wrote the model, tests and page.
 
 **How the output was checked:** every effect size links to its source and derived values are flagged; the
 estimators were cross-checked against independent implementations; the in-browser results reproduce the Python
 results; the head-to-head trial and the published meta-analyses serve as external checks.
 
 **Not yet done by a person:** independent double extraction of the trial data, risk-of-bias review of each
-trial's full report, and a review of the cost-effectiveness inputs, especially those marked "assumption". Until then, check numbers against the original papers before relying on them.
+trial's full report, and a review of the cost-effectiveness inputs, especially those marked "assumption", and a
+re-check of the cash prices, which were read by the AI assistant. Until then, check numbers against the original papers before relying on them.
 
 This repository summarizes published research for educational purposes and is not medical advice.
 
