@@ -238,7 +238,7 @@
 </div>
 
 <footer>
-  Cynthia L., with Claude (Anthropic) as research and coding assistant; see the README for who did what · Data: published trial reports linked in the table · Analysis code and data: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis">github.com/aubrie-bot/glp1-weight-loss-meta-analysis</a> · Analysis run 2026-12-22.<br>
+  Cynthia L., with Claude (Anthropic) as research and coding assistant; see the README for who did what · Data: published trial reports linked in the table · Analysis code and data: <a href="https://github.com/aubrie-bot/glp1-weight-loss-meta-analysis">github.com/aubrie-bot/glp1-weight-loss-meta-analysis</a> · Analysis run 2026-12-26.<br>
   This page summarizes published research for educational purposes and is not medical advice.
 </footer>
 </div>
@@ -404,8 +404,9 @@ function renderStatic(){
      shapes:[{type:'line', x0:DATA.overall.mu, x1:DATA.overall.mu, yref:'paper', y0:0, y1:1, line:{color:'#c8553d', dash:'dot', width:1}}]}, {responsive:true, displayModeBar:false});
 
   const ec = DATA.external_check;
-  const vals = [{lab:'Indirect: pooled placebo-controlled trials', d: ec.indirect.diff, ci: ec.indirect.ci, c:'#2a7f7f'}, {lab:'Direct: SURMOUNT-5 head-to-head', d: ec.head_to_head.diff, ci: ec.head_to_head.ci, c:'#1f3a5f'}];
-  Plotly.newPlot('valPlot', vals.map(v => ({x:[v.d], y:[narrow() ? wrapTxt(v.lab, 18) : v.lab], mode:'markers', marker:{size:12, color:v.c, symbol:'diamond'},
+  const vals = [{lab:'Indirect: pooled placebo-controlled trials', short:'Indirect: pooled trials', d: ec.indirect.diff, ci: ec.indirect.ci, c:'#2a7f7f'}, {lab:'Direct: SURMOUNT-5 head-to-head', short:'Direct: SURMOUNT-5', d: ec.head_to_head.diff, ci: ec.head_to_head.ci, c:'#1f3a5f'}];
+  $('valPlot').style.height = (narrow() ? 230 : 200) + 'px';
+  Plotly.newPlot('valPlot', vals.map(v => ({x:[v.d], y:[narrow() ? wrapTxt(v.short, 14) : v.lab], mode:'markers', marker:{size:12, color:v.c, symbol:'diamond'},
       error_x:{type:'data', symmetric:false, array:[v.ci[1]-v.d], arrayminus:[v.d-v.ci[0]], color:v.c, thickness:2, width:6}, hovertemplate:`${v.lab}<br>${v.d.toFixed(1)} (${fci(v.ci)})<extra></extra>`, showlegend:false})),
     {margin:{l: narrow() ? 115 : 280,r: narrow() ? 12 : 20,t:10,b:40}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter, system-ui, sans-serif', size:11},
      xaxis:{title:{text: narrow() ? 'Tirzepatide minus semaglutide (pp)' : 'Tirzepatide minus semaglutide, % body weight (pp)', font:{size:11}}, range:[-10,0], gridcolor:'#eef1f4'}}, {responsive:true, displayModeBar:false});
